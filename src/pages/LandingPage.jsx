@@ -10,6 +10,7 @@ import bottomBanner from '../assets/landing-bottom.jpg';
 
 export default function LandingPage() {
   const { session } = useAuth();
+  const { signOut } = useAuth();
   const navigate = useNavigate();
   const isAdmin = session?.user?.role === 'admin';
   return (
@@ -23,6 +24,9 @@ export default function LandingPage() {
         <Link className="landing-login" to={session ? (isAdmin ? '/admin/users' : '/my-repairs') : '/login'}>
           <UserRound /> {session ? (session.user?.name || 'Můj účet') : 'Přihlásit se'}
         </Link>
+        {session && (<button className="button button-secondary" onClick={() => signOut()}>
+          Odhlásit se
+        </button>)}
       </header>
       <section className="landing-hero">
         <img className="landing-hero-photo" src={heroPhoto} alt="Kavárenský stůl s kávou a nářadím" />

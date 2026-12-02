@@ -11,13 +11,13 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
+    "@react-oauth/google": "^0.12.2",
     "@vitejs/plugin-react": "latest",
-    "vite": "latest",
+    "lucide-react": "^0.468.0",
     "react": "latest",
     "react-dom": "latest",
     "react-router-dom": "^7.1.1",
-    "lucide-react": "^0.468.0",
-    "@react-oauth/google": "^0.12.2"
+    "vite": "^8.4.0"
   },
   "devDependencies": {
     "prettier": "^3.5.3"

@@ -10,7 +10,10 @@ import LoginPage from '../pages/LoginPage.jsx';
 import AdminUsersPage from '../pages/AdminUsersPage.jsx';
 import AppHeader from './AppHeader.jsx';
 
-function AppLayout() { return <div className="app-frame"><AppHeader/><Outlet/></div>; }
+function AppLayout() {
+  return <div className="app-frame"><AppHeader/><Outlet/></div>;
+}
+
 export default function App() {
   return <Routes>
     <Route path="/" element={<LandingPage />} />

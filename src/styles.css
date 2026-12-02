@@ -401,6 +401,11 @@ select {
   justify-content: flex-end;
   gap: 10px;
 }
+.form-actions-center {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
 .error {
   color: #a33b32;
 }
