@@ -24,34 +24,15 @@ function dateLabel(value) {
 }
 
 function getStatus(item) {
-  const raw = String(item.status || item.state || '').toLowerCase();
-  if (
-    ['completed', 'done', 'closed', 'finished', 'uzavreno', 'dokončeno', 'dokonceno'].includes(raw)
-  )
-    return 'completed';
-  return 'planned';
+  return item.requestStatus === 'completed' ? 'completed' : 'planned';
 }
 
 function getRepairDate(item) {
-  return (
-    item.scheduledAt ||
-    item.scheduledDate ||
-    item.repairDate ||
-    item.date ||
-    item.appointment?.start ||
-    null
-  );
+  return item.scheduledAt;
 }
 
 function getRequester(item) {
-  return (
-    item.requester?.name ||
-    item.customer?.name ||
-    item.owner?.name ||
-    item.requesterName ||
-    item.customerName ||
-    'Zadavatel'
-  );
+  return item.creator.name;
 }
 
 export default function MyRepairsPage() {
@@ -70,8 +51,13 @@ export default function MyRepairsPage() {
     setLoading(true);
     setError('');
     try {
-      const response = await fetch(`${API_URL}/volunteer/repairs`, {
-        headers: { Authorization: `Bearer ${session.token}` },
+      const response = await fetch(`${API_URL}/repairRequests/getRequests`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${session.token}`,
+        },
+        body: JSON.stringify({ typeOfRequests: 'assignedToMe' }),
         signal,
       });
       const data = await response.json().catch(() => ({}));
@@ -82,7 +68,7 @@ export default function MyRepairsPage() {
       if (response.status === 404)
         throw new Error('Přehled vašich oprav nebyl nalezen. Ověřte prosím napojení backendu.');
       if (!response.ok) throw new Error(data.message || 'Opravy se nepodařilo načíst.');
-      const rows = Array.isArray(data) ? data : data.repairs;
+      const rows = data;
       if (!Array.isArray(rows)) throw new Error('Server vrátil neočekávaný formát přehledu oprav.');
       setRepairs(rows);
     } catch (err) {
@@ -217,17 +203,12 @@ export default function MyRepairsPage() {
         ) : (
           <div className="my-repairs-list">
             {visible.map((item, index) => {
-              const id = item.id || item._id || item.requestId;
-              const title = item.title || item.request?.title || 'Požadavek na opravu';
-              const category =
-                item.category?.name ||
-                item.category ||
-                item.request?.category?.name ||
-                item.request?.category ||
-                'Nezařazeno';
+              const id = item.id;
+              const title = item.name;
+              const category = item.category;
               const repairDate = getRepairDate(item);
               return (
-                <article className="my-repair-card" key={id || index}>
+                <article className="my-repair-card" key={id}>
                   <div className="my-repair-icon">
                     <Wrench size={22} />
                   </div>
@@ -252,7 +233,7 @@ export default function MyRepairsPage() {
                     <div className="my-repair-footer">
                       <span>{filter === 'planned' ? 'Termín opravy' : 'Datum opravy'}</span>
                       {id ? (
-                        <Link to={`/requests/${encodeURIComponent(item.requestId || id)}`}>
+                        <Link to={`/requests/${encodeURIComponent(id)}`}>
                           Zobrazit detail <ClipboardList size={16} />
                         </Link>
                       ) : (

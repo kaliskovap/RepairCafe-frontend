@@ -5,9 +5,9 @@ import logo from '../assets/repair-cafe-logo.png';
 
 export default function AppHeader() {
   const { session } = useAuth();
-  const role = String(session?.user?.role || '').toLowerCase();
-  const isAdmin = role.includes('admin') || role.includes('administr');
-  const isVolunteer = role.includes('volunteer') || role.includes('dobrovol');
+  const role = session?.user?.role;
+  const isAdmin = role === 'admin';
+  const isVolunteer = role === 'volunteer';
   return <header className="topnav">
     <Link className="logo-home" to="/" aria-label="Repair Café – úvod"><img className="logo" src={logo} alt="Repair Café" /></Link>
     <nav className="mainnav" aria-label="Hlavní navigace">

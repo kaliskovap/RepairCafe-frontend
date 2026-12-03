@@ -17,18 +17,13 @@ const WEEKDAYS = ['Po', 'Út', 'St', 'Čt', 'Pá', 'So', 'Ne'];
 const monthFormatter = new Intl.DateTimeFormat('cs-CZ', { month: 'long', year: 'numeric' });
 const timeFormatter = new Intl.DateTimeFormat('cs-CZ', { hour: '2-digit', minute: '2-digit' });
 function getDate(item) {
-  const value =
-    item.scheduledAt ||
-    item.scheduledDate ||
-    item.repairDate ||
-    item.date ||
-    item.appointment?.start;
+  const value = item.scheduledAt;
   if (!value) return null;
   const date = new Date(value);
   return Number.isNaN(date.getTime()) ? null : date;
 }
-function getEnd(item, start) {
-  const value = item.appointment?.end || item.scheduledEnd || item.endAt;
+function getEnd(item) {
+  const value = item.scheduledEnd;
   if (!value) return null;
   const date = new Date(value);
   return Number.isNaN(date.getTime()) ? null : date;
@@ -45,10 +40,10 @@ function sameDay(a, b) {
   return a && b && dayKey(a) === dayKey(b);
 }
 function titleOf(item) {
-  return item.title || item.request?.title || 'Oprava';
+  return item.name;
 }
 function idOf(item) {
-  return item.requestId || item.id || item._id;
+  return item.id;
 }
 export default function RepairsCalendarPage() {
   const { session } = useAuth();
@@ -66,8 +61,13 @@ export default function RepairsCalendarPage() {
     setLoading(true);
     setError('');
     try {
-      const response = await fetch(`${API_URL}/volunteer/repairs`, {
-        headers: { Authorization: `Bearer ${session.token}` },
+      const response = await fetch(`${API_URL}/repairRequests/getRequests`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${session.token}`,
+        },
+        body: JSON.stringify({ typeOfRequests: 'assignedToMe' }),
         signal,
       });
       const data = await response.json().catch(() => ({}));
@@ -75,7 +75,7 @@ export default function RepairsCalendarPage() {
         throw new Error('Přihlášení vypršelo. Přihlaste se prosím znovu.');
       if (response.status === 403) throw new Error('Kalendář je dostupný pouze dobrovolníkovi.');
       if (!response.ok) throw new Error(data.message || 'Kalendář se nepodařilo načíst.');
-      const rows = Array.isArray(data) ? data : data.repairs;
+      const rows = data;
       if (!Array.isArray(rows)) throw new Error('Server vrátil neočekávaný formát oprav.');
       setRepairs(rows);
     } catch (e) {
@@ -92,19 +92,11 @@ export default function RepairsCalendarPage() {
   const events = useMemo(
     () =>
       repairs
-        .map((item) => ({ item, date: getDate(item), end: getEnd(item, getDate(item)) }))
+        .map((item) => ({ item, date: getDate(item), end: getEnd(item) }))
         .filter(
           (x) =>
             x.date &&
-            ![
-              'completed',
-              'done',
-              'closed',
-              'finished',
-              'uzavreno',
-              'dokončeno',
-              'dokonceno',
-            ].includes(String(x.item.status || x.item.state || '').toLowerCase()),
+            x.item.requestStatus !== 'completed',
         ),
     [repairs],
   );

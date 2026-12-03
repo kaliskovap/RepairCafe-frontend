@@ -18,17 +18,11 @@ import { useAuth } from '../auth/AuthContext.jsx';
 const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/$/, '');
 
 function getVolunteerName(item) {
-  return (
-    item.volunteer?.name || item.user?.name || item.name || item.volunteerName || 'Dobrovolník'
-  );
+  return item.volunteer.name;
 }
 
 function getCompletedRepairs(item) {
-  const value =
-    item.successfulRepairs ??
-    item.completedRepairs ??
-    item.volunteer?.successfulRepairs ??
-    item.user?.successfulRepairs;
+  const value = item.volunteer.successfulRepairs;
   return Number.isFinite(Number(value)) ? Number(value) : null;
 }
 
@@ -76,19 +70,11 @@ export default function RequestInterestsPage() {
           throw new Error(data.message || 'Zájemce se nepodařilo načíst.');
         }
 
-        const rows = Array.isArray(data) ? data : data.interests;
-        if (!Array.isArray(data)) {
-          const selected =
-            data.selectedVolunteer ||
-            data.request?.selectedVolunteer ||
-            data.selectedInterest ||
-            null;
-          setSelectedVolunteer(selected);
-        }
-        if (!Array.isArray(rows)) {
+        if (!Array.isArray(data.interests)) {
           throw new Error('Server vrátil neočekávaný formát seznamu zájemců.');
         }
-        setInterests(rows);
+        setSelectedVolunteer(data.selectedVolunteer);
+        setInterests(data.interests);
       } catch (err) {
         if (err.name !== 'AbortError') {
           setError(err.message || 'Nepodařilo se spojit se serverem.');
@@ -104,7 +90,7 @@ export default function RequestInterestsPage() {
 
   async function confirmVolunteerSelection() {
     if (!selectionTarget || !session?.token) return;
-    const interestId = selectionTarget.id || selectionTarget._id || selectionTarget.interestId;
+    const interestId = selectionTarget.id;
     if (!interestId) {
       setSelectionError('U zájemce chybí identifikátor. Výběr nelze bezpečně dokončit.');
       return;
@@ -135,7 +121,7 @@ export default function RequestInterestsPage() {
         throw new Error('Zájemce nebo požadavek již neexistuje. Obnovte prosím stránku.');
       if (!response.ok) throw new Error(data.message || 'Dobrovolníka se nepodařilo vybrat.');
 
-      const chosen = data.selectedVolunteer || data.volunteer || selectionTarget;
+      const chosen = data.selectedVolunteer;
       setSelectedVolunteer(chosen);
       setSelectionTarget(null);
       setInterests((current) => current);
@@ -243,14 +229,14 @@ export default function RequestInterestsPage() {
           </div>
         ) : (
           <div className="interest-list">
-            {interests.map((item, index) => {
+            {interests.map((item) => {
               const volunteerName = getVolunteerName(item);
               const completedRepairs = getCompletedRepairs(item);
-              const message = item.message || item.note || '';
+              const message = item.message;
               return (
                 <article
                   className="interest-card"
-                  key={item.id || item._id || item.userId || index}
+                  key={item.id}
                 >
                   <div className="interest-avatar">
                     <UserRound size={23} />
@@ -279,10 +265,7 @@ export default function RequestInterestsPage() {
                       </span>
                       {selectedVolunteer ? (
                         <span className="status status-selected">
-                          {(selectedVolunteer.id ||
-                            selectedVolunteer._id ||
-                            selectedVolunteer.interestId) ===
-                          (item.id || item._id || item.interestId)
+                          {selectedVolunteer.id === item.id
                             ? 'Vybraný dobrovolník'
                             : 'Výběr dokončen'}
                         </span>
