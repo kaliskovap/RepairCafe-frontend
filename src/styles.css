@@ -2742,3 +2742,92 @@ select {
   .customer-request-main h2 { font-size: 16px; }
   .customer-request-meta { font-size: 11px; }
 }
+
+/* S46 – Moje požadavky: vzhled sjednocený s CustomerPage v původním demu. */
+.customer-requests-toolbar {
+  align-items: center;
+  border-bottom: 0;
+  margin-bottom: 18px;
+}
+.customer-requests-tabs {
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.customer-requests-tabs button {
+  border: 0;
+  border-radius: 7px;
+  padding: 10px 13px;
+  color: #536057;
+  background: transparent;
+  font-size: 12px;
+}
+.customer-requests-tabs button.selected {
+  color: #214832;
+  background: #dce8d2;
+  border-bottom-color: transparent;
+  font-weight: 700;
+}
+.customer-requests-search {
+  margin: 0;
+  width: min(280px, 32%);
+  min-width: 190px;
+}
+.customer-requests-list {
+  gap: 11px;
+}
+.customer-request-row {
+  grid-template-columns: 110px minmax(0, 1fr) auto;
+  gap: 17px;
+  padding: 13px 16px;
+  border-color: #e8e0d5;
+  border-radius: 11px;
+  background: #fffdfa;
+  box-shadow: 0 2px 4px #26392c0c;
+}
+.customer-request-photo {
+  width: 110px;
+  height: 76px;
+  border-radius: 8px;
+  background: #f1efe8;
+}
+.customer-request-main h2 {
+  margin: 0 0 5px;
+  color: #26392c;
+  font-size: 14px;
+}
+.customer-request-summary {
+  margin: 0;
+  color: #6f796f;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.customer-request-status {
+  justify-self: end;
+  padding: 6px 10px;
+  font-size: 11px;
+}
+.customer-requests-empty {
+  max-width: 850px;
+  min-height: 220px;
+  margin: 20px auto;
+  padding: 42px 24px;
+  border-color: #e8e0d5;
+  border-radius: 12px;
+  background: #fffdfa;
+}
+.customer-requests-empty p {
+  max-width: 540px;
+  margin-bottom: 8px;
+}
+.customer-requests-empty > a {
+  margin-top: 2px;
+}
+@media (max-width: 760px) {
+  .customer-requests-toolbar { align-items: stretch; flex-direction: column; gap: 8px; }
+  .customer-requests-tabs { overflow-x: auto; flex-wrap: nowrap; }
+  .customer-requests-tabs button { white-space: nowrap; }
+  .customer-requests-search { width: 100%; min-width: 0; }
+  .customer-request-row { grid-template-columns: 76px minmax(0, 1fr); gap: 10px; padding: 10px; }
+  .customer-request-photo { width: 76px; height: 58px; }
+  .customer-request-status { grid-column: 2; justify-self: start; }
+}

@@ -490,3 +490,194 @@ img:not(.landing-hero-photo) {
   .app-frame .topnav .user-menu{padding-left:7px;gap:5px;min-width:0}
   .app-frame .topnav .shell-user-name{max-width:105px;font-size:10px}
 }
+
+/* S43: one shared admin sidebar, matching the order and labels in the original demo. */
+.admin-sidebar-unified{display:block;min-width:0;padding:20px 14px}
+.admin-sidebar-unified>h2{margin:0 0 16px;padding:0 10px;font-size:17px;color:#17221b}
+.admin-sidebar-unified>nav{display:grid;gap:6px}
+.admin-sidebar-unified .admin-sidebar-link{display:flex;align-items:center;gap:11px;min-height:44px;padding:11px 12px;margin:0;border:0;border-radius:8px;background:transparent;color:#425448;text-decoration:none;font-size:12px;font-weight:650;transition:background .15s ease,color .15s ease}
+.admin-sidebar-unified .admin-sidebar-link svg{width:19px;height:19px;flex:0 0 19px;color:#254a37}
+.admin-sidebar-unified .admin-sidebar-link:hover{background:#edf2e8;color:#174632}
+.admin-sidebar-unified .admin-sidebar-link.admin-side-current{background:#dce6ce;color:#203d2d;font-weight:700}
+.admin-sidebar-unified .admin-sidebar-link:focus-visible{outline:3px solid #779a62;outline-offset:2px}
+@media(max-width:850px){.admin-sidebar-unified>nav{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-sidebar-unified>h2{grid-column:1/-1}}
+@media(max-width:560px){.admin-sidebar-unified{padding:13px}.admin-sidebar-unified>nav{grid-template-columns:1fr;gap:4px}.admin-sidebar-unified .admin-sidebar-link{min-height:40px;padding:9px 10px}}
+.admin-calendar-layout{grid-template-columns:235px minmax(0,1fr);gap:24px;align-items:start}
+.admin-calendar-layout .admin-content{min-width:0}
+@media(max-width:850px){.admin-calendar-layout{grid-template-columns:1fr}}
+
+/* S44: shared volunteer sidebar, matching the original demo on repairs and calendar pages. */
+.volunteer-sidebar-unified{background:#f0eadf;border:1px solid #e8e0d5;border-radius:13px;padding:21px 17px;align-self:start;color:#242e27;min-width:0}
+.volunteer-sidebar-unified h2{font-size:15px;margin:0 0 15px;color:#242e27}
+.volunteer-sidebar-unified nav{display:grid;gap:4px}
+.volunteer-sidebar-unified nav>a{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;border:0;background:transparent;border-radius:8px;padding:10px;text-align:left;color:#4d5b50;font-size:12px;text-decoration:none}
+.volunteer-sidebar-unified nav>a svg{color:#31563d;flex:0 0 auto}
+.volunteer-sidebar-unified nav>a:hover{background:#e8e3d8;color:#263b2d}
+.volunteer-sidebar-unified nav>a.volunteer-side-current{background:#d7e2ca;color:#263b2d;font-weight:700}
+.volunteer-sidebar-unified nav>a:focus-visible{outline:3px solid #779a62;outline-offset:2px}
+.volunteer-sidebar-divider{height:1px;background:#ddd5c7;margin:11px 2px}
+.my-repairs-layout>.volunteer-sidebar-unified{width:100%}
+.calendar-page.volunteer-layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;align-items:start}
+.calendar-page.volunteer-layout>section{grid-column:2;min-width:0}
+.calendar-page.volunteer-layout>.volunteer-sidebar-unified{grid-column:1;grid-row:1}
+@media(max-width:850px){.calendar-page.volunteer-layout{grid-template-columns:210px minmax(0,1fr);gap:16px}}
+@media(max-width:620px){
+ .volunteer-sidebar-unified{padding:14px}
+ .volunteer-sidebar-unified h2{margin-bottom:7px}
+ .volunteer-sidebar-unified nav{display:flex;flex-wrap:wrap;gap:4px}
+ .volunteer-sidebar-unified nav>a{width:auto;min-height:36px;padding:8px 10px}
+ .volunteer-sidebar-divider{display:none}
+ .calendar-page.volunteer-layout{grid-template-columns:1fr;gap:13px}
+ .calendar-page.volunteer-layout>section,.calendar-page.volunteer-layout>.volunteer-sidebar-unified{grid-column:1;grid-row:auto}
+}
+
+/* S45 – dobrovolnický seznam oprav sladěný s řádkovým seznamem v demu. */
+.my-repairs-list{gap:11px}
+.my-repair-card{display:flex;align-items:center;gap:17px;padding:13px 16px;background:#fffdfa;border:1px solid #e8e0d5;border-radius:11px;box-shadow:0 2px 4px #26392c0c;min-width:0}
+.my-repair-photo{width:110px;height:76px;flex:0 0 110px;border-radius:8px;background:#f1efe8;overflow:hidden}
+.my-repair-photo img{width:100%;height:100%;object-fit:contain!important;object-position:center;display:block}
+.my-repair-main{display:grid;gap:6px;flex:1;min-width:0}
+.my-repair-main h2{font-size:14px;line-height:1.35;margin:0;color:#26342b}
+.my-repair-meta{display:grid;gap:5px;color:#6f796f;font-size:11px}
+.my-repair-meta span{display:inline-flex;align-items:center;gap:6px}
+.my-repair-meta svg{width:14px;height:14px;flex:0 0 auto}
+.my-repair-status-column{display:grid;justify-items:end;gap:7px;min-width:150px}
+.my-repair-status-column>small{display:flex;align-items:center;gap:4px;font-size:10px;color:#737d75}
+.my-repair-status-column .my-repair-status{font-size:11px}
+.my-repair-status.cancelled{background:#f5e4e1;color:#8a4940}
+.my-repair-detail-disabled{min-height:32px;padding:7px 11px;font-size:11px;opacity:.65;cursor:not-allowed}
+.my-repair-detail-disabled:disabled{pointer-events:none}
+.my-repairs-empty{max-width:850px;margin:20px auto;padding:50px 20px;text-align:center}
+.my-repairs-empty .button{margin-top:10px}
+@media(max-width:900px){.my-repair-status-column{min-width:125px}}
+@media(max-width:620px){
+  .my-repair-card{align-items:flex-start;gap:11px;padding:10px;flex-wrap:wrap}
+  .my-repair-photo{width:82px;height:76px;flex-basis:82px}
+  .my-repair-main{flex:1 1 calc(100% - 100px)}
+  .my-repair-main h2{font-size:13px}
+  .my-repair-meta{font-size:10px;gap:6px}
+  .my-repair-status-column{width:100%;min-width:0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-left:93px}
+  .my-repair-detail-disabled{margin-left:auto}
+}
+
+/* S47 – Dostupné opravy: sjednocení detailů s referenčním demem. */
+.available-card { display: flex; flex-direction: column; min-height: 100%; }
+.available-card-photo { flex: 0 0 145px; }
+.available-card-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 8px;
+  object-fit: contain !important;
+  object-position: center;
+  background: #f1efe8;
+}
+.available-card-content { display: flex; flex: 1; flex-direction: column; }
+.available-card-content > p { flex: 1; }
+.available-card-button { margin-top: auto; }
+.available-filter-options button:focus-visible,
+.available-sort select:focus-visible,
+.available-search:focus-within {
+  outline: 2px solid #789777;
+  outline-offset: 2px;
+}
+@media (max-width: 700px) {
+  .available-card-photo { flex-basis: 105px; }
+  .available-card-photo img { padding: 5px; }
+}
+@media (max-width: 390px) {
+  .available-card-photo { flex-basis: 155px; }
+}
+
+
+/* S48 – detail požadavku sjednocený s rozvržením dema. */
+.request-detail-page .backlink { text-decoration: none; transition: color .15s ease; }
+.request-detail-page .backlink:hover { color: #527b43; text-decoration: underline; }
+.request-detail-page .backlink:focus-visible { outline: 3px solid #779a62; outline-offset: 3px; border-radius: 4px; }
+.request-detail-page .detail-category { display: inline-flex; align-items: center; min-height: 28px; }
+.request-detail-page .detail-main h2 { line-height: 1.2; overflow-wrap: anywhere; }
+.request-detail-page .description p { white-space: pre-line; overflow-wrap: anywhere; }
+.request-detail-page .prototype-note { margin-top: 18px; line-height: 1.55; }
+.request-detail-page .detail-image-empty { min-height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: #758078; background: #f1efe8; border: 1px dashed #c9cfc5; border-radius: 10px; }
+@media (max-width: 700px) { .request-detail-page .detail-grid { gap: 14px; } .request-detail-page .detail-aside { order: -1; } .request-detail-page .detail-image { padding: 6px; } }
+
+/* S49 – formulář vytvoření požadavku sladěný s formulářem v původním demu. */
+.create-form-panel .upload-tile:hover { background: #f3f0e7; border-color: #7e9a78; }
+.create-form-panel .upload-tile:focus-within { outline: 2px solid #789777; outline-offset: 3px; }
+.create-form-panel .field input:focus-visible,
+.create-form-panel .field select:focus-visible,
+.create-form-panel .field textarea:focus-visible { outline: 2px solid #789777; outline-offset: 2px; }
+.create-form-panel .form-actions .button { min-height: 40px; }
+.create-form-panel .create-submit-notice { scroll-margin-top: 24px; }
+@media (max-width: 700px) {
+  .create-form-panel .form-actions > div { width: 100%; }
+  .create-form-panel .form-actions > div .button { flex: 1 1 auto; }
+}
+
+
+/* S50 – přihlašovací stránka sjednocená s vizuálním stylem dema. */
+.login-page {
+  min-height: 100vh;
+  padding: 0 24px 64px;
+  background: #fbf5e9;
+}
+.login-topbar {
+  min-height: 82px;
+  margin: 0 -24px 44px;
+  padding: 0 clamp(20px, 4.2vw, 78px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: #003b2a;
+}
+.login-brand { display: inline-flex; align-items: center; min-width: 0; }
+.login-brand img { display: block; width: min(330px, 38vw); height: 72px; object-fit: contain; object-position: left center; }
+.login-page .back-link {
+  margin: 0;
+  color: #fff;
+  font-size: 13px;
+  text-decoration: none;
+}
+.login-page .back-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.login-card {
+  width: min(100%, 520px);
+  margin: 0 auto;
+  padding: clamp(26px, 4vw, 42px);
+  text-align: left;
+  border: 1px solid #e8dfd3;
+  border-radius: 15px;
+  background: #fffdfa;
+  box-shadow: 0 12px 36px #26392c14;
+}
+.login-card h1 { margin: 5px 0 12px; color: #064b36; font-size: clamp(25px, 3vw, 32px); line-height: 1.15; }
+.login-card > p { margin: 0 0 22px; color: #68736b; font-size: 13px; line-height: 1.65; }
+.login-card .eyebrow { color: #67845e; }
+.login-provider-panel {
+  padding: 17px;
+  border: 1px solid #e8e0d5;
+  border-radius: 10px;
+  background: #fbf8f1;
+}
+.login-provider-heading { margin-bottom: 12px; color: #174632; font-size: 12px; font-weight: 750; }
+.google-login-wrap { display: flex; justify-content: flex-start; min-height: 42px; }
+.google-login-wrap iframe { max-width: 100%; }
+.login-security { display: flex; align-items: flex-start; gap: 10px; margin-top: 18px; line-height: 1.55; }
+.login-security svg { flex: 0 0 auto; }
+.login-note { margin: 16px 0 0 !important; color: #7a8179 !important; font-size: 11px !important; line-height: 1.55 !important; }
+.login-card .error { margin: 13px 0 0; padding: 11px 12px; border-radius: 8px; background: #fbefec; color: #963f32; font-size: 12px; }
+.login-card .button-role { width: 100%; margin-top: 12px; }
+.login-page a:focus-visible, .figma-landing a:focus-visible {
+  outline: 3px solid #b6d48c;
+  outline-offset: 4px;
+  border-radius: 5px;
+}
+@media (max-width: 620px) {
+  .login-page { padding: 0 12px 32px; }
+  .login-topbar { min-height: 62px; margin: 0 -12px 28px; padding: 0 12px; gap: 10px; }
+  .login-brand img { width: 155px; height: 52px; }
+  .login-page .back-link { font-size: 10px; gap: 4px; }
+  .login-page .back-link svg { width: 14px; height: 14px; }
+  .login-card { padding: 23px 18px; }
+  .login-provider-panel { padding: 13px; }
+}

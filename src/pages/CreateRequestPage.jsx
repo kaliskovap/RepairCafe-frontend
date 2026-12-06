@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   AlertCircle,
@@ -28,6 +28,7 @@ export default function CreateRequestPage() {
   const [photoPreview, setPhotoPreview] = useState('');
   const [photoError, setPhotoError] = useState('');
   const [submitMessage, setSubmitMessage] = useState('');
+  const fileInputRef = useRef(null);
 
   useEffect(() => {
     if (!photo) {
@@ -50,8 +51,9 @@ export default function CreateRequestPage() {
     setPhotoError('');
     setSubmitMessage('');
     if (!file) return;
-    if (!file.type.startsWith('image/')) {
-      setPhotoError('Vybraný soubor není obrázek. Zvolte prosím JPG, PNG nebo WebP.');
+
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+      setPhotoError('Vybraný soubor není podporovaný obrázek. Zvolte JPG, PNG nebo WebP.');
       event.target.value = '';
       return;
     }
@@ -66,14 +68,14 @@ export default function CreateRequestPage() {
   function removePhoto() {
     setPhoto(null);
     setPhotoError('');
+    if (fileInputRef.current) fileInputRef.current.value = '';
   }
 
   function handleSubmit(event) {
     event.preventDefault();
     setSubmitMessage(
-      'Formulář je vyplněný, ale požadavek zatím nelze uložit. Backend při vytvoření vyžaduje ID konkrétního dobrovolníka a odkaz na nahranou fotografii. Aplikace zatím nemá dostupný seznam dobrovolníků pro tento výběr ani endpoint pro nahrání fotografie. Po doplnění těchto částí bude možné formulář napojit na POST /repairRequests/createRequest.',
+      'Požadavek zatím nelze uložit. Backendový endpoint POST /repairRequests/createRequest vyžaduje ID konkrétního dobrovolníka a řetězec s URL fotografie. Aplikace zatím nemá endpoint pro výběr dobrovolníka ani nahrání fotografie požadavku. Formulář proto data pouze zkontroluje a nic neodesílá.',
     );
-    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
   }
 
   return (
@@ -108,6 +110,7 @@ export default function CreateRequestPage() {
               <b>{photo ? 'Změnit fotografii' : 'Přidat fotografii'}</b>
               <small>JPG, PNG nebo WebP · max. 5 MB</small>
               <input
+                ref={fileInputRef}
                 type="file"
                 accept="image/jpeg,image/png,image/webp"
                 onChange={handlePhotoChange}
@@ -155,11 +158,11 @@ export default function CreateRequestPage() {
             minLength={10}
             maxLength={2000}
             rows={5}
-            placeholder="Popište, jak se závada projevuje a co jste již vyzkoušeli."
+            placeholder="Popište, jak se závada projevuje a co jste již vyzkoušeli. Můžete také uvést, které dny a časy se vám pro opravu hodí."
           />
         </label>
         <p className="field-hint">
-          <CircleHelp size={15} /> Uveďte například značku, model nebo projevy závady, pokud je znáte.
+          <CircleHelp size={15} /> Popište, jak se závada projevuje a co jste případně již vyzkoušeli. Můžete také uvést, které dny a časy během týdne se vám pro opravu obvykle hodí.
         </p>
 
         <div className="form-separator" />
@@ -198,7 +201,7 @@ export default function CreateRequestPage() {
         </div>
 
         {submitMessage && (
-          <div className="create-submit-notice" role="alert">
+          <div className="create-submit-notice" role="alert" aria-live="polite">
             <AlertCircle size={20} />
             <p>{submitMessage}</p>
           </div>
@@ -213,9 +216,6 @@ export default function CreateRequestPage() {
             </button>
           </div>
         </div>
-        <p className="prototype-note">
-          Formulář zatím požadavek neukládá. Backendový endpoint existuje, ale jeho aktuální kontrakt vyžaduje předem zvolené ID dobrovolníka a odkaz na nahraný obrázek; potřebné výběrové a upload API zatím nejsou k dispozici.
-        </p>
       </form>
     </main>
   );

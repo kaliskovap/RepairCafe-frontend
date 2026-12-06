@@ -130,7 +130,7 @@ export default function MyRequestsPage() {
               type="button"
               role="tab"
               aria-selected={tab === id}
-              className={tab === id ? 'active' : ''}
+              className={tab === id ? 'selected' : ''}
               onClick={() => setTab(id)}
             >
               {label}
@@ -171,7 +171,7 @@ export default function MyRequestsPage() {
           <ClipboardList size={34} />
           <h2>{requests.length === 0 ? 'Zatím nemáte žádné požadavky' : 'Žádné odpovídající požadavky'}</h2>
           <p>{requests.length === 0
-            ? 'Až vytvoříte požadavek na opravu, zobrazí se zde jeho stav a základní informace.'
+            ? 'Máte doma něco rozbitého? Vytvořte svůj první požadavek a najděte dobrovolníka, který vám pomůže.'
             : 'Zkuste změnit vybraný stav nebo hledaný výraz.'}</p>
           {requests.length === 0 && (
             <Link className="button button-primary" to="/requests/new">
@@ -191,14 +191,13 @@ export default function MyRequestsPage() {
                     : <Wrench size={24} aria-hidden="true" />}
                 </div>
                 <div className="customer-request-main">
-                  <span className="customer-request-category">{request.category || 'Ostatní'}</span>
                   <h2>{request.name || 'Požadavek na opravu'}</h2>
-                  <div className="customer-request-meta">
-                    <span><CalendarDays size={14} /> Vytvořeno {formatDate(request.creationDate)}</span>
-                    {request.closeDate && request.closeDate !== '-' && (
-                      <span><CalendarDays size={14} /> Uzavřeno {formatDate(request.closeDate)}</span>
-                    )}
-                  </div>
+                  <p className="customer-request-summary">
+                    {request.category || 'Ostatní'} · Vytvořeno {formatDate(request.creationDate)}
+                  </p>
+                  {request.closeDate && request.closeDate !== '-' && (
+                    <p className="customer-request-summary">Uzavřeno {formatDate(request.closeDate)}</p>
+                  )}
                 </div>
                 <span className={`customer-request-status ${status.className}`}>{status.label}</span>
               </article>

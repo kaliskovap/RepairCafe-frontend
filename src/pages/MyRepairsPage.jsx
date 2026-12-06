@@ -1,23 +1,17 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   CalendarDays,
-  CheckCircle2,
-  Grid2X2,
   UserRound,
   Wrench,
   AlertCircle,
   RefreshCw,
+  CheckCircle2,
 } from 'lucide-react';
 import { useAuth } from '../auth/AuthContext.jsx';
+import VolunteerSidebar from '../components/VolunteerSidebar.jsx';
 
 const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/$/, '');
-const FILTERS = [
-  { id: 'all', label: 'Všechny opravy' },
-  { id: 'planned', label: 'Naplánované' },
-  { id: 'completed', label: 'Dokončené' },
-];
-
 function formatDate(value) {
   if (!value || value === '-') return '—';
   const raw = String(value);
@@ -34,6 +28,7 @@ function statusInfo(value) {
   if (status === 'planned') return { label: 'Naplánováno', className: 'planned' };
   if (status === 'completed') return { label: 'Dokončeno', className: 'done' };
   if (status === 'open') return { label: 'Otevřeno', className: 'open' };
+  if (status === 'cancelled' || status === 'canceled') return { label: 'Zrušeno', className: 'cancelled' };
   return { label: value || 'Stav není uveden', className: '' };
 }
 
@@ -43,8 +38,10 @@ function requesterName(item) {
 
 export default function MyRepairsPage() {
   const { session } = useAuth();
+  const [searchParams] = useSearchParams();
+  const requestedFilter = searchParams.get('filter');
+  const filter = ['all', 'planned', 'completed'].includes(requestedFilter) ? requestedFilter : 'all';
   const [repairs, setRepairs] = useState([]);
-  const [filter, setFilter] = useState('all');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
@@ -100,27 +97,7 @@ export default function MyRepairsPage() {
   return (
     <main className="page-area my-repairs-page">
       <div className="my-repairs-layout">
-        <aside className="my-repairs-sidebar" aria-label="Filtr mých oprav">
-          <h2>Moje opravy</h2>
-          {FILTERS.map(({ id, label }) => {
-            const Icon = id === 'all' ? Grid2X2 : id === 'planned' ? CalendarDays : CheckCircle2;
-            return (
-              <button
-                key={id}
-                type="button"
-                className={filter === id ? 'active' : ''}
-                aria-pressed={filter === id}
-                onClick={() => setFilter(id)}
-              >
-                <Icon size={18} /> {label}
-              </button>
-            );
-          })}
-          <hr />
-          <Link to="/my-repairs/calendar" className="my-repairs-calendar-link">
-            <CalendarDays size={18} /> Kalendář
-          </Link>
-        </aside>
+        <VolunteerSidebar activeFilter={filter} activePage="repairs" />
 
         <section className="my-repairs-main">
           <div className="my-repairs-heading">
@@ -153,7 +130,7 @@ export default function MyRepairsPage() {
               <CalendarDays size={34} />
               <h2>{repairs.length === 0 ? 'Zatím nemáte žádné opravy' : 'V této kategorii nemáte žádné opravy'}</h2>
               <p>{repairs.length === 0
-                ? 'Opravy se zde zobrazí, až budou přiřazeny k vašemu dobrovolnickému účtu.'
+                ? 'Projděte dostupné požadavky a nabídněte pomoc.'
                 : 'Zkuste zobrazit jinou skupinu oprav.'}</p>
               {repairs.length === 0 && (
                 <Link className="button button-primary" to="/requests">Prohlédnout dostupné opravy</Link>
@@ -171,19 +148,18 @@ export default function MyRepairsPage() {
                         : <Wrench size={24} aria-hidden="true" />}
                     </div>
                     <div className="my-repair-main">
-                      <div className="my-repair-top">
-                        <span className="my-repair-category">{item.category || 'Ostatní'}</span>
-                        <span className={`my-repair-status ${status.className}`}>{status.label}</span>
-                      </div>
                       <h2>{item.name || 'Požadavek na opravu'}</h2>
                       <div className="my-repair-meta">
+                        <span><CalendarDays size={14} /> {item.category || 'Ostatní'} · Vytvořeno {formatDate(item.creationDate)}</span>
                         <span><UserRound size={14} /> {requesterName(item)}</span>
-                        <span><CalendarDays size={14} /> Vytvořeno {formatDate(item.creationDate)}</span>
                       </div>
                     </div>
-                    <div className="my-repair-action">
-                      <span>Detail požadavku</span>
-                      <small>Detail zatím není dostupný přes backend.</small>
+                    <div className="my-repair-status-column">
+                      <span className={`my-repair-status ${status.className}`}>{status.label}</span>
+                      {String(item.requestStatus || '').toLowerCase() === 'completed' && item.closeDate
+                        ? <small><CheckCircle2 size={13} /> Dokončeno {formatDate(item.closeDate)}</small>
+                        : null}
+                      <button className="button button-secondary my-repair-detail-disabled" type="button" disabled title="Backend zatím neposkytuje detail přiřazené opravy.">Zobrazit detail</button>
                     </div>
                   </article>
                 );

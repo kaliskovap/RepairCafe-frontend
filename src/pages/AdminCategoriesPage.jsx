@@ -1,20 +1,9 @@
 import { Link, Navigate } from 'react-router-dom';
-import { AlertCircle, CalendarDays, ClipboardList, LayoutDashboard, Tag, Users, Wrench } from 'lucide-react';
+import { AlertCircle, Tag } from 'lucide-react';
 import { useAuth } from '../auth/AuthContext.jsx';
+import AdminSidebar from '../components/AdminSidebar.jsx';
 
-function AdminSidebar() {
-  return (
-    <aside className="filters admin-sidebar admin-categories-sidebar">
-      <h2>Administrace</h2>
-      <Link to="/admin"><LayoutDashboard size={19} /><span>Přehled</span></Link>
-      <Link to="/admin/requests"><ClipboardList size={19} /><span>Správa požadavků</span></Link>
-      <Link to="/admin/users"><Users size={19} /><span>Uživatelé a role</span></Link>
-      <div className="admin-side-current"><Tag size={19} /><span>Správa kategorií</span></div>
-      <Link to="/requests"><Wrench size={19} /><span>Dostupné opravy</span></Link>
-      <Link to="/my-repairs/calendar"><CalendarDays size={19} /><span>Kalendář oprav</span></Link>
-    </aside>
-  );
-}
+
 
 export default function AdminCategoriesPage() {
   const { session } = useAuth();

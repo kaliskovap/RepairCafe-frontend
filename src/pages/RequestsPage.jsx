@@ -46,7 +46,7 @@ function RequestCard({ request }) {
           <span><CalendarDays size={13} />{formatDate(request.creationDate)}</span>
           <span><UserRound size={13} />{creatorName}</span>
         </div>
-        <Link className="btn-primary available-card-button" to={`/requests/${request.id}`}>
+        <Link className="btn-primary available-card-button" to={`/requests/${request.id}`} state={{ from: '/requests', fromLabel: 'Dostupné opravy' }}>
           Zobrazit detail <ArrowRight size={15} />
         </Link>
       </div>

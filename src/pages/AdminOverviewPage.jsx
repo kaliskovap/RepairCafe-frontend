@@ -1,20 +1,9 @@
 import { Link, Navigate } from 'react-router-dom';
-import { ArrowRight, CalendarDays, ClipboardList, ShieldCheck, Users, Wrench, ListChecks, Tag } from 'lucide-react';
+import { ArrowRight, CalendarDays, ShieldCheck, Users, Wrench, ListChecks, Tag } from 'lucide-react';
 import { useAuth } from '../auth/AuthContext.jsx';
+import AdminSidebar from '../components/AdminSidebar.jsx';
 
-function AdminSidebar() {
-  return (
-    <aside className="filters admin-sidebar">
-      <h2>Administrace</h2>
-      <div className="admin-side-current"><ClipboardList size={19} /><span>Přehled</span></div>
-      <Link to="/admin/requests"><ListChecks size={19} /><span>Správa požadavků</span></Link>
-      <Link to="/admin/users"><Users size={19} /><span>Uživatelé a role</span></Link>
-      <Link to="/admin/categories"><Tag size={19} /><span>Správa kategorií</span></Link>
-      <Link to="/requests"><Wrench size={19} /><span>Dostupné opravy</span></Link>
-      <Link to="/my-repairs/calendar"><CalendarDays size={19} /><span>Kalendář oprav</span></Link>
-    </aside>
-  );
-}
+
 
 function Shortcut({ to, icon: Icon, title, description, action }) {
   return (

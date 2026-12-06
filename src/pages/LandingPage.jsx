@@ -13,6 +13,8 @@ export default function LandingPage() {
   const navigate = useNavigate();
   const role = String(session?.user?.role || '').toLowerCase();
   const accountPath = role === 'admin' ? '/admin' : role === 'volunteer' ? '/my-repairs' : '/my-requests';
+  const createRequestPath = session ? '/requests/new' : '/login';
+  const createRequestState = session ? undefined : { from: '/requests/new' };
   return (
     <div className="figma-landing">
       <header className="landing-header">
@@ -32,7 +34,7 @@ export default function LandingPage() {
           <h1>Dejme věcem druhou šanci.</h1>
           <p>Repair Café propojuje lidi, kteří potřebují něco opravit,<br className="desktop-break" /> s dobrovolníky, kteří jim rádi pomohou.</p>
           <div className="landing-hero-actions">
-            <Link className="landing-primary" to="/requests/new"><Wrench /> Začít s opravou</Link>
+            <Link className="landing-primary" to={createRequestPath} state={createRequestState}><Wrench /> Začít s opravou</Link>
             <a className="landing-secondary" href="#jak-to-funguje">Jak to funguje? <ArrowDown /></a>
           </div>
         </div>
@@ -43,7 +45,7 @@ export default function LandingPage() {
       <section className="figma-landing-cards">
         <article className="figma-landing-card">
           <img src={landingRadio} alt="Staré rádio připravené k opravě" />
-          <div><h3><Wrench /> Potřebuji opravu</h3><p>Máte doma něco rozbitého? Popište svůj problém a dejte dobrovolníkům možnost vám pomoci.</p><Link to="/requests/new">Vytvořit požadavek <ArrowRight /></Link></div>
+          <div><h3><Wrench /> Potřebuji opravu</h3><p>Máte doma něco rozbitého? Popište svůj problém a dejte dobrovolníkům možnost vám pomoci.</p><Link to={createRequestPath} state={createRequestState}>Vytvořit požadavek <ArrowRight /></Link></div>
         </article>
         <article className="figma-landing-card">
           <img src={volunteerPhoto} alt="Dobrovolník opravuje elektroniku" />

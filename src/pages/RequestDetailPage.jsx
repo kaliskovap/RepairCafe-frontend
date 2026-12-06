@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
   CalendarDays,
@@ -46,6 +46,9 @@ function InfoRow({ icon, label, value }) {
 
 export default function RequestDetailPage() {
   const { id } = useParams();
+  const location = useLocation();
+  const returnTo = location.state?.from || '/requests';
+  const returnLabel = location.state?.fromLabel || 'Dostupné opravy';
   const request = useMemo(
     () => sampleRequests.find((item) => String(item.id) === String(id)),
     [id],
@@ -57,7 +60,7 @@ export default function RequestDetailPage() {
         <section className="empty-panel">
           <h1>Požadavek nebyl nalezen</h1>
           <p>Požadavek není v aktuálně dostupných datech.</p>
-          <Link className="button button-primary" to="/requests">
+          <Link className="button button-primary" to={returnTo}>
             Zpět na dostupné opravy
           </Link>
         </section>
@@ -80,15 +83,15 @@ export default function RequestDetailPage() {
   return (
     <main className="page-area request-detail-page">
       <div className="request-detail-content">
-        <Link className="backlink" to="/requests">
-          <ArrowLeft size={17} /> Zpět na Dostupné opravy
+        <Link className="backlink" to={returnTo}>
+          <ArrowLeft size={17} /> Zpět na {returnLabel}
         </Link>
 
-        <div className="detail-grid">
+        <div className="detail-grid" aria-label="Detail požadavku">
           <section className="detail-main">
             <h2>{request.name || 'Požadavek na opravu'}</h2>
             <div className="detail-tags">
-              <span>{request.category || 'Ostatní'}</span>
+              <span className="detail-category">{request.category || 'Ostatní'}</span>
               <span className={`status-pill${statusClass ? ` ${statusClass}` : ''}`}>{statusLabel}</span>
             </div>
             {image ? (
@@ -103,8 +106,8 @@ export default function RequestDetailPage() {
                 <span>Fotografie nebyla přiložena</span>
               </div>
             )}
-            <section className="panel description">
-              <h3>Popis problému</h3>
+            <section className="panel description" aria-labelledby="request-description-heading">
+              <h3 id="request-description-heading">Popis problému</h3>
               <p>{request.description || 'K tomuto požadavku zatím nebyl přidán popis.'}</p>
             </section>
             {request.closeDate && request.closeDate !== '-' && (
@@ -115,7 +118,7 @@ export default function RequestDetailPage() {
             )}
           </section>
 
-          <aside className="panel detail-aside">
+          <aside className="panel detail-aside" aria-label="Informace o požadavku">
             <h3>Informace o požadavku</h3>
             <InfoRow icon={<Tag />} label="Kategorie" value={request.category} />
             <InfoRow icon={<UserRound />} label="Zadavatel" value={creatorName} />
@@ -130,9 +133,9 @@ export default function RequestDetailPage() {
             </div>
           </aside>
         </div>
-        <p className="prototype-note">
-          Detail je v této verzi založený na lokálních ukázkových datech z dema. Backend zatím
-          neposkytuje endpoint pro načtení detailu konkrétního požadavku.
+        <p className="prototype-note" role="note">
+          Jde o prezentační detail z lokálních ukázkových dat. Backend zatím neposkytuje endpoint
+          pro načtení konkrétního požadavku, proto zde nejsou dostupné živé údaje ani akce.
         </p>
       </div>
     </main>

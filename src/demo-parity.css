@@ -1,0 +1,219 @@
+/* S53 – druhá kontrola vizuálního sjednocení s původním demem.
+   Pouze prezentační pravidla; žádné API, routy, autentizace ani aplikační stavy. */
+
+:root {
+  --demo-green: #003b2a;
+  --demo-green-action: #075039;
+  --demo-mint: #dce8d2;
+  --demo-cream: #f8f4ec;
+  --demo-paper: #fffdfa;
+  --demo-line: #e7e0d5;
+  --demo-muted: #68736b;
+  --demo-radius-card: 13px;
+  --demo-shadow-card: 0 2px 5px #26392c12;
+}
+
+/* Jednotné povrchy a typografie napříč zákaznickou, dobrovolnickou a admin částí. */
+.app-frame {
+  background: var(--demo-cream);
+}
+.app-frame .page-area,
+.app-frame .detail-content,
+.app-frame .request-content,
+.app-frame .my-repairs-content,
+.app-frame .interests-content,
+.app-frame .calendar-page,
+.app-frame .admin-users-page {
+  color: #202923;
+}
+.app-frame .page-title h1,
+.app-frame .results-head h1,
+.app-frame .my-repairs-heading h1,
+.app-frame .interests-heading h1,
+.app-frame .admin-users-heading h1,
+.app-frame .calendar-heading h1,
+.app-frame .request-heading h1,
+.app-frame .form-header h1,
+.app-frame .available-results-head h1 {
+  color: #174632;
+  letter-spacing: -.65px;
+  font-weight: 750;
+}
+.app-frame .page-title p,
+.app-frame .results-head p,
+.app-frame .my-repairs-heading p,
+.app-frame .interests-heading p,
+.app-frame .admin-users-heading p,
+.app-frame .calendar-heading p,
+.app-frame .request-heading p,
+.app-frame .available-results-head p {
+  color: var(--demo-muted);
+  line-height: 1.55;
+}
+
+/* Karty a informační panely používají stejný papírový povrch jako demo.
+   Selektory odpovídají skutečným className v JSX (včetně Dostupných oprav). */
+.app-frame .request-card,
+.app-frame .available-card,
+.app-frame .my-row,
+.app-frame .my-repair-card,
+.app-frame .interest-card,
+.app-frame .public-detail,
+.app-frame .request-detail,
+.app-frame .detail-card,
+.app-frame .create-form-panel,
+.app-frame .request-form,
+.app-frame .admin-users-table-wrap,
+.app-frame .admin-overview-card,
+.app-frame .admin-shortcut,
+.app-frame .calendar-unavailable,
+.app-frame .available-empty,
+.app-frame .empty-panel,
+.app-frame .empty-state {
+  background: var(--demo-paper);
+  border-color: var(--demo-line);
+  border-radius: var(--demo-radius-card);
+  box-shadow: var(--demo-shadow-card);
+}
+.app-frame .filters,
+.app-frame .available-filters,
+.app-frame .volunteer-sidebar-unified,
+.app-frame .admin-sidebar-unified {
+  border-radius: var(--demo-radius-card);
+}
+.app-frame .available-filter-options button.chosen {
+  background: var(--demo-mint);
+  color: #214832;
+}
+
+/* Jednotné ovládací prvky, včetně viditelného ovládání klávesnicí. */
+.app-frame .button,
+.app-frame .btn-primary,
+.app-frame .btn-light,
+.app-frame .btn-outline,
+.app-frame .button-primary,
+.app-frame .button-secondary,
+.app-frame .request-submit {
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease;
+}
+.app-frame .button-primary:hover,
+.app-frame .btn-primary:hover,
+.app-frame .request-submit:hover {
+  background: #0b6548;
+  border-color: #0b6548;
+}
+.app-frame button:focus-visible,
+.app-frame a:focus-visible,
+.login-page button:focus-visible,
+.login-page a:focus-visible {
+  outline: 3px solid #91ad79;
+  outline-offset: 3px;
+}
+.app-frame button:disabled,
+.app-frame .button:disabled {
+  cursor: not-allowed;
+  opacity: .58;
+}
+.app-frame input:focus-visible,
+.app-frame select:focus-visible,
+.app-frame textarea:focus-visible {
+  outline: 2px solid #789777;
+  outline-offset: 2px;
+}
+
+/* Záložky jsou stejně kompaktní jako v demonstrační verzi. */
+.app-frame .tabs button,
+.app-frame .my-repairs-tabs button,
+.app-frame .calendar-modes button {
+  border-radius: 7px;
+  transition: background-color .15s ease, color .15s ease;
+}
+.app-frame .tabs button.selected,
+.app-frame .my-repairs-tabs button.active,
+.app-frame .calendar-modes button.active {
+  background: var(--demo-mint);
+  color: #214832;
+  font-weight: 700;
+}
+
+/* Dostupné opravy: používáme skutečné selektory available-grid / available-card.
+   Design-system.css už definuje třísloupcový desktop a dvousloupcový tablet. */
+.app-frame .available-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+.app-frame .available-card-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+.app-frame .available-card-content > p {
+  flex: 1;
+}
+.app-frame .available-card-button {
+  margin-top: auto;
+}
+
+/* V demu zůstává na mobilu přehled oprav ve dvou sloupcích.
+   Pod 420 px se přepne na jeden sloupec kvůli čitelnosti. */
+@media (max-width: 700px) {
+  .app-frame .available-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .app-frame .available-card-photo {
+    height: 108px;
+    flex-basis: 108px;
+  }
+  .app-frame .available-card-content {
+    padding: 9px;
+  }
+  .app-frame .available-card h2 {
+    font-size: 12px;
+    line-height: 1.3;
+  }
+  .app-frame .available-card-content > p {
+    min-height: 52px;
+    font-size: 10px;
+    line-height: 1.4;
+  }
+  .app-frame .available-card-meta {
+    display: none;
+  }
+  .app-frame .available-card-button {
+    min-height: 33px;
+    font-size: 10px;
+  }
+}
+@media (max-width: 420px) {
+  .app-frame .available-grid {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+  .app-frame .available-card-photo {
+    height: 145px;
+    flex-basis: 145px;
+  }
+  .app-frame .available-card-content {
+    padding: 12px 14px 14px;
+  }
+  .app-frame .available-card h2 {
+    font-size: 14px;
+  }
+  .app-frame .available-card-content > p {
+    min-height: 0;
+    font-size: 11px;
+  }
+  .app-frame .available-card-button {
+    min-height: 36px;
+    font-size: 11px;
+  }
+}
+
+/* Obsahové fotografie zůstávají celé viditelné dle výslovného požadavku.
+   Dekorativní hero banner je z tohoto pravidla vyňat. */
+.app-frame img:not(.landing-hero-photo) {
+  object-fit: contain !important;
+  object-position: center;
+}
