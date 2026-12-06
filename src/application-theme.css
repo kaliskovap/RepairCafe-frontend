@@ -475,3 +475,18 @@ img:not(.landing-hero-photo) {
 .admin-sidebar>a{display:flex;align-items:center;gap:14px;border-radius:9px;padding:14px 16px;margin:4px 0;color:#4d5650;text-decoration:none;font-size:13px;font-weight:650}
 .admin-sidebar>a svg{width:19px;height:19px;color:#254a37}
 .admin-sidebar>a:hover{background:#e8efe3}
+
+/* S42 – role-specific navigation matching the demo, including a working mobile menu. */
+.mainnav a{width:auto;flex:0 0 auto}
+.user-menu-link{color:#fff;text-decoration:none}
+.user-menu-link:hover{opacity:.9}
+@media(max-width:700px){
+  .app-frame .topnav{height:56px;min-height:56px;flex-wrap:nowrap;padding:0 12px;gap:9px}
+  .app-frame .topnav .hamb{display:block;flex:0 0 auto;padding:5px;border:0;background:transparent;color:#fff;cursor:pointer}
+  .app-frame .topnav .mainnav{display:none;position:absolute;top:56px;left:0;right:0;width:auto;height:auto;max-height:calc(100vh - 56px);overflow-y:auto;z-index:20;padding:8px;background:#003b2a;flex-direction:column;align-items:stretch;gap:3px;box-shadow:0 8px 18px #17241e30}
+  .app-frame .topnav .mainnav.nav-open{display:flex}
+  .app-frame .topnav .mainnav a{width:100%;min-height:42px;justify-content:flex-start;padding:9px 12px;font-size:12px;white-space:normal}
+  .app-frame .topnav .top-actions{margin-left:auto;min-width:0}
+  .app-frame .topnav .user-menu{padding-left:7px;gap:5px;min-width:0}
+  .app-frame .topnav .shell-user-name{max-width:105px;font-size:10px}
+}
