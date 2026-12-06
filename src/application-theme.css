@@ -340,3 +340,42 @@
 .my-repairs-empty p{font-size:12px;margin:0 0 16px}
 @media(max-width:900px){.my-repairs-layout{grid-template-columns:210px minmax(0,1fr);gap:16px}.my-repair-action{display:none}}
 @media(max-width:620px){.my-repairs-layout{grid-template-columns:1fr}.my-repairs-sidebar{padding:14px}.my-repairs-sidebar h2{margin-bottom:7px}.my-repairs-sidebar button,.my-repairs-calendar-link{display:inline-flex;width:auto;padding:9px 10px;margin:2px}.my-repairs-sidebar hr{margin:9px 0}.my-repairs-heading h1{font-size:23px}.my-repair-card{align-items:flex-start;gap:11px;padding:10px}.my-repair-photo{width:82px;height:76px;flex-basis:82px}.my-repair-top{align-items:flex-start;flex-direction:column;gap:5px}.my-repair-main h2{font-size:13px}.my-repair-meta{gap:7px;flex-direction:column}.my-repairs-state,.my-repairs-empty{padding:25px 16px}}
+
+/* Create request form – S35 */
+.create-page{max-width:1220px}
+.create-page-title{margin:0 0 20px}
+.create-form-panel{padding:28px 32px;background:#fffdfa;border:1px solid #e8e0d5;border-radius:13px;box-shadow:0 2px 5px #26392c13}
+.upload-section{margin-bottom:22px}
+.upload-row{display:flex;gap:16px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.upload-tile{width:230px;height:130px;border:1px dashed #b8b09f;border-radius:9px;background:#faf7f0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#174632;cursor:pointer;position:relative}
+.upload-tile svg{width:27px;height:27px}
+.upload-tile b{font-size:13px}
+.upload-tile small{font-size:10px;color:#778078}
+.upload-tile input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.photo-preview{width:230px;height:130px;position:relative;border:1px solid #e8e0d5;border-radius:9px;background:#f1efe8;overflow:hidden}
+.photo-preview img{width:100%;height:100%;object-fit:contain;display:block}
+.photo-preview button{position:absolute;right:8px;top:8px;border:0;background:#fff;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;color:#174632}
+.photo-preview button svg{width:16px}
+.file-selected{display:flex;align-items:center;gap:7px;margin-top:9px;color:#52664f;font-size:11px;overflow-wrap:anywhere}
+.create-form-error{color:#a33b32;font-size:11px;margin:8px 0 0}
+.create-form-panel .field{display:grid;gap:8px;font-size:13px;font-weight:700;color:#252d27;margin:16px 0}
+.create-form-panel .field>span{display:flex;align-items:center;gap:7px}
+.create-form-panel .field input,.create-form-panel .field select,.create-form-panel .field textarea{width:100%;border:1px solid #d8d1c5;background:#fffdfa;border-radius:8px;padding:12px 14px;color:#28342c;font-size:13px;font-weight:400;outline-color:#6f9979}
+.create-form-panel .field textarea{resize:vertical;line-height:1.5}
+.create-form-panel .field em,.create-required-note em{color:#c83d2c;font-style:normal}
+.create-form-panel .field-hint{display:flex;align-items:flex-start;gap:8px;color:#7b827b;font-size:11px;line-height:1.45;margin:-6px 0 20px}
+.create-form-panel .field-hint svg{flex:0 0 auto}
+.create-form-panel .form-separator{height:1px;background:#e7e0d5;margin:23px 0}
+.create-form-panel h2{font-size:17px;color:#174632;margin:0}
+.create-form-panel>.muted{font-size:12px;color:#6e786f}
+.create-form-panel .two-col{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.create-form-panel .form-privacy{display:flex;align-items:flex-start;gap:10px;background:#edf2e8;border-radius:9px;color:#52664f;padding:12px;font-size:11px;line-height:1.5;margin-top:12px}
+.create-form-panel .form-privacy p{margin:0}
+.create-submit-notice{display:flex;align-items:flex-start;gap:10px;margin-top:18px;padding:13px;border:1px solid #e6d6b8;border-radius:9px;background:#fbf5e9;color:#765a28;font-size:12px;line-height:1.5}
+.create-submit-notice svg{flex:0 0 auto;margin-top:1px}
+.create-submit-notice p{margin:0}
+.create-form-panel .form-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #e8e0d5;padding-top:20px;margin-top:20px}
+.create-form-panel .form-actions>div{display:flex;justify-content:flex-end;gap:10px}
+.create-required-note{font-size:11px;color:#68736b}
+.create-form-panel .prototype-note{margin:16px 0 0;background:#edf2e8;border-radius:9px;color:#52664f;padding:12px;font-size:11px;line-height:1.5}
+@media(max-width:700px){.create-form-panel{padding:16px}.create-form-panel .two-col{grid-template-columns:1fr;gap:0}.create-form-panel .form-actions{align-items:stretch;flex-direction:column}.create-form-panel .form-actions>div{flex-wrap:wrap}.upload-tile,.photo-preview{width:min(100%,230px)}}
