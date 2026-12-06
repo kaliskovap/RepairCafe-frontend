@@ -11,7 +11,8 @@ import bottomBanner from '../assets/landing-bottom.jpg';
 export default function LandingPage() {
   const { session } = useAuth();
   const navigate = useNavigate();
-  const isAdmin = session?.user?.role === 'admin';
+  const role = String(session?.user?.role || '').toLowerCase();
+  const accountPath = role === 'admin' ? '/admin' : role === 'volunteer' ? '/my-repairs' : '/my-requests';
   return (
     <div className="figma-landing">
       <header className="landing-header">
@@ -20,7 +21,7 @@ export default function LandingPage() {
         </Link>
         <span className="landing-header-divider" />
         <a className="landing-about" href="#o-nas">O nás</a>
-        <Link className="landing-login" to={session ? (isAdmin ? '/admin/users' : '/my-repairs') : '/login'}>
+        <Link className="landing-login" to={session ? accountPath : '/login'}>
           <UserRound /> {session ? (session.user?.name || 'Můj účet') : 'Přihlásit se'}
         </Link>
       </header>

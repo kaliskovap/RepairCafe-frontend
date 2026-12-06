@@ -130,6 +130,10 @@ export default function RequestDetailPage() {
             </div>
           </aside>
         </div>
+        <p className="prototype-note">
+          Detail je v této verzi založený na lokálních ukázkových datech z dema. Backend zatím
+          neposkytuje endpoint pro načtení detailu konkrétního požadavku.
+        </p>
       </div>
     </main>
   );
