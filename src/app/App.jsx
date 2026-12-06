@@ -9,6 +9,7 @@ import MyRequestsPage from '../pages/MyRequestsPage.jsx';
 import RepairsCalendarPage from '../pages/RepairsCalendarPage.jsx';
 import LoginPage from '../pages/LoginPage.jsx';
 import AdminUsersPage from '../pages/AdminUsersPage.jsx';
+import AdminOverviewPage from '../pages/AdminOverviewPage.jsx';
 import VolunteerInfoPage from '../pages/VolunteerInfoPage.jsx';
 import AppHeader from './AppHeader.jsx';
 
@@ -26,6 +27,7 @@ export default function App() {
       <Route path="/my-repairs" element={<MyRepairsPage />} />
       <Route path="/my-requests" element={<MyRequestsPage />} />
       <Route path="/my-repairs/calendar" element={<RepairsCalendarPage />} />
+      <Route path="/admin" element={<AdminOverviewPage />} />
       <Route path="/admin/users" element={<AdminUsersPage />} />
     </Route>
     <Route path="*" element={<Navigate to="/" replace />} />

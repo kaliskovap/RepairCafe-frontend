@@ -1,5 +1,5 @@
 import { NavLink, Link } from 'react-router-dom';
-import { Menu, Wrench, CalendarDays, Users, LogIn, UserRound, ClipboardList } from 'lucide-react';
+import { Menu, Wrench, CalendarDays, Users, LogIn, UserRound, ClipboardList, LayoutDashboard } from 'lucide-react';
 import { useAuth } from '../auth/AuthContext.jsx';
 import logo from '../assets/repair-cafe-logo.png';
 
@@ -16,6 +16,7 @@ export default function AppHeader() {
       {session && <NavLink to="/requests/new" className={({isActive})=>isActive?'active':''}><ClipboardList/> Vytvořit požadavek</NavLink>}
       {session && isCustomer && <NavLink to="/my-requests" className={({isActive})=>isActive?'active':''}><ClipboardList/> Moje požadavky</NavLink>}
       {session && isVolunteer && <NavLink to="/my-repairs" className={({isActive})=>isActive?'active':''}><CalendarDays/> Moje opravy</NavLink>}
+      {session && isAdmin && <NavLink to="/admin" className={({isActive})=>isActive?'active':''}><LayoutDashboard/> Přehled</NavLink>}
       {session && isAdmin && <NavLink to="/admin/users" className={({isActive})=>isActive?'active':''}><Users/> Uživatelé</NavLink>}
     </nav>
     <div className="top-actions">

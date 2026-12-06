@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
-import { ArrowLeft, Search, Users, RefreshCw, ShieldCheck, Save } from 'lucide-react';
+import { RefreshCw, Save, Search, ShieldCheck, Users } from 'lucide-react';
 import { useAuth } from '../auth/AuthContext.jsx';
 
 const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/$/, '');
@@ -9,19 +9,24 @@ const ROLE_OPTIONS = ['user', 'volunteer', 'admin'];
 
 function getErrorMessage(status, serverMessage) {
   if (status === 401) return 'Přihlášení vypršelo nebo není platné. Přihlaste se prosím znovu.';
-  if (status === 403 || (status === 500 && /not admin/i.test(serverMessage || ''))) {
-    return 'K této části nemáte oprávnění. Je dostupná pouze administrátorům.';
-  }
+  if (status === 403 || (status === 500 && /not admin/i.test(serverMessage || ''))) return 'K této části nemáte oprávnění. Je dostupná pouze administrátorům.';
   if (status === 404) return 'Požadovaná operace nebyla na serveru nalezena.';
   return serverMessage || `Požadavek se nepodařilo dokončit (HTTP ${status}).`;
 }
 
 async function readResponse(response) {
   const data = await response.json().catch(() => null);
-  if (!response.ok) {
-    throw new Error(getErrorMessage(response.status, data?.message || data?.error));
-  }
+  if (!response.ok) throw new Error(getErrorMessage(response.status, data?.message || data?.error));
   return data;
+}
+
+function AdminSidebar() {
+  return (
+    <aside className="filters admin-sidebar">
+      <h2>Administrace</h2>
+      <div className="admin-side-current"><Users size={19} /><span>Uživatelé a role</span></div>
+    </aside>
+  );
 }
 
 export default function AdminUsersPage() {
@@ -66,9 +71,7 @@ export default function AdminUsersPage() {
     const normalized = query.trim().toLocaleLowerCase('cs');
     if (!normalized) return users;
     return users.filter((user) =>
-      `${user.name || ''} ${user.email || ''} ${user.role || ''} ${user.id || ''}`
-        .toLocaleLowerCase('cs')
-        .includes(normalized),
+      `${user.name || ''} ${user.email || ''} ${user.role || ''} ${user.id || ''}`.toLocaleLowerCase('cs').includes(normalized),
     );
   }, [users, query]);
 
@@ -87,16 +90,11 @@ export default function AdminUsersPage() {
     try {
       const response = await fetch(`${API_URL}/userSettings/updateRole`, {
         method: 'POST',
-        headers: {
-          Authorization: `Bearer ${session.token}`,
-          'Content-Type': 'application/json',
-        },
+        headers: { Authorization: `Bearer ${session.token}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({ userId: Number(user.id), role }),
       });
       const result = await readResponse(response);
-      setUsers((current) => current.map((item) =>
-        item.id === user.id ? { ...item, role } : item,
-      ));
+      setUsers((current) => current.map((item) => String(item.id) === String(user.id) ? { ...item, role } : item));
       setPendingRoles((current) => {
         const next = { ...current };
         delete next[user.id];
@@ -114,32 +112,21 @@ export default function AdminUsersPage() {
   if (session?.user?.role !== 'admin') return <Navigate to="/" replace />;
 
   return (
-    <div className="admin-users-page">
-      <header className="admin-users-header">
-        <Link className="brand" to="/">
-          <span className="brand-mark"><Users /></span>
-          <b>Repair Café</b>
-        </Link>
-        <Link to="/" className="admin-back-link"><ArrowLeft size={17} /> Zpět na úvod</Link>
-      </header>
-
-      <main className="admin-users-content">
-        <div className="admin-users-heading">
+    <main className="page-area admin-layout admin-users-layout">
+      <AdminSidebar />
+      <section className="admin-content">
+        <div className="page-title admin-users-page-title">
           <div>
             <span className="eyebrow">SPRÁVA PLATFORMY</span>
-            <h1>Uživatelé</h1>
-            <p>Přehled registrovaných uživatelů a správa jejich rolí.</p>
+            <h1>Uživatelé a role</h1>
+            <p>Přehled registrovaných uživatelů a správa jejich oprávnění.</p>
           </div>
           <div className="admin-users-total"><Users size={19} /><strong>{users.length}</strong><span>uživatelů</span></div>
         </div>
 
         <label className="admin-users-search">
           <Search size={19} />
-          <input
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Hledat podle jména, e-mailu, role nebo ID…"
-          />
+          <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Hledat podle jména, e-mailu, role nebo ID…" />
         </label>
 
         {saveError && <div className="admin-users-feedback admin-users-error" role="alert">{saveError}</div>}
@@ -150,9 +137,7 @@ export default function AdminUsersPage() {
         ) : loadError ? (
           <div className="admin-users-error" role="alert">
             <p>{loadError}</p>
-            <button className="button button-secondary" onClick={() => loadUsers()}>
-              <RefreshCw size={16} /> Zkusit znovu
-            </button>
+            <button className="button button-secondary" onClick={() => loadUsers()}><RefreshCw size={16} /> Zkusit znovu</button>
           </div>
         ) : filteredUsers.length ? (
           <div className="admin-users-table-wrap">
@@ -165,31 +150,16 @@ export default function AdminUsersPage() {
                   const isSelf = Number(user.id) === Number(session.user?.id);
                   return (
                     <tr key={user.id}>
-                      <td>
-                        <div className="admin-user-identity">
-                          {user.picture ? <img src={user.picture} alt="" /> : <span className="admin-user-avatar">{(user.name || '?').slice(0, 1).toLocaleUpperCase('cs')}</span>}
-                          <strong>{user.name || 'Bez jména'}</strong>
-                        </div>
-                      </td>
+                      <td><div className="admin-user-identity"><span className="admin-user-avatar">{(user.name || '?').slice(0, 1).toLocaleUpperCase('cs')}</span><strong>{user.name || 'Bez jména'}</strong></div></td>
                       <td>{user.email || '—'}</td>
                       <td>
-                        <select
-                          className="admin-user-role-select"
-                          aria-label={`Role uživatele ${user.name || user.id}`}
-                          value={selectedRole}
-                          disabled={isSelf || savingUserId === user.id}
-                          onChange={(event) => changePendingRole(user.id, event.target.value)}
-                        >
+                        <select className="admin-user-role-select" aria-label={`Role uživatele ${user.name || user.id}`} value={selectedRole} disabled={isSelf || savingUserId === user.id} onChange={(event) => changePendingRole(user.id, event.target.value)}>
                           {ROLE_OPTIONS.map((role) => <option key={role} value={role}>{ROLE_LABELS[role]}</option>)}
                         </select>
                       </td>
                       <td className="admin-user-id">{user.id}</td>
                       <td>
-                        <button
-                          className="button button-secondary admin-user-save"
-                          disabled={!changed || savingUserId === user.id}
-                          onClick={() => saveRole(user)}
-                        >
+                        <button className="button button-secondary admin-user-save" disabled={!changed || savingUserId === user.id} onClick={() => saveRole(user)}>
                           <Save size={15} /> {savingUserId === user.id ? 'Ukládám…' : 'Uložit'}
                         </button>
                         {isSelf && <span className="admin-user-self-note">Vlastní roli nelze změnit</span>}
@@ -208,7 +178,7 @@ export default function AdminUsersPage() {
             <p>{users.length ? 'Zkuste změnit hledaný výraz.' : 'Seznam se zobrazí po registraci uživatelů.'}</p>
           </div>
         )}
-      </main>
-    </div>
+      </section>
+    </main>
   );
 }

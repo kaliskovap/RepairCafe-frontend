@@ -388,3 +388,47 @@ img:not(.landing-hero-photo) {
 .create-required-note{font-size:11px;color:#68736b}
 .create-form-panel .prototype-note{margin:16px 0 0;background:#edf2e8;border-radius:9px;color:#52664f;padding:12px;font-size:11px;line-height:1.5}
 @media(max-width:700px){.create-form-panel{padding:16px}.create-form-panel .two-col{grid-template-columns:1fr;gap:0}.create-form-panel .form-actions{align-items:stretch;flex-direction:column}.create-form-panel .form-actions>div{flex-wrap:wrap}.upload-tile,.photo-preview{width:min(100%,230px)}}
+
+/* S37 – administrace uživatelů v jednotném rozvržení aplikace. */
+.admin-users-layout{padding-top:30px}
+.admin-users-page-title{align-items:center}
+.admin-users-page-title h1{margin:5px 0 7px;font-size:30px;color:#174632}
+.admin-users-page-title p{margin:0;color:#68736b;font-size:13px}
+.admin-users-total{display:flex;align-items:center;gap:9px;padding:12px 16px;border:1px solid #e8e0d5;border-radius:11px;background:#fffdfa;color:#54715a;font-size:12px}
+.admin-users-total strong{font-size:21px;color:#20372b}
+.admin-users-search{display:flex;align-items:center;gap:10px;width:min(100%,520px);min-height:43px;padding:0 13px;margin:18px 0;background:#fffdfa;border:1px solid #ded8cd;border-radius:9px;color:#718075}
+.admin-users-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#20372b;font:inherit;font-size:12px}
+.admin-users-side-link{display:flex;align-items:center;gap:12px;padding:13px 15px;margin:4px 0;border-radius:9px;color:#4d5650;text-decoration:none;font-size:13px}
+.admin-users-side-link svg:last-child{margin-left:auto}
+.admin-users-side-link:hover{background:#edf1e8;color:#203d2d}
+.admin-users-layout .admin-users-table-wrap{overflow:auto}
+.admin-users-layout .admin-users-table{min-width:720px}
+.admin-users-layout .admin-users-table th,.admin-users-layout .admin-users-table td{padding:13px 15px}
+.admin-users-layout .admin-user-identity img,.admin-users-layout .admin-user-avatar{width:36px;height:36px;flex:0 0 36px;object-fit:contain;border-radius:50%;background:#e4ebd9}
+@media(max-width:700px){.admin-users-page-title{align-items:flex-start}.admin-users-search{max-width:none}.admin-users-layout .admin-users-table{min-width:720px}}
+
+/* S38 – Administrátorský rozcestník. */
+.admin-overview-layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:24px;align-items:start}
+.admin-overview-layout .admin-sidebar{display:grid;gap:7px}
+.admin-overview-layout .admin-sidebar a,.admin-overview-layout .admin-sidebar .admin-side-current{display:flex;align-items:center;gap:11px;padding:12px 13px;border-radius:8px;color:#425448;text-decoration:none;font-size:12px;font-weight:650}
+.admin-overview-layout .admin-sidebar a:hover{background:#edf2e8}
+.admin-overview-layout .admin-sidebar .admin-side-current{background:#e8efe3;color:#174632}
+.admin-overview-intro{display:flex;gap:15px;align-items:flex-start;padding:21px;background:#edf2e8;border:1px solid #dce7d6;border-radius:12px;margin:20px 0}
+.admin-overview-intro-icon{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;background:#fffdfa;border-radius:10px;color:#315b3d}
+.admin-overview-intro h2{font-size:16px;margin:1px 0 6px}
+.admin-overview-intro p{font-size:12px;line-height:1.6;margin:0}
+.admin-overview-shortcuts{display:grid;gap:11px}
+.admin-overview-shortcut{display:flex;align-items:center;gap:14px;padding:17px 19px;background:#fffdfa;border:1px solid #e8e0d5;border-radius:11px;color:#26392c;text-decoration:none;box-shadow:0 2px 5px #26392c0c;min-width:0}
+.admin-overview-shortcut:hover{border-color:#a9bea4;transform:translateY(-1px)}
+.admin-overview-shortcut-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;background:#f0f3eb;border-radius:10px;color:#315b3d}
+.admin-overview-shortcut-copy{display:grid;gap:4px;flex:1;min-width:0}
+.admin-overview-shortcut-copy strong{font-size:13px;color:#174632}
+.admin-overview-shortcut-copy small{font-size:11px;line-height:1.5;color:#68736b}
+.admin-overview-shortcut-action{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;color:#315b3d;white-space:nowrap}
+.admin-overview-note{margin-top:22px;padding:19px 21px;background:#fffdfa;border:1px solid #e8e0d5;border-radius:11px}
+.admin-overview-note h2{font-size:15px;margin:0 0 10px}
+.admin-overview-note ul{padding-left:19px;margin:0;display:grid;gap:8px}
+.admin-overview-note li,.admin-overview-note p{font-size:11px;line-height:1.6;color:#68736b}
+.admin-overview-note p{margin:12px 0 0}
+@media(max-width:850px){.admin-overview-layout{grid-template-columns:1fr}.admin-overview-layout .admin-sidebar{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-overview-layout .admin-sidebar h2{grid-column:1/-1}}
+@media(max-width:560px){.admin-overview-layout .admin-sidebar{grid-template-columns:1fr}.admin-overview-shortcut{align-items:flex-start;flex-wrap:wrap}.admin-overview-shortcut-action{margin-left:56px}}
