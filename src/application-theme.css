@@ -302,3 +302,41 @@
     max-height: 260px;
   }
 }
+
+/* Moje opravy – rozvržení podle referenčního dema */
+.my-repairs-page{min-height:calc(100vh - 66px)}
+.my-repairs-layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;align-items:start}
+.my-repairs-sidebar{background:#f0eadf;border-radius:13px;padding:21px 17px;align-self:start;color:#242e27}
+.my-repairs-sidebar h2{font-size:15px;margin:0 0 15px;color:#242e27}
+.my-repairs-sidebar button,.my-repairs-calendar-link{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;border-radius:8px;padding:11px 10px;text-align:left;color:#4d5b50;font-size:12px;text-decoration:none;margin:3px 0}
+.my-repairs-sidebar button.active{background:#d7e2ca;color:#263b2d;font-weight:700}
+.my-repairs-sidebar button svg,.my-repairs-calendar-link svg{color:#31563d;flex:0 0 auto}
+.my-repairs-sidebar hr{border:0;border-top:1px solid #ddd5c7;margin:17px 0}
+.my-repairs-main{min-width:0}
+.my-repairs-heading{display:flex;justify-content:space-between;align-items:center;margin:0 0 18px}
+.my-repairs-heading h1{font-size:26px;margin:0 0 6px;color:#202923}
+.my-repairs-heading p{font-size:13px;color:#68736b;margin:0}
+.my-repairs-list{display:grid;gap:12px}
+.my-repair-card{display:flex;align-items:center;gap:16px;background:#fffdfa;border:1px solid #e8e0d5;border-radius:12px;padding:13px;box-shadow:0 2px 5px #26392c0c;min-width:0}
+.my-repair-photo{width:112px;height:88px;flex:0 0 112px;border-radius:8px;background:#eeeae1;display:grid;place-items:center;color:#718071;overflow:hidden}
+.my-repair-photo img{width:100%;height:100%;object-fit:contain;display:block}
+.my-repair-main{flex:1;min-width:0}
+.my-repair-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px}
+.my-repair-category{font-size:10px;color:#5d6c60}
+.my-repair-status{display:inline-flex;align-items:center;border-radius:20px;padding:5px 9px;background:#e6eadf;color:#455d42;font-size:10px;white-space:nowrap}
+.my-repair-status.planned{background:#e2edf5;color:#3e6e91}
+.my-repair-status.done{background:#e5efdc;color:#527342}
+.my-repair-status.open{background:#f2ead8;color:#806a36}
+.my-repair-main h2{font-size:15px;line-height:1.35;margin:0 0 9px;color:#26342b}
+.my-repair-meta{display:flex;flex-wrap:wrap;gap:14px;color:#748077;font-size:10px}
+.my-repair-meta span{display:inline-flex;align-items:center;gap:5px}
+.my-repair-action{display:grid;gap:4px;max-width:145px;text-align:right;color:#5c6b60;font-size:11px;flex:0 0 145px}
+.my-repair-action small{font-size:9px;line-height:1.4;color:#8a918b}
+.my-repairs-state,.my-repairs-empty{background:#fffdfa;border:1px solid #e8e0d5;border-radius:12px;padding:34px;text-align:center;color:#657268}
+.my-repairs-error{display:flex;align-items:flex-start;gap:12px;text-align:left}
+.my-repairs-error p{margin:5px 0 12px;font-size:12px}
+.my-repairs-error .button{margin:4px 8px 0 0}
+.my-repairs-empty h2{font-size:18px;color:#26392c;margin:12px 0 7px}
+.my-repairs-empty p{font-size:12px;margin:0 0 16px}
+@media(max-width:900px){.my-repairs-layout{grid-template-columns:210px minmax(0,1fr);gap:16px}.my-repair-action{display:none}}
+@media(max-width:620px){.my-repairs-layout{grid-template-columns:1fr}.my-repairs-sidebar{padding:14px}.my-repairs-sidebar h2{margin-bottom:7px}.my-repairs-sidebar button,.my-repairs-calendar-link{display:inline-flex;width:auto;padding:9px 10px;margin:2px}.my-repairs-sidebar hr{margin:9px 0}.my-repairs-heading h1{font-size:23px}.my-repair-card{align-items:flex-start;gap:11px;padding:10px}.my-repair-photo{width:82px;height:76px;flex-basis:82px}.my-repair-top{align-items:flex-start;flex-direction:column;gap:5px}.my-repair-main h2{font-size:13px}.my-repair-meta{gap:7px;flex-direction:column}.my-repairs-state,.my-repairs-empty{padding:25px 16px}}
