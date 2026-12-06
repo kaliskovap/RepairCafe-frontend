@@ -5,7 +5,7 @@ import logo from '../assets/repair-cafe-logo.png';
 
 export default function AppHeader() {
   const { session } = useAuth();
-  const role = session?.user?.role;
+  const role = String(session?.user?.role || '').toLowerCase();
   const isAdmin = role === 'admin';
   const isVolunteer = role === 'volunteer';
   return <header className="topnav">

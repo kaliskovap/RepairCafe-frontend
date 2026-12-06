@@ -1,17 +1,14 @@
-import { useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { useMemo } from 'react';
+import { Link, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
-  CheckCircle2,
-  Coffee,
+  CalendarDays,
   LockKeyhole,
-  Send,
+  Tag,
+  UserRound,
   Wrench,
-  AlertCircle,
-  LogIn,
 } from 'lucide-react';
 import { sampleRequests } from '../data/requests.js';
-import { useAuth } from '../auth/AuthContext.jsx';
 import radioPhoto from '../assets/radio.jpg';
 import bikePhoto from '../assets/bike.jpg';
 import chairPhoto from '../assets/chair.jpg';
@@ -26,214 +23,106 @@ const requestPhotos = {
   '5': lampPhoto,
 };
 
-const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/$/, '');
+function formatDate(value) {
+  if (!value || value === '-') return '—';
+  const raw = String(value);
+  const parsed = /^\d{4}-\d{2}-\d{2}/.test(raw)
+    ? new Date(`${raw.slice(0, 10)}T12:00:00`)
+    : new Date(raw);
+  return Number.isNaN(parsed.getTime()) ? raw : parsed.toLocaleDateString('cs-CZ');
+}
+
+function InfoRow({ icon, label, value }) {
+  return (
+    <div className="info-row">
+      <span>{icon}</span>
+      <small>{label}</small>
+      <b>{value || '—'}</b>
+    </div>
+  );
+}
 
 export default function RequestDetailPage() {
   const { id } = useParams();
-  const navigate = useNavigate();
-  const { session } = useAuth();
-  const request = sampleRequests.find((x) => x.id === id);
-  const [showForm, setShowForm] = useState(false);
-  const [message, setMessage] = useState('');
-  const [sent, setSent] = useState(false);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
+  const request = useMemo(
+    () => sampleRequests.find((item) => String(item.id) === String(id)),
+    [id],
+  );
 
   if (!request) {
     return (
-      <main className="detail-not-found">
-        <h1>Požadavek nebyl nalezen</h1>
-        <Link className="button button-primary" to="/requests">
-          Zpět na požadavky
-        </Link>
+      <main className="page-area request-detail-page">
+        <section className="empty-panel">
+          <h1>Požadavek nebyl nalezen</h1>
+          <p>Požadavek není v aktuálně dostupných datech.</p>
+          <Link className="button button-primary" to="/requests">
+            Zpět na dostupné opravy
+          </Link>
+        </section>
       </main>
     );
   }
 
-  async function submitInterest(event) {
-    event.preventDefault();
-    if (!session?.token) {
-      navigate('/login', { state: { from: `/requests/${id}` } });
-      return;
-    }
-
-    setBusy(true);
-    setError('');
-    try {
-      const response = await fetch(`${API_URL}/requests/${encodeURIComponent(id)}/interests`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${session.token}`,
-        },
-        body: JSON.stringify({ message: message.trim() }),
-      });
-      const data = await response.json().catch(() => ({}));
-
-      if (response.status === 401 || response.status === 403) {
-        throw new Error(
-          response.status === 401
-            ? 'Přihlášení vypršelo. Přihlaste se prosím znovu.'
-            : 'Tato akce je dostupná pouze přihlášenému dobrovolníkovi.',
-        );
-      }
-      if (response.status === 409) {
-        setSent(true);
-        setShowForm(false);
-        return;
-      }
-      if (!response.ok) {
-        throw new Error(data.message || 'Zájem se nepodařilo odeslat. Zkuste to prosím znovu.');
-      }
-
-      setSent(true);
-      setShowForm(false);
-    } catch (err) {
-      setError(err.message || 'Nepodařilo se spojit se serverem.');
-    } finally {
-      setBusy(false);
-    }
-  }
+  const status = String(request.requestStatus || '');
+  const isPlanned = status === 'planned';
+  const statusLabel = isPlanned ? 'Naplánováno' : status || 'Stav není uveden';
+  const image = request.picture || requestPhotos[String(request.id)];
+  const creatorName = request.creator?.name || '—';
 
   return (
-    <div className="browse-page">
-      <header className="browse-header">
-        <Link className="brand" to="/">
-          <span className="brand-mark">
-            <Coffee />
-          </span>
-          <b>Repair Café</b>
+    <main className="page-area request-detail-page">
+      <div className="request-detail-content">
+        <Link className="backlink" to="/requests">
+          <ArrowLeft size={17} /> Zpět na Dostupné opravy
         </Link>
-        <nav>
-          <Link to="/requests">Požadavky na opravu</Link>
-          {session ? (
-            <span className="signed-in-label">{session.user?.name || session.user?.email}</span>
-          ) : (
-            <Link className="button button-light" to="/login">
-              Přihlásit se
-            </Link>
-          )}
-        </nav>
-      </header>
-      <main className="detail-content">
-        <Link className="detail-back" to="/requests">
-          <ArrowLeft size={17} /> Zpět na seznam požadavků
-        </Link>
-        <article className="public-detail">
-          <div className="detail-topline">
-            <span className="category-label">{request.category}</span>
-            <span className="status status-open">{request.status}</span>
-          </div>
-          <span className="eyebrow">DETAIL POŽADAVKU</span>
-          <h1>{request.title}</h1>
-          <img className="request-detail-photo" src={requestPhotos[request.id]} alt={request.title} />
-          <p className="detail-description">{request.description}</p>
-          <div className="detail-info">
-            <div>
-              <span>Vložil/a</span>
-              <strong>{request.requester}</strong>
-            </div>
-            <div>
-              <span>Datum zveřejnění</span>
-              <strong>{request.date}</strong>
-            </div>
-            <div>
-              <span>Kategorie</span>
-              <strong>{request.category}</strong>
-            </div>
-          </div>
-          {session && (
-            <div className="owner-interest-link">
-              <div>
-                <strong>Jste zadavatelem tohoto požadavku?</strong>
-                <p>Otevřete přehled dobrovolníků, kteří nabídli pomoc.</p>
-              </div>
-              <Link className="button button-secondary" to={`/requests/${id}/interests`}>
-                Zobrazit zájemce
-              </Link>
-            </div>
-          )}
 
-          <div className="contact-protection">
-            <LockKeyhole size={20} />
-            <div>
-              <strong>Kontaktní údaje jsou skryté</strong>
-              <p>
-                Kontakt na zadavatele se zobrazí až poté, co zadavatel schválí váš zájem o opravu.
-              </p>
+        <div className="detail-grid">
+          <section className="detail-main">
+            <h2>{request.name || 'Požadavek na opravu'}</h2>
+            <div className="detail-tags">
+              <span>{request.category || 'Ostatní'}</span>
+              <span className={`status-pill${isPlanned ? ' planned' : ''}`}>{statusLabel}</span>
             </div>
-          </div>
+            {image ? (
+              <img
+                className="detail-image"
+                src={image}
+                alt={request.name || 'Fotografie opravovaného předmětu'}
+              />
+            ) : (
+              <div className="detail-image detail-image-empty">
+                <Wrench size={34} />
+                <span>Fotografie nebyla přiložena</span>
+              </div>
+            )}
+            <section className="panel description">
+              <h3>Popis problému</h3>
+              <p>{request.description || 'K tomuto požadavku zatím nebyl přidán popis.'}</p>
+            </section>
+            {request.closeDate && request.closeDate !== '-' && (
+              <section className="panel result-panel">
+                <h3>Datum uzavření</h3>
+                <p>{formatDate(request.closeDate)}</p>
+              </section>
+            )}
+          </section>
 
-          {sent ? (
-            <div className="interest-success" role="status" aria-live="polite">
-              <CheckCircle2 size={25} />
-              <div>
-                <strong>Zájem o opravu odeslán</strong>
-                <p>Vaše zpráva byla předána zadavateli. Nyní čekáte na jeho rozhodnutí.</p>
-              </div>
+          <aside className="panel detail-aside">
+            <h3>Informace o požadavku</h3>
+            <InfoRow icon={<Tag />} label="Kategorie" value={request.category} />
+            <InfoRow icon={<UserRound />} label="Zadavatel" value={creatorName} />
+            <InfoRow icon={<CalendarDays />} label="Vytvořeno" value={formatDate(request.creationDate)} />
+
+            <div className="privacy-note">
+              <LockKeyhole />
+              <span>
+                <b>Kontakt zatím není dostupný</b>
+                <small>Backend zatím neposkytuje potvrzený údaj o schválení zájmu. Kontaktní údaje proto nezobrazujeme.</small>
+              </span>
             </div>
-          ) : !session ? (
-            <div className="interest-area">
-              <h2>Chcete s opravou pomoci?</h2>
-              <p>Pro odeslání zájmu se nejprve přihlaste.</p>
-              <Link
-                className="button button-primary"
-                to="/login"
-                state={{ from: `/requests/${id}` }}
-              >
-                <LogIn size={17} /> Přihlásit se a pokračovat
-              </Link>
-            </div>
-          ) : !showForm ? (
-            <div className="interest-area">
-              <h2>Chcete s opravou pomoci?</h2>
-              <p>Dejte zadavateli vědět, že máte zájem. Můžete připojit krátkou zprávu.</p>
-              <button className="button button-primary" onClick={() => setShowForm(true)}>
-                <Wrench size={17} /> Mám zájem o opravu
-              </button>
-            </div>
-          ) : (
-            <form className="interest-area interest-form" onSubmit={submitInterest}>
-              <h2>Vyjádření zájmu</h2>
-              <p>Krátce představte, jak byste mohli s opravou pomoci.</p>
-              <label className="field">
-                Zpráva zadavateli <span className="optional">(nepovinné)</span>
-                <textarea
-                  rows={4}
-                  maxLength={500}
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Například: S opravou podobných spotřebičů mám zkušenosti…"
-                />
-                <small className="character-count">{message.length}/500 znaků</small>
-              </label>
-              {error && (
-                <div className="interest-error" role="alert">
-                  <AlertCircle size={18} />
-                  <span>{error}</span>
-                </div>
-              )}
-              <div className="interest-actions">
-                <button
-                  type="button"
-                  className="button button-secondary"
-                  onClick={() => {
-                    setShowForm(false);
-                    setError('');
-                  }}
-                  disabled={busy}
-                >
-                  Zrušit
-                </button>
-                <button type="submit" className="button button-primary" disabled={busy}>
-                  <Send size={16} /> {busy ? 'Odesílám…' : 'Odeslat zájem'}
-                </button>
-              </div>
-            </form>
-          )}
-        </article>
-      </main>
-      <footer className="request-footer">Repair Café · Komunitní opravy</footer>
-    </div>
+          </aside>
+        </div>
+      </div>
+    </main>
   );
 }

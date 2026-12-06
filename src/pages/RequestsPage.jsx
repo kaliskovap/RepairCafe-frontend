@@ -38,10 +38,10 @@ export default function RequestsPage() {
       .filter(
         (x) =>
           (category === categories[0] || x.category === category) &&
-          (!q || `${x.title} ${x.description} ${x.category}`.toLocaleLowerCase('cs').includes(q)),
+          (!q || `${x.name} ${x.description} ${x.category}`.toLocaleLowerCase('cs').includes(q)),
       )
       .sort((a, b) =>
-        sort === 'newest' ? Number(b.id) - Number(a.id) : a.title.localeCompare(b.title, 'cs'),
+        sort === 'newest' ? Number(b.id) - Number(a.id) : a.name.localeCompare(b.name, 'cs'),
       );
   }, [query, category, sort]);
   return (
@@ -83,8 +83,8 @@ export default function RequestsPage() {
               {filtered.length ? filtered.map((item) => {
                 const Icon = icons[item.icon] || Wrench;
                 return <article className="request-card" key={item.id}>
-                  <div className="photo-wrap"><img src={requestPhotos[item.id]} alt={item.title} loading="lazy" /><span className="open-badge">{item.status}</span></div>
-                  <div className="card-content"><span className="category-chip"><Icon />{item.category}</span><h3>{item.title}</h3><p>{item.description}</p><div className="card-meta"><span>{item.date}</span><span>{item.requester}</span></div><Link className="btn-primary card-button" to={`/requests/${item.id}`}>Zobrazit detail <ArrowRight /></Link></div>
+                  <div className="photo-wrap"><img src={requestPhotos[item.id]} alt={item.name} loading="lazy" /><span className="open-badge">{item.requestStatus === 'planned' ? 'Naplánováno' : item.requestStatus}</span></div>
+                  <div className="card-content"><span className="category-chip"><Icon />{item.category}</span><h3>{item.name}</h3><p>{item.description}</p><div className="card-meta"><span>{item.creationDate}</span><span>{item.creator?.name || '—'}</span></div><Link className="btn-primary card-button" to={`/requests/${item.id}`}>Zobrazit detail <ArrowRight /></Link></div>
                 </article>;
               }) : <div className="empty-state"><Search /><h3>Žádné požadavky nenalezeny</h3><p>Zkuste změnit kategorii nebo hledaný výraz.</p></div>}
             </div>

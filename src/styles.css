@@ -2476,3 +2476,60 @@ select {
     font-size: 19px;
   }
 }
+
+/* Volunteer onboarding information page */
+.volunteer-info-page {
+  min-height: calc(100vh - 82px);
+  padding: clamp(28px, 5vw, 68px) 24px 76px;
+  background: #fbf5e9;
+  color: #173d2b;
+}
+.volunteer-info-shell { width: min(1080px, 100%); margin: 0 auto; }
+.volunteer-info-back { display: inline-flex; align-items: center; gap: 8px; color: #42614e; text-decoration: none; font-weight: 650; margin-bottom: 34px; }
+.volunteer-info-back:hover { color: #003b2a; }
+.volunteer-info-heading { max-width: 790px; margin-bottom: 48px; }
+.volunteer-info-heading h1 { margin: 12px 0 16px; color: #073f2e; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.08; letter-spacing: -.03em; }
+.volunteer-info-heading p { max-width: 720px; color: #59685d; font-size: 18px; line-height: 1.65; margin: 0; }
+.volunteer-info-steps h2 { color: #073f2e; font-size: 27px; margin: 0 0 20px; }
+.volunteer-info-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.volunteer-info-card { position: relative; min-height: 245px; padding: 27px 25px; border: 1px solid #e8dfd3; border-radius: 17px; background: #fffdf8; box-shadow: 0 5px 18px #203a2810; }
+.volunteer-info-number { position: absolute; top: 20px; right: 22px; color: #aab89b; font-size: 14px; font-weight: 800; letter-spacing: .08em; }
+.volunteer-info-icon { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 15px; background: #eaf0df; color: #15553b; }
+.volunteer-info-card h3 { color: #17442f; font-size: 20px; margin: 20px 0 9px; }
+.volunteer-info-card p { color: #657268; font-size: 15px; line-height: 1.55; margin: 0; }
+.volunteer-info-note { display: flex; gap: 14px; align-items: flex-start; margin: 28px 0; padding: 20px 22px; border-radius: 14px; background: #eaf0df; color: #24523a; }
+.volunteer-info-note > svg { flex: 0 0 auto; margin-top: 1px; }
+.volunteer-info-note strong { display: block; margin-bottom: 4px; }
+.volunteer-info-note p { margin: 0; color: #536b59; line-height: 1.5; }
+.volunteer-info-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 720px) {
+  .volunteer-info-page { padding: 24px 16px 48px; }
+  .volunteer-info-back { margin-bottom: 25px; }
+  .volunteer-info-heading { margin-bottom: 32px; }
+  .volunteer-info-heading p { font-size: 16px; }
+  .volunteer-info-grid { grid-template-columns: 1fr; gap: 12px; }
+  .volunteer-info-card { min-height: 0; padding: 21px; }
+  .volunteer-info-card h3 { margin-top: 14px; }
+  .volunteer-info-actions { flex-direction: column; align-items: stretch; }
+}
+
+/* Správa uživatelů – změna rolí a stavové zprávy */
+.admin-user-role-select {
+  min-width: 145px;
+  padding: 8px 10px;
+  border: 1px solid #d9d2c7;
+  border-radius: 8px;
+  background: #fffdfa;
+  color: #36443a;
+  font: inherit;
+}
+.admin-user-role-select:disabled { opacity: .65; cursor: not-allowed; }
+.admin-user-save { white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+.admin-user-save:disabled { opacity: .45; cursor: not-allowed; }
+.admin-user-self-note { display: block; margin-top: 5px; color: #7b817b; font-size: 10px; }
+.admin-users-feedback { margin: 12px 0; padding: 12px 14px; border-radius: 9px; font-size: 13px; }
+.admin-users-error.admin-users-feedback { border: 1px solid #e7c4bd; background: #fff5f2; color: #8b3328; }
+.admin-users-success { border: 1px solid #c8ddc8; background: #f3faf1; color: #315c37; }
+@media (max-width: 760px) {
+  .admin-users-table { min-width: 760px; }
+}

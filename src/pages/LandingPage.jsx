@@ -46,7 +46,7 @@ export default function LandingPage() {
         </article>
         <article className="figma-landing-card">
           <img src={volunteerPhoto} alt="Dobrovolník opravuje elektroniku" />
-          <div><h3><Users /> Chci pomáhat</h3><p>Baví vás opravování? Zapojte se jako dobrovolník a pomozte dát rozbitým věcem druhou šanci.</p><Link to="/login">Jak se stát dobrovolníkem <ArrowRight /></Link></div>
+          <div><h3><Users /> Chci pomáhat</h3><p>Baví vás opravování? Zapojte se jako dobrovolník a pomozte dát rozbitým věcem druhou šanci.</p><Link to="/volunteer">Jak se stát dobrovolníkem <ArrowRight /></Link></div>
         </article>
       </section>
       <section className="figma-bottom-banner" id="o-nas"><img src={bottomBanner} alt="Ne všechno rozbité patří do koše. Opravování šetří materiály a spojuje lidi." /></section>

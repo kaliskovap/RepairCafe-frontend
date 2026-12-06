@@ -8,6 +8,7 @@ import MyRepairsPage from '../pages/MyRepairsPage.jsx';
 import RepairsCalendarPage from '../pages/RepairsCalendarPage.jsx';
 import LoginPage from '../pages/LoginPage.jsx';
 import AdminUsersPage from '../pages/AdminUsersPage.jsx';
+import VolunteerInfoPage from '../pages/VolunteerInfoPage.jsx';
 import AppHeader from './AppHeader.jsx';
 
 function AppLayout() { return <div className="app-frame"><AppHeader/><Outlet/></div>; }
@@ -15,6 +16,7 @@ export default function App() {
   return <Routes>
     <Route path="/" element={<LandingPage />} />
     <Route path="/login" element={<LoginPage />} />
+    <Route path="/volunteer" element={<VolunteerInfoPage />} />
     <Route element={<AppLayout/>}>
       <Route path="/requests/new" element={<CreateRequestPage />} />
       <Route path="/requests" element={<RequestsPage />} />

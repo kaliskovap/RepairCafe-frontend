@@ -98,7 +98,7 @@ export default function CreateRequestPage() {
             <label className="field">
               Název požadavku <span className="required">*</span>
               <input
-                name="title"
+                name="name"
                 required
                 minLength={4}
                 maxLength={100}

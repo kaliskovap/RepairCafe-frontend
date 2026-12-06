@@ -3,8 +3,6 @@ import { Link } from 'react-router-dom';
 import {
   ArrowLeft,
   CalendarDays,
-  CheckCircle2,
-  Clock3,
   Coffee,
   AlertCircle,
   Wrench,
@@ -17,22 +15,14 @@ import { useAuth } from '../auth/AuthContext.jsx';
 const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/$/, '');
 
 function dateLabel(value) {
-  if (!value) return 'Termín zatím není uveden';
+  if (!value) return 'Datum vytvoření není uvedeno';
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return String(value);
   return new Intl.DateTimeFormat('cs-CZ', { dateStyle: 'medium' }).format(date);
 }
 
-function getStatus(item) {
-  return item.requestStatus === 'completed' ? 'completed' : 'planned';
-}
-
-function getRepairDate(item) {
-  return item.scheduledAt;
-}
-
 function getRequester(item) {
-  return item.creator.name;
+  return item.creator?.name || 'Zadavatel';
 }
 
 export default function MyRepairsPage() {
@@ -40,7 +30,6 @@ export default function MyRepairsPage() {
   const [repairs, setRepairs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [filter, setFilter] = useState('planned');
 
   async function loadRepairs(signal) {
     if (!session?.token) {
@@ -54,8 +43,8 @@ export default function MyRepairsPage() {
       const response = await fetch(`${API_URL}/repairRequests/getRequests`, {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
           Authorization: `Bearer ${session.token}`,
+          'Content-Type': 'application/json',
         },
         body: JSON.stringify({ typeOfRequests: 'assignedToMe' }),
         signal,
@@ -68,9 +57,13 @@ export default function MyRepairsPage() {
       if (response.status === 404)
         throw new Error('Přehled vašich oprav nebyl nalezen. Ověřte prosím napojení backendu.');
       if (!response.ok) throw new Error(data.message || 'Opravy se nepodařilo načíst.');
-      const rows = data;
-      if (!Array.isArray(rows)) throw new Error('Server vrátil neočekávaný formát přehledu oprav.');
-      setRepairs(rows);
+      if (Array.isArray(data)) {
+        setRepairs(data);
+      } else if (data.message === 'You have no assigned repair requests') {
+        setRepairs([]);
+      } else {
+        throw new Error('Server vrátil neočekávaný formát přehledu oprav.');
+      }
     } catch (err) {
       if (err.name !== 'AbortError') setError(err.message || 'Nepodařilo se spojit se serverem.');
     } finally {
@@ -84,12 +77,7 @@ export default function MyRepairsPage() {
     return () => controller.abort();
   }, [session?.token]);
 
-  const planned = useMemo(() => repairs.filter((item) => getStatus(item) === 'planned'), [repairs]);
-  const completed = useMemo(
-    () => repairs.filter((item) => getStatus(item) === 'completed'),
-    [repairs],
-  );
-  const visible = filter === 'planned' ? planned : completed;
+  const visible = useMemo(() => repairs, [repairs]);
 
   return (
     <div className="browse-page">
@@ -114,7 +102,7 @@ export default function MyRepairsPage() {
         <div className="my-repairs-heading">
           <span className="eyebrow">DOBROVOLNICKÁ ZÓNA</span>
           <h1>Moje opravy</h1>
-          <p>Na jednom místě najdete opravy, které jste přijali, i ty, které už máte za sebou.</p>
+          <p>Přehled požadavků, které jsou přiřazeny k vašemu dobrovolnickému účtu.</p>
         </div>
 
         <div className="my-repairs-calendar-link">
@@ -126,35 +114,9 @@ export default function MyRepairsPage() {
         <div className="my-repairs-stats">
           <div>
             <CalendarDays />
-            <strong>{planned.length}</strong>
-            <span>naplánované opravy</span>
+            <strong>{repairs.length}</strong>
+            <span>přiřazené požadavky</span>
           </div>
-          <div>
-            <CheckCircle2 />
-            <strong>{completed.length}</strong>
-            <span>dokončené opravy</span>
-          </div>
-        </div>
-
-        <div className="my-repairs-tabs" role="tablist" aria-label="Typ oprav">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={filter === 'planned'}
-            className={filter === 'planned' ? 'active' : ''}
-            onClick={() => setFilter('planned')}
-          >
-            <Clock3 size={17} /> Naplánované <span>{planned.length}</span>
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={filter === 'completed'}
-            className={filter === 'completed' ? 'active' : ''}
-            onClick={() => setFilter('completed')}
-          >
-            <CheckCircle2 size={17} /> Dokončené <span>{completed.length}</span>
-          </button>
         </div>
 
         {loading ? (
@@ -183,22 +145,12 @@ export default function MyRepairsPage() {
           </div>
         ) : visible.length === 0 ? (
           <div className="my-repairs-empty">
-            {filter === 'planned' ? <CalendarDays size={34} /> : <CheckCircle2 size={34} />}
-            <h2>
-              {filter === 'planned'
-                ? 'Zatím nemáte žádné naplánované opravy'
-                : 'Zatím nemáte žádné dokončené opravy'}
-            </h2>
-            <p>
-              {filter === 'planned'
-                ? 'Až si vás zákazník vybere a domluvíte termín opravy, zobrazí se zde.'
-                : 'Po dokončení opravy ji zde najdete spolu s jejím výsledkem.'}
-            </p>
-            {filter === 'planned' && (
-              <Link className="button button-primary" to="/requests">
-                Prohlédnout dostupné opravy
-              </Link>
-            )}
+            <CalendarDays size={34} />
+            <h2>Zatím nemáte žádné přiřazené požadavky</h2>
+            <p>Požadavky se zde zobrazí, až budou přiřazeny k vašemu účtu.</p>
+            <Link className="button button-primary" to="/requests">
+              Prohlédnout dostupné opravy
+            </Link>
           </div>
         ) : (
           <div className="my-repairs-list">
@@ -206,9 +158,9 @@ export default function MyRepairsPage() {
               const id = item.id;
               const title = item.name;
               const category = item.category;
-              const repairDate = getRepairDate(item);
+              const creationDate = item.creationDate;
               return (
-                <article className="my-repair-card" key={id}>
+                <article className="my-repair-card" key={id || index}>
                   <div className="my-repair-icon">
                     <Wrench size={22} />
                   </div>
@@ -216,9 +168,9 @@ export default function MyRepairsPage() {
                     <div className="my-repair-top">
                       <span className="category-label">{category}</span>
                       <span
-                        className={`status ${filter === 'planned' ? 'status-open' : 'status-completed'}`}
+                        className={`status ${item.requestStatus === 'planned' ? 'status-open' : ''}`}
                       >
-                        {filter === 'planned' ? 'Naplánováno' : 'Dokončeno'}
+                        {item.requestStatus}
                       </span>
                     </div>
                     <h2>{title}</h2>
@@ -227,11 +179,11 @@ export default function MyRepairsPage() {
                         <UserRound size={15} /> {getRequester(item)}
                       </span>
                       <span>
-                        <CalendarDays size={15} /> {dateLabel(repairDate)}
+                        <CalendarDays size={15} /> {dateLabel(creationDate)}
                       </span>
                     </div>
                     <div className="my-repair-footer">
-                      <span>{filter === 'planned' ? 'Termín opravy' : 'Datum opravy'}</span>
+                      <span>Vytvořeno</span>
                       {id ? (
                         <Link to={`/requests/${encodeURIComponent(id)}`}>
                           Zobrazit detail <ClipboardList size={16} />
