@@ -1,41 +1,30 @@
 import { Link } from 'react-router-dom';
-import { ArrowLeft, CalendarDays, Coffee, AlertCircle } from 'lucide-react';
-import { useAuth } from '../auth/AuthContext.jsx';
+import { ArrowLeft, CalendarDays, AlertCircle } from 'lucide-react';
 
 export default function RepairsCalendarPage() {
-  const { session } = useAuth();
-
   return (
-    <div className="browse-page">
-      <header className="browse-header">
-        <Link className="brand" to="/">
-          <span className="brand-mark"><Coffee /></span>
-          <b>Repair Café</b>
-        </Link>
-        <nav>
-          <Link to="/requests">Dostupné opravy</Link>
-          <Link to="/my-repairs">Moje opravy</Link>
-          <span className="signed-in-label">{session?.user?.name || session?.user?.email || 'Dobrovolník'}</span>
-        </nav>
-      </header>
-      <main className="calendar-page">
-        <Link className="detail-back" to="/my-repairs">
-          <ArrowLeft size={17} /> Zpět na moje opravy
-        </Link>
-        <div className="calendar-heading">
-          <span className="eyebrow">DOBROVOLNICKÁ ZÓNA</span>
-          <h1>Kalendář oprav</h1>
-          <p>Přehled naplánovaných oprav</p>
+    <main className="page-area calendar-page">
+      <Link className="detail-back" to="/my-repairs">
+        <ArrowLeft size={17} /> Zpět na moje opravy
+      </Link>
+      <div className="calendar-heading">
+        <span className="eyebrow">DOBROVOLNICKÁ ZÓNA</span>
+        <h1>Kalendář oprav</h1>
+        <p>Přehled naplánovaných oprav</p>
+      </div>
+      <section className="repairs-calendar calendar-unavailable" role="status" aria-live="polite">
+        <div className="calendar-unavailable-icon"><CalendarDays size={28} /></div>
+        <div>
+          <h2>Kalendář zatím nemá žádné dostupné termíny</h2>
+          <p>
+            Backend aktuálně neposkytuje datum ani čas domluvené opravy. Jakmile bude
+            doplněno plánování termínů, zobrazí se zde vaše naplánované opravy.
+          </p>
+          <Link className="button button-secondary" to="/my-repairs">
+            Zpět na moje opravy
+          </Link>
         </div>
-        <section className="calendar-state calendar-error" role="status">
-          <AlertCircle />
-          <div>
-            <strong>Kalendář zatím není možné naplnit</strong>
-            <p>Aktuální backend neobsahuje datum ani čas domluvené opravy. Kalendář bude možné zapojit po doplnění API pro plánování termínů.</p>
-          </div>
-        </section>
-      </main>
-      <footer className="request-footer">Repair Café · Komunitní opravy</footer>
-    </div>
+      </section>
+    </main>
   );
 }

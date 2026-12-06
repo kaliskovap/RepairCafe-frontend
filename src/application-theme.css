@@ -137,9 +137,12 @@
 .admin-sidebar>button:focus-visible,.volunteer-sidebar button:focus-visible{outline:3px solid #779a62;outline-offset:2px}
 
 
-/* Image sizing: preserve source proportions throughout the application. */
-.app img {
+/* User-provided and content images: always show the complete image (no cropping).
+   The landing hero remains a decorative full-bleed banner and intentionally uses cover. */
+img:not(.landing-hero-photo) {
   max-width: 100%;
+  object-fit: contain !important;
+  object-position: center;
 }
 .request-card .photo-wrap img,
 .my-row > img,
@@ -149,9 +152,9 @@
 .interest-person img,
 .person-row img,
 .upload-row img,
-.figma-landing-card > img {
-  object-fit: contain !important;
-  object-position: center;
+.figma-landing-card > img,
+.available-card-photo img,
+.my-repair-photo img {
   background: #f1efe8;
 }
 .request-card .photo-wrap img {
@@ -252,6 +255,12 @@
 .interests-content{max-width:1100px!important}.interests-heading h1{font-size:28px;margin:5px 0}.interests-summary{background:#f0eadf;border-radius:11px;padding:15px 18px;margin:18px 0}.interest-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.interest-card{background:#fffdfa;border:1px solid #e8e0d5;border-radius:12px;padding:18px;box-shadow:0 2px 5px #26392c0c}.interest-card-top{display:flex;align-items:center;gap:12px}.interest-avatar{width:42px;height:42px;border-radius:50%;background:#dce8d2;color:#174632;display:grid;place-items:center;font-weight:750}.interest-card-main{flex:1;min-width:0}.interest-message{font-size:12px;line-height:1.55;background:#f6f2e9;border-radius:8px;padding:12px;margin:14px 0}.interest-card-footer,.interest-actions{display:flex;justify-content:flex-end;gap:9px;align-items:center}.repair-count{font-size:11px;color:#68736b}.selection-dialog{background:#fffdfa;border:1px solid #e8e0d5;border-radius:14px;padding:26px;box-shadow:0 15px 50px #17241e30}
 /* Moje opravy */
 .my-repairs-content{max-width:1250px!important}.my-repairs-heading{margin:12px 0 22px}.my-repairs-heading h1{font-size:28px;margin:5px 0}.my-repairs-heading p{font-size:13px}.my-repairs-calendar-link{display:flex;justify-content:flex-end;margin:-58px 0 20px}.my-repairs-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}.my-repairs-stats>div{background:#fffdfa;border:1px solid #e8e0d5;border-radius:11px;padding:17px;display:flex;align-items:center;gap:12px}.my-repairs-stats svg{color:#557a58}.my-repairs-stats strong{font-size:23px;color:#174632}.my-repairs-stats span{font-size:12px;color:#68736b}.my-repairs-tabs{display:flex;gap:5px;border-bottom:1px solid #ddd5c7;margin:20px 0}.my-repairs-tabs button{border:0;background:transparent;padding:12px 15px;color:#536057;font-size:12px;border-bottom:3px solid transparent}.my-repairs-tabs button.active{color:#174632;border-bottom-color:#075039;font-weight:700}.my-repairs-list{display:grid;gap:12px}.my-repair-card{background:#fffdfa;border:1px solid #e8e0d5;border-radius:11px;padding:16px;display:flex;align-items:center;gap:15px}.my-repair-main{flex:1}.my-repair-meta{font-size:11px;color:#68736b}.my-repair-top{display:flex;justify-content:space-between;gap:12px}
+/* Kalendář oprav – empty state grounded in the current backend contract. */
+.calendar-unavailable{display:flex;align-items:flex-start;gap:16px;padding:26px;background:#fffdfa;border:1px solid #e8e0d5;border-radius:13px;box-shadow:0 2px 5px #26392c0c}
+.calendar-unavailable-icon{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:12px;background:#edf2e8;color:#315b3d}
+.calendar-unavailable h2{font-size:16px;color:#174632;margin:2px 0 8px}
+.calendar-unavailable p{max-width:760px;font-size:12px;line-height:1.6;color:#68736b;margin:0 0 16px}
+@media(max-width:620px){.calendar-unavailable{padding:18px;gap:12px}.calendar-unavailable-icon{width:40px;height:40px;flex-basis:40px}}
 /* Kalendář */
 .calendar-page{max-width:1250px!important}.calendar-heading h1{font-size:28px;margin:5px 0}.repairs-calendar{background:#fffdfa;border:1px solid #e8e0d5;border-radius:13px;padding:20px;box-shadow:0 2px 5px #26392c0c}.calendar-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.calendar-navigation,.calendar-modes{display:flex;align-items:center;gap:6px}.calendar-navigation button,.calendar-modes button{border:1px solid #ded8cd;background:#fffdfa;color:#174632;border-radius:7px;padding:8px 11px;font-size:11px}.calendar-modes button.active{background:#dce8d2;border-color:#c7d7bd;font-weight:700}.calendar-weekday{color:#68736b;font-size:11px;font-weight:700;text-align:center;padding:10px}.calendar-date{min-height:100px;background:#fffdfa;border:1px solid #e8e0d5;padding:7px}.calendar-event{display:block;background:#e1edf7;color:#37678c;border-radius:5px;padding:5px;margin-top:5px;font-size:10px;overflow:hidden;text-overflow:ellipsis}.calendar-today{outline:2px solid #77916b;outline-offset:-2px}.calendar-legend{display:flex;gap:15px;font-size:11px;color:#68736b;margin-top:15px}
 /* Administrace uživatelů */
