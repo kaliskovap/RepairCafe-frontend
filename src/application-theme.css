@@ -432,3 +432,20 @@ img:not(.landing-hero-photo) {
 .admin-overview-note p{margin:12px 0 0}
 @media(max-width:850px){.admin-overview-layout{grid-template-columns:1fr}.admin-overview-layout .admin-sidebar{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-overview-layout .admin-sidebar h2{grid-column:1/-1}}
 @media(max-width:560px){.admin-overview-layout .admin-sidebar{grid-template-columns:1fr}.admin-overview-shortcut{align-items:flex-start;flex-wrap:wrap}.admin-overview-shortcut-action{margin-left:56px}}
+
+/* Administrace – správa požadavků (stav podle skutečného backend API). */
+.admin-requests-layout{grid-template-columns:235px minmax(0,1fr);gap:24px;align-items:start}
+.admin-requests-sidebar{display:grid;gap:7px}
+.admin-requests-sidebar a,.admin-requests-sidebar .admin-side-current{display:flex;align-items:center;gap:11px;padding:12px 13px;border-radius:8px;color:#425448;text-decoration:none;font-size:12px;font-weight:650}
+.admin-requests-sidebar a:hover{background:#edf2e8}
+.admin-requests-sidebar .admin-side-current{background:#e8efe3;color:#174632}
+.admin-requests-title h1{margin:5px 0 7px;font-size:30px;color:#174632}
+.admin-requests-title p{margin:0;color:#68736b;font-size:13px}
+.admin-requests-unavailable{display:flex;align-items:flex-start;gap:15px;margin-top:22px;padding:23px;background:#fffdfa;border:1px solid #e8e0d5;border-radius:12px;box-shadow:0 2px 5px #26392c0c}
+.admin-requests-unavailable-icon{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;border-radius:10px;background:#f5eddf;color:#795b2b}
+.admin-requests-unavailable h2{margin:2px 0 9px;font-size:16px;color:#174632}
+.admin-requests-unavailable p{max-width:780px;margin:0 0 11px;color:#68736b;font-size:12px;line-height:1.65}
+.admin-requests-unavailable code{padding:1px 4px;background:#f1efe8;border-radius:4px;color:#394b3e;font-size:11px}
+.admin-requests-unavailable .button{display:inline-flex;align-items:center;justify-content:center;margin-top:5px}
+@media(max-width:850px){.admin-requests-layout{grid-template-columns:1fr}.admin-requests-sidebar{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-requests-sidebar h2{grid-column:1/-1}}
+@media(max-width:560px){.admin-requests-sidebar{grid-template-columns:1fr}.admin-requests-unavailable{padding:17px;gap:11px}.admin-requests-unavailable-icon{width:38px;height:38px;flex-basis:38px}}
