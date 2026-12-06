@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
-import { RefreshCw, Save, Search, ShieldCheck, Users } from 'lucide-react';
+import { CalendarDays, ClipboardList, LayoutDashboard, RefreshCw, Save, Search, ShieldCheck, Tag, Users, Wrench } from 'lucide-react';
 import { useAuth } from '../auth/AuthContext.jsx';
 
 const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/$/, '');
@@ -24,7 +24,12 @@ function AdminSidebar() {
   return (
     <aside className="filters admin-sidebar">
       <h2>Administrace</h2>
+      <Link to="/admin"><LayoutDashboard size={19} /><span>Přehled</span></Link>
+      <Link to="/admin/requests"><ClipboardList size={19} /><span>Správa požadavků</span></Link>
       <div className="admin-side-current"><Users size={19} /><span>Uživatelé a role</span></div>
+      <Link to="/admin/categories"><Tag size={19} /><span>Správa kategorií</span></Link>
+      <Link to="/requests"><Wrench size={19} /><span>Dostupné opravy</span></Link>
+      <Link to="/my-repairs/calendar"><CalendarDays size={19} /><span>Kalendář oprav</span></Link>
     </aside>
   );
 }

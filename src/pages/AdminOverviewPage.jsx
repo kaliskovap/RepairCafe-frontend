@@ -1,5 +1,5 @@
 import { Link, Navigate } from 'react-router-dom';
-import { ArrowRight, CalendarDays, ClipboardList, ShieldCheck, Users, Wrench, ListChecks } from 'lucide-react';
+import { ArrowRight, CalendarDays, ClipboardList, ShieldCheck, Users, Wrench, ListChecks, Tag } from 'lucide-react';
 import { useAuth } from '../auth/AuthContext.jsx';
 
 function AdminSidebar() {
@@ -9,6 +9,7 @@ function AdminSidebar() {
       <div className="admin-side-current"><ClipboardList size={19} /><span>Přehled</span></div>
       <Link to="/admin/requests"><ListChecks size={19} /><span>Správa požadavků</span></Link>
       <Link to="/admin/users"><Users size={19} /><span>Uživatelé a role</span></Link>
+      <Link to="/admin/categories"><Tag size={19} /><span>Správa kategorií</span></Link>
       <Link to="/requests"><Wrench size={19} /><span>Dostupné opravy</span></Link>
       <Link to="/my-repairs/calendar"><CalendarDays size={19} /><span>Kalendář oprav</span></Link>
     </aside>
@@ -53,6 +54,7 @@ export default function AdminOverviewPage() {
         <div className="admin-overview-shortcuts">
           <Shortcut to="/admin/requests" icon={ListChecks} title="Správa požadavků" description="Administrátorský seznam bude dostupný po doplnění API endpointu." action="Zobrazit stav" />
           <Shortcut to="/admin/users" icon={Users} title="Uživatelé a role" description="Zobrazit registrované uživatele a spravovat jejich role." action="Otevřít správu" />
+          <Shortcut to="/admin/categories" icon={Tag} title="Správa kategorií" description="Přehled současných kategorií a stav napojení na backend." action="Zobrazit stav" />
           <Shortcut to="/requests" icon={Wrench} title="Dostupné opravy" description="Prohlédnout požadavky dostupné k opravě." action="Zobrazit požadavky" />
           <Shortcut to="/my-repairs/calendar" icon={CalendarDays} title="Kalendář oprav" description="Otevřít kalendář; termíny zatím nejsou dostupné z backendu." action="Otevřít kalendář" />
         </div>

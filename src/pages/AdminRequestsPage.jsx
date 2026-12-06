@@ -1,5 +1,5 @@
 import { Link, Navigate } from 'react-router-dom';
-import { AlertCircle, ClipboardList, LayoutDashboard, Users, Wrench } from 'lucide-react';
+import { AlertCircle, CalendarDays, ClipboardList, LayoutDashboard, Tag, Users, Wrench } from 'lucide-react';
 import { useAuth } from '../auth/AuthContext.jsx';
 
 function AdminSidebar() {
@@ -9,6 +9,8 @@ function AdminSidebar() {
       <Link to="/admin"><LayoutDashboard size={19} /><span>Přehled</span></Link>
       <div className="admin-side-current"><ClipboardList size={19} /><span>Správa požadavků</span></div>
       <Link to="/admin/users"><Users size={19} /><span>Uživatelé a role</span></Link>
+      <Link to="/admin/categories"><Tag size={19} /><span>Správa kategorií</span></Link>
+      <Link to="/my-repairs/calendar"><CalendarDays size={19} /><span>Kalendář oprav</span></Link>
       <Link to="/requests"><Wrench size={19} /><span>Dostupné opravy</span></Link>
     </aside>
   );
