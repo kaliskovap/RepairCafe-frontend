@@ -14,6 +14,7 @@ import bikePhoto from '../assets/bike.jpg';
 import chairPhoto from '../assets/chair.jpg';
 import lampPhoto from '../assets/lamp.jpg';
 import bagPhoto from '../assets/toaster.jpg';
+import drawerPhoto from '../assets/drawer.jpg';
 
 const requestPhotos = {
   '1': radioPhoto,
@@ -21,6 +22,7 @@ const requestPhotos = {
   '3': bikePhoto,
   '4': bagPhoto,
   '5': lampPhoto,
+  '6': drawerPhoto,
 };
 
 function formatDate(value) {
@@ -65,7 +67,7 @@ export default function RequestDetailPage() {
 
   const status = String(request.requestStatus || '');
   const isPlanned = status === 'planned';
-  const statusLabel = isPlanned ? 'Naplánováno' : status || 'Stav není uveden';
+  const statusLabel = isPlanned ? 'Naplánováno' : status === 'open' ? 'Otevřeno' : status === 'completed' ? 'Dokončeno' : status || 'Stav není uveden';
   const image = request.picture || requestPhotos[String(request.id)];
   const creatorName = request.creator?.name || '—';
 
