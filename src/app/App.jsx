@@ -5,6 +5,7 @@ import RequestsPage from '../pages/RequestsPage.jsx';
 import RequestDetailPage from '../pages/RequestDetailPage.jsx';
 import RequestInterestsPage from '../pages/RequestInterestsPage.jsx';
 import MyRepairsPage from '../pages/MyRepairsPage.jsx';
+import MyRequestsPage from '../pages/MyRequestsPage.jsx';
 import RepairsCalendarPage from '../pages/RepairsCalendarPage.jsx';
 import LoginPage from '../pages/LoginPage.jsx';
 import AdminUsersPage from '../pages/AdminUsersPage.jsx';
@@ -23,6 +24,7 @@ export default function App() {
       <Route path="/requests/:id" element={<RequestDetailPage />} />
       <Route path="/requests/:id/interests" element={<RequestInterestsPage />} />
       <Route path="/my-repairs" element={<MyRepairsPage />} />
+      <Route path="/my-requests" element={<MyRequestsPage />} />
       <Route path="/my-repairs/calendar" element={<RepairsCalendarPage />} />
       <Route path="/admin/users" element={<AdminUsersPage />} />
     </Route>
