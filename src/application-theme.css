@@ -284,3 +284,21 @@
  .request-detail-content .detail-image{height:240px;max-height:260px}
  .detail-aside .interest-actions{flex-wrap:wrap}
 }
+
+/* Detail požadavku: fotografie se zobrazují celé, bez ořezu. */
+.request-detail-page .detail-main > img.detail-image {
+  display: block;
+  width: 100%;
+  height: clamp(240px, 34vw, 420px);
+  max-height: 420px;
+  padding: 10px;
+  object-fit: contain !important;
+  object-position: center;
+  background: #f1efe8;
+}
+@media (max-width: 700px) {
+  .request-detail-page .detail-main > img.detail-image {
+    height: 240px;
+    max-height: 260px;
+  }
+}

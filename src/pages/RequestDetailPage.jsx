@@ -13,15 +13,15 @@ import radioPhoto from '../assets/radio.jpg';
 import bikePhoto from '../assets/bike.jpg';
 import chairPhoto from '../assets/chair.jpg';
 import lampPhoto from '../assets/lamp.jpg';
-import bagPhoto from '../assets/toaster.jpg';
+import headphonesPhoto from '../assets/headphones.jpg';
 import drawerPhoto from '../assets/drawer.jpg';
 
 const requestPhotos = {
   '1': radioPhoto,
-  '2': chairPhoto,
-  '3': bikePhoto,
-  '4': bagPhoto,
-  '5': lampPhoto,
+  '2': bikePhoto,
+  '3': lampPhoto,
+  '4': chairPhoto,
+  '5': headphonesPhoto,
   '6': drawerPhoto,
 };
 
@@ -66,8 +66,14 @@ export default function RequestDetailPage() {
   }
 
   const status = String(request.requestStatus || '');
-  const isPlanned = status === 'planned';
-  const statusLabel = isPlanned ? 'Naplánováno' : status === 'open' ? 'Otevřeno' : status === 'completed' ? 'Dokončeno' : status || 'Stav není uveden';
+  const statusLabels = {
+    open: 'Otevřeno',
+    planned: 'Naplánováno',
+    completed: 'Dokončeno',
+  };
+  const statusClasses = { open: 'open', planned: 'planned', completed: 'done' };
+  const statusLabel = statusLabels[status] || status || 'Stav není uveden';
+  const statusClass = statusClasses[status] || '';
   const image = request.picture || requestPhotos[String(request.id)];
   const creatorName = request.creator?.name || '—';
 
@@ -83,7 +89,7 @@ export default function RequestDetailPage() {
             <h2>{request.name || 'Požadavek na opravu'}</h2>
             <div className="detail-tags">
               <span>{request.category || 'Ostatní'}</span>
-              <span className={`status-pill${isPlanned ? ' planned' : ''}`}>{statusLabel}</span>
+              <span className={`status-pill${statusClass ? ` ${statusClass}` : ''}`}>{statusLabel}</span>
             </div>
             {image ? (
               <img
