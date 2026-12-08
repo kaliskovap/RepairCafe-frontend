@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowDown, ArrowRight, UserRound, Users, Wrench } from 'lucide-react';
+import { ArrowDown, ArrowRight, LogOut, UserRound, Users, Wrench } from 'lucide-react';
 import { useAuth } from '../auth/AuthContext.jsx';
 import logo from '../assets/repair-cafe-logo.png';
 import heroPhoto from '../assets/landing-hero-photo.png';
@@ -9,7 +9,7 @@ import landingRadio from '../assets/landing-radio.jpg';
 import bottomBanner from '../assets/landing-bottom.jpg';
 
 export default function LandingPage() {
-  const { session } = useAuth();
+  const { session, signOut } = useAuth();
   const navigate = useNavigate();
   const role = String(session?.user?.role || '').toLowerCase();
   const accountPath = role === 'admin' ? '/admin' : role === 'volunteer' ? '/my-repairs' : '/my-requests';
@@ -26,6 +26,11 @@ export default function LandingPage() {
         <Link className="landing-login" to={session ? accountPath : '/login'}>
           <UserRound /> {session ? (session.user?.name || 'Můj účet') : 'Přihlásit se'}
         </Link>
+        {session && (
+          <button className="landing-logout" type="button" onClick={signOut}>
+            <LogOut size={16} /> Odhlásit se
+          </button>
+        )}
       </header>
       <section className="landing-hero">
         <img className="landing-hero-photo" src={heroPhoto} alt="Kavárenský stůl s kávou a nářadím" />

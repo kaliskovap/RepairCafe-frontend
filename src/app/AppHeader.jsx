@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { NavLink, Link } from 'react-router-dom';
+import { NavLink, Link, useNavigate } from 'react-router-dom';
 import {
   Menu,
   X,
@@ -13,15 +13,22 @@ import {
   ListChecks,
   Tag,
   Info,
+  LogOut,
 } from 'lucide-react';
 import { useAuth } from '../auth/AuthContext.jsx';
 import logo from '../assets/repair-cafe-logo.png';
 
 export default function AppHeader() {
-  const { session } = useAuth();
+  const { session, signOut } = useAuth();
+  const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
   const role = String(session?.user?.role || '').toLowerCase();
   const closeMenu = () => setMenuOpen(false);
+  const handleSignOut = () => {
+    signOut();
+    closeMenu();
+    navigate('/', { replace: true });
+  };
 
   // Navigation follows the role-specific structure used in the original demo.
   const navigation = role === 'admin'
@@ -75,6 +82,11 @@ export default function AppHeader() {
           </Link>
         ) : (
           <Link className="shell-login" to="/login" onClick={closeMenu}><LogIn size={16} /> Přihlásit se</Link>
+        )}
+        {session && (
+          <button className="button button-secondary header-logout" type="button" onClick={handleSignOut}>
+            <LogOut size={15} /> <span>Odhlásit se</span>
+          </button>
         )}
       </div>
     </header>

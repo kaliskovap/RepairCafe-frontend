@@ -681,3 +681,34 @@ img:not(.landing-hero-photo) {
   .login-card { padding: 23px 18px; }
   .login-provider-panel { padding: 13px; }
 }
+
+
+/* S54 – email login, registration and explicit sign-out controls. */
+.auth-form { display: grid; gap: 2px; margin-top: 12px; }
+.auth-form .field { margin: 9px 0; }
+.auth-form .field > span { color: #39483d; font-size: 12px; font-weight: 700; }
+.auth-form .field input { min-height: 43px; }
+.auth-submit { width: 100%; min-height: 43px; margin-top: 8px; }
+.auth-submit:disabled { opacity: .65; cursor: wait; }
+.login-divider { display: flex; align-items: center; gap: 12px; margin: 19px 0 8px; color: #849087; font-size: 11px; }
+.login-divider::before, .login-divider::after { content: ''; height: 1px; flex: 1; background: #e8e2d8; }
+.auth-switch { margin: 15px 0 0 !important; color: #68736b !important; font-size: 12px !important; text-align: center; }
+.auth-switch button { border: 0; background: transparent; padding: 0; color: #075039; font-size: inherit; font-weight: 750; text-decoration: underline; text-underline-offset: 3px; }
+.auth-notice { margin: 12px 0 0; padding: 10px 12px; border-radius: 8px; background: #edf2e8; color: #44633f; font-size: 12px; }
+.header-logout { min-height: 34px; padding: 0 10px; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 11px; }
+.landing-logout { display: inline-flex; align-items: center; gap: 7px; margin-left: 12px; border: 1px solid #ffffff80; border-radius: 22px; background: transparent; color: #fff; padding: 9px 14px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.landing-logout:hover { background: #ffffff1a; }
+@media (max-width: 760px) {
+  .login-page { padding: 24px 14px; }
+  .login-card { padding: 24px 19px; margin: 28px auto; }
+  .login-topbar { gap: 10px; flex-wrap: wrap; }
+  .header-logout { padding: 0 7px; min-height: 30px; font-size: 10px; }
+  .header-logout svg { width: 13px; height: 13px; }
+  .landing-logout { margin-left: 0; padding: 7px 9px; font-size: 10px; }
+}
+@media (max-width: 430px) {
+  .header-logout span { display: none; }
+  .header-logout { width: 32px; justify-content: center; padding: 0; }
+  .landing-logout { gap: 4px; padding: 6px; font-size: 9px; }
+  .landing-logout svg { width: 13px; height: 13px; }
+}
