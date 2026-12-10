@@ -9,9 +9,10 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { useAuth } from '../auth/AuthContext.jsx';
+import { fetchRepairRequests } from '../api/repairRequests.js';
 import VolunteerSidebar from '../components/VolunteerSidebar.jsx';
+import { REQUEST_STATUS, normalizeRequestStatus, getRequestStatusInfo } from '../utils/requestStatus.js';
 
-const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/$/, '');
 function formatDate(value) {
   if (!value || value === '-') return '—';
   const raw = String(value);
@@ -24,12 +25,7 @@ function formatDate(value) {
 }
 
 function statusInfo(value) {
-  const status = String(value || '').toLowerCase();
-  if (status === 'planned') return { label: 'Naplánováno', className: 'planned' };
-  if (status === 'completed') return { label: 'Dokončeno', className: 'done' };
-  if (status === 'open') return { label: 'Otevřeno', className: 'open' };
-  if (status === 'cancelled' || status === 'canceled') return { label: 'Zrušeno', className: 'cancelled' };
-  return { label: value || 'Stav není uveden', className: '' };
+  return getRequestStatusInfo(value);
 }
 
 function requesterName(item) {
@@ -55,29 +51,17 @@ export default function MyRepairsPage() {
     setLoading(true);
     setError('');
     try {
-      const response = await fetch(`${API_URL}/repairRequests/getRequests`, {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${session.token}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ typeOfRequests: 'assignedToMe' }),
+      const data = await fetchRepairRequests({
+        token: session.token,
+        typeOfRequests: 'assignedToMe',
         signal,
       });
-      const data = await response.json().catch(() => ({}));
-      if (response.status === 401) throw new Error('Přihlášení vypršelo. Přihlaste se prosím znovu.');
-      if (response.status === 403) throw new Error('Přehled oprav je dostupný pouze uživateli s rolí dobrovolníka.');
-      if (!response.ok) throw new Error(data.message || 'Opravy se nepodařilo načíst.');
-
-      if (Array.isArray(data)) {
-        setRepairs(data);
-      } else if (data.message === 'You have no assigned repair requests') {
-        setRepairs([]);
-      } else {
-        throw new Error('Server vrátil neočekávaný formát přehledu oprav.');
-      }
+      setRepairs(data);
     } catch (err) {
-      if (err.name !== 'AbortError') setError(err.message || 'Nepodařilo se spojit se serverem.');
+      if (err.name !== 'AbortError') {
+        setRepairs([]);
+        setError(err.message || 'Opravy se nepodařilo načíst.');
+      }
     } finally {
       if (!signal?.aborted) setLoading(false);
     }
@@ -91,7 +75,7 @@ export default function MyRepairsPage() {
 
   const visibleRepairs = useMemo(() => {
     if (filter === 'all') return repairs;
-    return repairs.filter((item) => String(item.requestStatus || '').toLowerCase() === filter);
+    return repairs.filter((item) => normalizeRequestStatus(item.requestStatus) === (filter === 'completed' ? REQUEST_STATUS.CLOSED : filter));
   }, [repairs, filter]);
 
   return (
@@ -156,7 +140,7 @@ export default function MyRepairsPage() {
                     </div>
                     <div className="my-repair-status-column">
                       <span className={`my-repair-status ${status.className}`}>{status.label}</span>
-                      {String(item.requestStatus || '').toLowerCase() === 'completed' && item.closeDate
+                      {normalizeRequestStatus(item.requestStatus) === REQUEST_STATUS.CLOSED && item.closeDate
                         ? <small><CheckCircle2 size={13} /> Dokončeno {formatDate(item.closeDate)}</small>
                         : null}
                       <button className="button button-secondary my-repair-detail-disabled" type="button" disabled title="Backend zatím neposkytuje detail přiřazené opravy.">Zobrazit detail</button>

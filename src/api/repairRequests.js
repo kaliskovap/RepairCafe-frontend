@@ -1,0 +1,57 @@
+const API_URL = (import.meta.env?.VITE_API_URL || 'http://localhost:5000').replace(/\/$/, '');
+
+const EMPTY_MESSAGES = new Set([
+  'You have no repair requests',
+  'You have no assigned repair requests',
+]);
+
+/**
+ * Converts the current backend response into a predictable array.
+ * The BE returns either an array of rows or a message object when there are no rows.
+ */
+export function normalizeRepairRequestsResponse(data) {
+  if (Array.isArray(data)) return data;
+  if (data && typeof data === 'object' && EMPTY_MESSAGES.has(data.message)) return [];
+  return null;
+}
+
+/** Fetches the authenticated user's repair requests using the existing BE contract. */
+export async function fetchRepairRequests({ token, typeOfRequests, signal }) {
+  if (!token) throw new Error('Pro načtení požadavků je nutné přihlášení.');
+  if (!['myRequests', 'assignedToMe'].includes(typeOfRequests)) {
+    throw new Error('Neplatný typ požadavků.');
+  }
+
+  let response;
+  try {
+    response = await fetch(`${API_URL}/repairRequests/getRequests`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ typeOfRequests }),
+      signal,
+    });
+  } catch (error) {
+    if (error?.name === 'AbortError') throw error;
+    throw new Error('Nepodařilo se spojit se serverem. Zkontrolujte připojení a dostupnost backendu.');
+  }
+
+  const data = await response.json().catch(() => null);
+  if (response.status === 401) throw new Error('Přihlášení vypršelo. Přihlaste se prosím znovu.');
+  if (response.status === 403) {
+    throw new Error(typeOfRequests === 'assignedToMe'
+      ? 'Přehled oprav není pro tento účet dostupný.'
+      : 'Přehled požadavků není pro tento účet dostupný.');
+  }
+  if (!response.ok) {
+    throw new Error(data?.message || data?.error || `Server vrátil chybu (${response.status}).`);
+  }
+
+  const requests = normalizeRepairRequestsResponse(data);
+  if (requests === null) {
+    throw new Error('Server vrátil neočekávaný formát přehledu požadavků.');
+  }
+  return requests;
+}

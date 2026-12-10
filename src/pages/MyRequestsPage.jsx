@@ -10,8 +10,9 @@ import {
   Wrench,
 } from 'lucide-react';
 import { useAuth } from '../auth/AuthContext.jsx';
+import { fetchRepairRequests } from '../api/repairRequests.js';
+import { REQUEST_STATUS, normalizeRequestStatus, getRequestStatusInfo } from '../utils/requestStatus.js';
 
-const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/$/, '');
 const TABS = [
   { id: 'all', label: 'Všechny požadavky' },
   { id: 'open', label: 'Otevřené' },
@@ -31,20 +32,15 @@ function formatDate(value) {
 }
 
 function statusInfo(value) {
-  const status = String(value || '').toLowerCase();
-  if (status === 'open') return { label: 'Otevřeno', className: 'open' };
-  if (status === 'planned') return { label: 'Naplánováno', className: 'planned' };
-  if (status === 'completed') return { label: 'Dokončeno', className: 'completed' };
-  if (status === 'cancelled' || status === 'canceled') return { label: 'Zrušeno', className: 'cancelled' };
-  return { label: value || 'Stav není uveden', className: '' };
+  return getRequestStatusInfo(value);
 }
 
 function belongsToTab(request, tab) {
-  const status = String(request.requestStatus || '').toLowerCase();
+  const status = normalizeRequestStatus(request.requestStatus);
   if (tab === 'all') return true;
-  if (tab === 'open') return status === 'open';
-  if (tab === 'planned') return status === 'planned';
-  if (tab === 'closed') return ['completed', 'cancelled', 'canceled'].includes(status);
+  if (tab === 'open') return status === REQUEST_STATUS.PUBLIC;
+  if (tab === 'planned') return status === REQUEST_STATUS.PLANNED;
+  if (tab === 'closed') return status === REQUEST_STATUS.CLOSED;
   return true;
 }
 
@@ -66,29 +62,17 @@ export default function MyRequestsPage() {
     setLoading(true);
     setError('');
     try {
-      const response = await fetch(`${API_URL}/repairRequests/getRequests`, {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${session.token}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ typeOfRequests: 'myRequests' }),
+      const data = await fetchRepairRequests({
+        token: session.token,
+        typeOfRequests: 'myRequests',
         signal,
       });
-      const data = await response.json().catch(() => ({}));
-      if (response.status === 401) throw new Error('Přihlášení vypršelo. Přihlaste se prosím znovu.');
-      if (response.status === 403) throw new Error('Přehled požadavků není pro tento účet dostupný.');
-      if (!response.ok) throw new Error(data.message || 'Požadavky se nepodařilo načíst.');
-
-      if (Array.isArray(data)) {
-        setRequests(data);
-      } else if (data.message === 'You have no repair requests') {
-        setRequests([]);
-      } else {
-        throw new Error('Server vrátil neočekávaný formát přehledu požadavků.');
-      }
+      setRequests(data);
     } catch (err) {
-      if (err.name !== 'AbortError') setError(err.message || 'Nepodařilo se spojit se serverem.');
+      if (err.name !== 'AbortError') {
+        setRequests([]);
+        setError(err.message || 'Požadavky se nepodařilo načíst.');
+      }
     } finally {
       if (!signal?.aborted) setLoading(false);
     }

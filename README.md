@@ -28,3 +28,7 @@ Postup instalace a spuštění je popsán v `tests/visual-regression/README.md`.
 
 ## Poznámky k datům a API
 Některé obrazovky stále používají lokální ukázková data nebo očekávají API endpointy, které nemusejí být dostupné v aktuálním backendu. Tyto části jsou v příslušných obrazovkách označeny; samotný frontend jejich dostupnost negarantuje.
+
+## Dokumentace
+
+Podrobný popis architektury, rout, autentizace, konfigurace, API napojení, omezení a testování je v souboru [`DOKUMENTACE-FRONTENDU.md`](./DOKUMENTACE-FRONTENDU.md).
