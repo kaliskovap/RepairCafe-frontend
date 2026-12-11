@@ -83,3 +83,31 @@ export async function createRepairRequest({ token, request }) {
   }
   return data;
 }
+
+/** Uploads an optional repair-request photo using the backend's /upload endpoint. */
+export async function uploadRepairRequestPicture({ token, file }) {
+  if (!token) throw new Error('Pro nahrání fotografie se musíte přihlásit.');
+  if (!file) return '';
+
+  const formData = new FormData();
+  formData.append('picture', file);
+
+  let response;
+  try {
+    response = await fetch(`${API_URL}/upload`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}` },
+      body: formData,
+    });
+  } catch {
+    throw new Error('Fotografii se nepodařilo nahrát. Zkontrolujte připojení a dostupnost backendu.');
+  }
+
+  const data = await response.json().catch(() => null);
+  if (response.status === 401) throw new Error('Přihlášení vypršelo. Přihlaste se prosím znovu.');
+  if (response.status === 403) throw new Error('K nahrání fotografie nemáte oprávnění.');
+  if (!response.ok || !data?.url) {
+    throw new Error(data?.message || data?.error || `Fotografii se nepodařilo nahrát (${response.status}).`);
+  }
+  return data.url;
+}

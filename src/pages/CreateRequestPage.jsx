@@ -13,10 +13,10 @@ import {
   X,
 } from 'lucide-react';
 import { useAuth } from '../auth/AuthContext.jsx';
-import { createRepairRequest } from '../api/repairRequests.js';
+import { createRepairRequest, uploadRepairRequestPicture } from '../api/repairRequests.js';
 
 const CATEGORIES = ['Elektronika', 'Jízdní kola', 'Nábytek', 'Ostatní'];
-const MAX_PHOTO_SIZE = 5 * 1024 * 1024;
+const MAX_PHOTO_SIZE = 10 * 1024 * 1024;
 
 export default function CreateRequestPage() {
   const { session } = useAuth();
@@ -57,8 +57,8 @@ export default function CreateRequestPage() {
     setSubmitMessage('');
     if (!file) return;
 
-    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
-      setPhotoError('Vybraný soubor není podporovaný obrázek. Zvolte JPG, PNG nebo WebP.');
+    if (!['image/jpeg', 'image/png', 'image/gif'].includes(file.type)) {
+      setPhotoError('Vybraný soubor není podporovaný obrázek. Zvolte JPG, PNG nebo GIF.');
       event.target.value = '';
       return;
     }
@@ -86,21 +86,16 @@ export default function CreateRequestPage() {
       return;
     }
 
-    // Backend currently has no endpoint for uploading request photos.
-    // Do not silently discard a selected file.
-    if (photo) {
-      setPhotoError('Nahrávání fotografií k požadavkům zatím není na serveru dostupné. Odeberte fotografii a odešlete požadavek bez ní.');
-      return;
-    }
-
     setIsSubmitting(true);
     try {
+      const pictureUrl = await uploadRepairRequestPicture({ token: session.token, file: photo });
       await createRepairRequest({
         token: session.token,
         request: {
           name: form.name.trim(),
           category: form.category,
           description: form.description.trim(),
+          picture: pictureUrl,
           email: form.email.trim(),
           phone: form.phone.trim(),
         },
@@ -146,11 +141,11 @@ export default function CreateRequestPage() {
             <label className="upload-tile">
               <ImagePlus />
               <b>{photo ? 'Změnit fotografii' : 'Přidat fotografii'}</b>
-              <small>JPG, PNG nebo WebP · max. 5 MB</small>
+              <small>JPG, PNG nebo GIF · max. 10 MB</small>
               <input
                 ref={fileInputRef}
                 type="file"
-                accept="image/jpeg,image/png,image/webp"
+                accept="image/jpeg,image/png,image/gif"
                 onChange={handlePhotoChange}
                 aria-label="Vybrat fotografii předmětu"
               />
