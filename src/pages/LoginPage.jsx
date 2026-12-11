@@ -207,7 +207,6 @@ export default function LoginPage() {
               <ShieldCheck size={18} />
               <span>Heslo Google účtu aplikaci Repair Café nesdělujete. Ověření Google přihlášení probíhá přes Google.</span>
             </div>
-            <p className="login-note">Přihlášení přes Microsoft a Apple zatím není v aplikaci dostupné.</p>
           </>
         )}
       </section>

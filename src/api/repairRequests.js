@@ -55,3 +55,31 @@ export async function fetchRepairRequests({ token, typeOfRequests, signal }) {
   }
   return requests;
 }
+
+
+/** Creates a repair request for the currently authenticated user. */
+export async function createRepairRequest({ token, request }) {
+  if (!token) throw new Error('Pro vytvoření požadavku se musíte přihlásit.');
+
+  let response;
+  try {
+    response = await fetch(`${API_URL}/repairRequests/createRequest`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(request),
+    });
+  } catch {
+    throw new Error('Nepodařilo se spojit se serverem. Zkontrolujte připojení a dostupnost backendu.');
+  }
+
+  const data = await response.json().catch(() => null);
+  if (response.status === 401) throw new Error('Přihlášení vypršelo. Přihlaste se prosím znovu.');
+  if (response.status === 403) throw new Error('K vytvoření požadavku nemáte oprávnění.');
+  if (!response.ok) {
+    throw new Error(data?.message || data?.error || `Požadavek se nepodařilo uložit (${response.status}).`);
+  }
+  return data;
+}

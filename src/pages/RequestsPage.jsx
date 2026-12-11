@@ -18,7 +18,6 @@ export default function RequestsPage() {
             <p>Backend v aktuální verzi neposkytuje endpoint pro načtení veřejných požadavků. Nezobrazujeme proto ukázkové záznamy, které by mohly působit jako skutečné požadavky.</p>
             <Link className="btn-primary" to="/my-repairs">Přejít na moje opravy</Link>
           </div>
-          <p className="prototype-note">Vyhledávání, filtrování a řazení bude možné zapnout po doplnění veřejného API endpointu.</p>
         </section>
       </div>
     </main>

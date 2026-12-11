@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   AlertCircle,
   Camera,
@@ -12,11 +12,16 @@ import {
   Wrench,
   X,
 } from 'lucide-react';
+import { useAuth } from '../auth/AuthContext.jsx';
+import { createRepairRequest } from '../api/repairRequests.js';
 
 const CATEGORIES = ['Elektronika', 'Jízdní kola', 'Nábytek', 'Ostatní'];
 const MAX_PHOTO_SIZE = 5 * 1024 * 1024;
 
 export default function CreateRequestPage() {
+  const { session } = useAuth();
+  const navigate = useNavigate();
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [form, setForm] = useState({
     name: '',
     category: 'Elektronika',
@@ -71,11 +76,44 @@ export default function CreateRequestPage() {
     if (fileInputRef.current) fileInputRef.current.value = '';
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
-    setSubmitMessage(
-      'Požadavek zatím nelze uložit. Backendový endpoint POST /repairRequests/createRequest vyžaduje ID konkrétního dobrovolníka a řetězec s URL fotografie. Aplikace zatím nemá endpoint pro výběr dobrovolníka ani nahrání fotografie požadavku. Formulář proto data pouze zkontroluje a nic neodesílá.',
-    );
+    setSubmitMessage('');
+    setPhotoError('');
+
+    if (!session?.token) {
+      navigate('/login', { state: { from: '/requests/new' } });
+      return;
+    }
+
+    // Backend currently has no endpoint for uploading request photos.
+    // Do not silently discard a selected file.
+    if (photo) {
+      setPhotoError('Nahrávání fotografií k požadavkům zatím není na serveru dostupné. Odeberte fotografii a odešlete požadavek bez ní.');
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      await createRepairRequest({
+        token: session.token,
+        request: {
+          name: form.name.trim(),
+          category: form.category,
+          description: form.description.trim(),
+          email: form.email.trim(),
+          phone: form.phone.trim(),
+        },
+      });
+      navigate('/my-requests', {
+        replace: true,
+        state: { notice: 'Požadavek byl úspěšně vytvořen.' },
+      });
+    } catch (error) {
+      setSubmitMessage(error.message || 'Požadavek se nepodařilo uložit.');
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -161,9 +199,6 @@ export default function CreateRequestPage() {
             placeholder="Popište, jak se závada projevuje a co jste již vyzkoušeli. Můžete také uvést, které dny a časy se vám pro opravu hodí."
           />
         </label>
-        <p className="field-hint">
-          <CircleHelp size={15} /> Popište, jak se závada projevuje a co jste případně již vyzkoušeli. Můžete také uvést, které dny a časy během týdne se vám pro opravu obvykle hodí.
-        </p>
 
         <div className="form-separator" />
         <h2>Kontaktní údaje</h2>
@@ -211,8 +246,8 @@ export default function CreateRequestPage() {
           <span className="create-required-note"><em>*</em> Povinné údaje</span>
           <div>
             <Link className="button button-secondary" to="/my-requests">Zrušit</Link>
-            <button className="button button-primary" type="submit">
-              <Plus size={17} /> Vytvořit požadavek
+            <button className="button button-primary" type="submit" disabled={isSubmitting}>
+              <Plus size={17} /> {isSubmitting ? 'Ukládám…' : 'Vytvořit požadavek'}
             </button>
           </div>
         </div>

@@ -189,9 +189,6 @@ export default function MyRequestsPage() {
           })}
         </div>
       )}
-      <p className="prototype-note customer-requests-note">
-        Přehled se načítá z backendu. Zobrazené informace vycházejí z polí požadavku; detail, seznam zájemců a změny stavu zatím nejsou v backendu dostupné.
-      </p>
     </main>
   );
 }
