@@ -1,5 +1,16 @@
 const API_URL = (import.meta.env?.VITE_API_URL || 'http://localhost:5000').replace(/\/$/, '');
 
+/** Resolves backend-relative upload paths against the API host, not the Vite frontend host. */
+export function resolveRepairRequestPictureUrl(picture) {
+  if (!picture || typeof picture !== 'string') return '';
+  if (/^(https?:)?\/\//i.test(picture) || picture.startsWith('data:') || picture.startsWith('blob:')) return picture;
+  try {
+    return new URL(picture, `${API_URL}/`).toString();
+  } catch {
+    return picture;
+  }
+}
+
 const EMPTY_MESSAGES = new Set([
   'You have no repair requests',
   'You have no assigned repair requests',
@@ -109,5 +120,5 @@ export async function uploadRepairRequestPicture({ token, file }) {
   if (!response.ok || !data?.url) {
     throw new Error(data?.message || data?.error || `Fotografii se nepodařilo nahrát (${response.status}).`);
   }
-  return data.url;
+  return resolveRepairRequestPictureUrl(data.url);
 }

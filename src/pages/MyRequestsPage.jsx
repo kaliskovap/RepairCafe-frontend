@@ -1,3 +1,4 @@
+import { resolveRepairRequestPictureUrl } from '../api/repairRequests.js';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -171,7 +172,7 @@ export default function MyRequestsPage() {
               <article className="customer-request-row" key={request.id ?? index}>
                 <div className="customer-request-photo">
                   {request.picture
-                    ? <img src={request.picture} alt={request.name || 'Fotografie opravovaného předmětu'} loading="lazy" />
+                    ? <img src={resolveRepairRequestPictureUrl(request.picture)} alt={request.name || 'Fotografie opravovaného předmětu'} loading="lazy" />
                     : <Wrench size={24} aria-hidden="true" />}
                 </div>
                 <div className="customer-request-main">
