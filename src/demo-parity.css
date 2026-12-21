@@ -186,7 +186,7 @@
     font-size: 10px;
   }
 }
-@media (max-width: 420px) {
+@media (max-width: 360px) {
   .app-frame .available-grid {
     grid-template-columns: 1fr;
     gap: 11px;
@@ -216,4 +216,193 @@
 .app-frame img:not(.landing-hero-photo) {
   object-fit: contain !important;
   object-position: center;
+}
+
+/* Aplikace: společná postranní navigace a obsahový sloupec. */
+.app-shell:has(.app-sidebar) {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  min-height: calc(100vh - 66px);
+  max-width: 1600px;
+  margin: 0 auto;
+}
+.app-shell:not(:has(.app-sidebar)) { display: block; }
+.app-sidebar {
+  align-self: stretch;
+  min-width: 0;
+  padding: 27px 15px;
+  background: #fffdfa;
+  border-right: 1px solid #e7e0d5;
+}
+.app-sidebar h2 {
+  margin: 0 0 17px;
+  padding: 0 11px;
+  color: #254331;
+  font-size: 14px;
+  font-weight: 750;
+}
+.app-sidebar nav { display: grid; gap: 4px; }
+.app-sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  min-height: 42px;
+  padding: 10px 11px;
+  border-radius: 8px;
+  color: #4d5b50;
+  font-size: 12px;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.app-sidebar-link svg { flex: 0 0 auto; color: #31563d; }
+.app-sidebar-link span { min-width: 0; overflow-wrap: anywhere; }
+.app-sidebar-link:hover { background: #f0ede5; color: #263b2d; }
+.app-sidebar-link.active { background: #dce8d2; color: #214832; font-weight: 700; }
+.app-sidebar-about { margin-top: 10px; border-top: 1px solid #e7e0d5; border-radius: 0 0 8px 8px; padding-top: 16px; }
+.app-main { min-width: 0; }
+.app-main .page-area { max-width: 1440px; width: 100%; }
+.app-main .admin-layout,
+.app-main .my-repairs-layout { display: block; }
+.app-main .admin-content,
+.app-main .my-repairs-main { min-width: 0; }
+.app-main .calendar-page { max-width: 1250px !important; }
+
+/* Karty dostupných oprav: přirozená šířka, čitelný text a žádné překrývání štítků. */
+.app-frame .available-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr));
+  align-items: stretch;
+  gap: 18px;
+}
+.app-frame .available-card { min-width: 0; overflow: visible; }
+.app-frame .available-card-photo {
+  height: auto;
+  aspect-ratio: 16 / 9;
+  flex: 0 0 auto;
+  border-radius: 12px 12px 0 0;
+}
+.app-frame .available-card-photo img { object-fit: contain !important; }
+.app-frame .available-card-content { min-width: 0; gap: 0; padding: 14px; }
+.app-frame .available-card-tags {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+.app-frame .available-open-badge {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 5px 10px;
+  white-space: nowrap;
+}
+.app-frame .available-card h2 {
+  overflow-wrap: anywhere;
+  word-break: normal;
+  font-size: 16px;
+  line-height: 1.35;
+}
+.app-frame .available-card-content > p {
+  min-height: 0;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.app-frame .available-card-meta { flex-wrap: wrap; font-size: 10px; line-height: 1.4; }
+.app-frame .available-card-meta span { overflow-wrap: anywhere; }
+.app-frame .available-card-button {
+  min-height: 42px;
+  padding: 9px 12px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  line-height: 1.3;
+}
+.app-frame .available-card-content small { margin-top: auto; line-height: 1.45; }
+.my-repairs-filter-nav { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 18px; }
+.my-repairs-filter-nav a { display: inline-flex; align-items: center; min-height: 36px; padding: 8px 12px; border-radius: 8px; color: #4d5b50; background: #f0ede5; font-size: 12px; }
+.my-repairs-filter-nav a.active { background: #dce8d2; color: #214832; font-weight: 700; }
+
+@media (max-width: 850px) {
+  .app-shell:has(.app-sidebar) { grid-template-columns: 205px minmax(0, 1fr); }
+  .app-sidebar { padding: 20px 10px; }
+  .app-sidebar-link { padding: 9px; font-size: 11px; }
+}
+@media (max-width: 700px) {
+  .app-shell:has(.app-sidebar) { display: flex; flex-direction: column; }
+  .app-sidebar { padding: 11px 12px; border-right: 0; border-bottom: 1px solid #e7e0d5; }
+  .app-sidebar h2 { margin: 0 0 7px; padding: 0 4px; font-size: 12px; }
+  .app-sidebar nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .app-sidebar-link { width: 100%; min-height: 42px; padding: 9px 10px; gap: 8px; font-size: 11px; }
+  .app-sidebar-link svg { width: 15px; height: 15px; }
+  .app-sidebar-about { margin: 0; border: 0; padding: 7px 9px; }
+  .app-frame .available-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+  .app-frame .available-card-photo { aspect-ratio: 16 / 8; }
+  .app-frame .available-card-content { padding: 13px 14px 14px; }
+  .app-frame .available-card h2 { font-size: 16px; }
+  .app-frame .available-card-content > p { font-size: 12px; }
+  .app-frame .available-card-meta { display: flex; }
+  .app-frame .available-card-button { min-height: 42px; font-size: 12px; }
+  .app-main .admin-layout,
+  .app-main .my-repairs-layout { display: block; }
+}
+@media (max-width: 360px) {
+  .app-sidebar nav { grid-template-columns: minmax(0, 1fr); }
+  .app-sidebar-link { font-size: 10px; }
+  .app-frame .available-card-tags { align-items: flex-start; }
+}
+
+/* Stejné ochrany proti úzkým kartám a přetékání také v ostatních seznamech. */
+.app-main .request-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 16px;
+}
+.app-main .request-card,
+.app-main .my-row,
+.app-main .my-repair-card,
+.app-main .admin-volunteer-item,
+.app-main .admin-overview-shortcut { min-width: 0; }
+.app-main .request-card h2,
+.app-main .request-card h3,
+.app-main .request-card p,
+.app-main .my-repair-main h2,
+.app-main .admin-overview-shortcut-copy { overflow-wrap: anywhere; }
+.app-main .button,
+.app-main button { max-width: 100%; }
+.app-main .page-title,
+.app-main .available-results-head,
+.app-main .my-repairs-heading { min-width: 0; }
+.app-main .page-title > *,
+.app-main .available-results-head > *,
+.app-main .my-repairs-heading > * { min-width: 0; }
+@media (max-width: 700px) {
+  .app-main .request-grid { grid-template-columns: minmax(0, 1fr); }
+  .app-main .my-repair-card { flex-wrap: wrap; }
+  .app-main .my-repair-status-column { width: 100%; min-width: 0; justify-items: start; }
+}
+
+/* Dostatečný odstup mezi tlačítky v kartě dostupné opravy. */
+.app-frame .available-card-button + .available-card-button {
+  margin-top: 10px;
+}
+
+/* Tablet a desktop: více karet vedle sebe. Jeden sloupec až na úzkých telefonech. */
+@media (max-width: 360px) {
+  .app-frame .available-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
+  }
+}
+
+
+/* Stránka Dostupné opravy již nemá levý panel filtrů.
+   Pokud je jediným potomkem seznam výsledků, musí zabrat celou šířku. */
+.app-frame .available-layout:has(> .available-results:only-child) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.app-frame .available-layout:has(> .available-results:only-child) .available-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr));
 }

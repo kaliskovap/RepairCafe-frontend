@@ -15,8 +15,12 @@ import AdminCategoriesPage from '../pages/AdminCategoriesPage.jsx';
 import AdminVolunteerProfilesPage from '../pages/AdminVolunteerProfilesPage.jsx';
 import VolunteerInfoPage from '../pages/VolunteerInfoPage.jsx';
 import AppHeader from './AppHeader.jsx';
+import AppSidebar from './AppSidebar.jsx';
 
-function AppLayout() { return <div className="app-frame"><AppHeader/><Outlet/></div>; }
+function AppLayout() {
+  return <div className="app-frame"><AppHeader/><div className="app-shell"><AppSidebar/><div className="app-main"><Outlet/></div></div></div>;
+}
+
 export default function App() {
   return <Routes>
     <Route path="/" element={<LandingPage />} />

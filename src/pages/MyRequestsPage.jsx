@@ -176,7 +176,7 @@ export default function MyRequestsPage() {
                     : <Wrench size={24} aria-hidden="true" />}
                 </div>
                 <div className="customer-request-main">
-                  <h2>{request.name || 'Požadavek na opravu'}</h2>
+                  <h2><Link to={`/requests/${request.id}`} state={{ from: '/my-requests', fromLabel: 'Moje požadavky' }}>{request.name || 'Požadavek na opravu'}</Link></h2>
                   <p className="customer-request-summary">
                     {request.category || 'Ostatní'} · Vytvořeno {formatDate(request.creationDate)}
                   </p>

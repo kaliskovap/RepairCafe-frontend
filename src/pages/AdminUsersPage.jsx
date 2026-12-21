@@ -2,26 +2,9 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import { RefreshCw, Save, Search, ShieldCheck, Users } from 'lucide-react';
 import { useAuth } from '../auth/AuthContext.jsx';
-import AdminSidebar from '../components/AdminSidebar.jsx';
-
-const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/$/, '');
+import { fetchUsers, updateUserRole } from '../api/repairRequests.js';
 const ROLE_LABELS = { admin: 'Administrátor', volunteer: 'Dobrovolník', user: 'Uživatel' };
 const ROLE_OPTIONS = ['user', 'volunteer', 'admin'];
-
-function getErrorMessage(status, serverMessage) {
-  if (status === 401) return 'Přihlášení vypršelo nebo není platné. Přihlaste se prosím znovu.';
-  if (status === 403 || (status === 500 && /not admin/i.test(serverMessage || ''))) return 'K této části nemáte oprávnění. Je dostupná pouze administrátorům.';
-  if (status === 404) return 'Požadovaná operace nebyla na serveru nalezena.';
-  return serverMessage || `Požadavek se nepodařilo dokončit (HTTP ${status}).`;
-}
-
-async function readResponse(response) {
-  const data = await response.json().catch(() => null);
-  if (!response.ok) throw new Error(getErrorMessage(response.status, data?.message || data?.error));
-  return data;
-}
-
-
 
 export default function AdminUsersPage() {
   const { session } = useAuth();
@@ -38,13 +21,7 @@ export default function AdminUsersPage() {
     setLoading(true);
     setLoadError('');
     try {
-      const response = await fetch(`${API_URL}/userSettings/getUsers`, {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${session.token}` },
-        signal,
-      });
-      const data = await readResponse(response);
-      if (!Array.isArray(data)) throw new Error('Server vrátil neočekávaný formát seznamu uživatelů.');
+      const data = await fetchUsers({ token: session.token, signal });
       setUsers(data);
       setPendingRoles({});
     } catch (error) {
@@ -82,12 +59,7 @@ export default function AdminUsersPage() {
     setSaveError('');
     setSuccessMessage('');
     try {
-      const response = await fetch(`${API_URL}/userSettings/updateRole`, {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${session.token}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ userId: String(user.id), role }),
-      });
-      const result = await readResponse(response);
+      const result = await updateUserRole({ token: session.token, userId: user.id, role });
       setUsers((current) => current.map((item) => String(item.id) === String(user.id) ? { ...item, role } : item));
       setPendingRoles((current) => {
         const next = { ...current };
@@ -107,7 +79,6 @@ export default function AdminUsersPage() {
 
   return (
     <main className="page-area admin-layout admin-users-layout">
-      <AdminSidebar />
       <section className="admin-content">
         <div className="page-title admin-users-page-title">
           <div>

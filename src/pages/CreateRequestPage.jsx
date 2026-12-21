@@ -209,28 +209,28 @@ export default function CreateRequestPage() {
 
         <div className="form-separator" />
         <h2>Kontaktní údaje</h2>
-        <p className="muted">Vyplňte alespoň jeden kontakt. Zobrazí se pouze dobrovolníkovi, kterého schválíte.</p>
+        <p className="muted">Backend aktuálně vyžaduje e-mail i telefon. Kontaktní údaje slouží k domluvě opravy.</p>
         <div className="two-col">
           <label className="field">
-            <span><Mail size={15} /> E-mail {!form.phone.trim() && <em>*</em>}</span>
+            <span><Mail size={15} /> E-mail <em>*</em></span>
             <input
               type="email"
               name="email"
               value={form.email}
               onChange={updateField}
-              required={!form.phone.trim()}
+              required
               autoComplete="email"
               placeholder="vas@email.cz"
             />
           </label>
           <label className="field">
-            <span><Phone size={15} /> Telefon {!form.email.trim() && <em>*</em>}</span>
+            <span><Phone size={15} /> Telefon <em>*</em></span>
             <input
               type="tel"
               name="phone"
               value={form.phone}
               onChange={updateField}
-              required={!form.email.trim()}
+              required
               autoComplete="tel"
               placeholder="+420 777 123 456"
             />
@@ -239,7 +239,7 @@ export default function CreateRequestPage() {
 
         <div className="form-privacy">
           <Wrench size={18} />
-          <p>Vaše kontaktní údaje nebudou veřejně zobrazeny. Dobrovolník je uvidí až poté, co potvrdíte jeho zájem o opravu.</p>
+          <p>Kontaktní údaje zadáváte pro následnou domluvu s dobrovolníkem. Aktuální backend je ale vrací i v datech veřejného seznamu; jejich skrytí je nutné doplnit na backendu.</p>
         </div>
 
         {submitMessage && (

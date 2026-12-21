@@ -12,8 +12,8 @@ export default function RequestInterestsPage() {
         <div className="interests-message" role="status">
           <AlertCircle size={20} />
           <div>
-            <strong>Evidence zájemců zatím není dostupná</strong>
-            <p>Backend neposkytuje endpoint pro načtení zájemců ani pro výběr dobrovolníka. Tato stránka proto nezobrazuje lokální ukázkové údaje.</p>
+            <strong>Zájemci o opravu</strong>
+            <p>Evidence zájemců zatím není napojena: backend nemá endpoint ani databázovou tabulku pro zájem o konkrétní opravu.</p>
           </div>
         </div>
       </section>

@@ -1,7 +1,5 @@
-import { Link, Navigate } from 'react-router-dom';
-import { AlertCircle } from 'lucide-react';
+import { Navigate } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext.jsx';
-import AdminSidebar from '../components/AdminSidebar.jsx';
 
 
 
@@ -12,7 +10,7 @@ export default function AdminRequestsPage() {
 
   return (
     <main className="page-area admin-layout admin-requests-layout">
-      <AdminSidebar />
+      
       <section className="admin-content">
         <div className="page-title admin-requests-title">
           <div>
@@ -22,24 +20,10 @@ export default function AdminRequestsPage() {
           </div>
         </div>
 
-        <section className="admin-requests-unavailable" role="status" aria-live="polite">
-          <span className="admin-requests-unavailable-icon"><AlertCircle size={25} /></span>
+        <section className="admin-requests-unavailable" role="status">
           <div>
-            <h2>Seznam všech požadavků zatím není dostupný</h2>
-            <p>
-              Backend umí načíst požadavky přihlášeného zákazníka (<code>myRequests</code>),
-              opravy přiřazené přihlášenému dobrovolníkovi (<code>assignedToMe</code>) a veřejné
-              požadavky (<code>public</code>). Samostatný endpoint pro administrátorský přehled
-              všech požadavků zatím neposkytuje.
-            </p>
-            <p>
-              Backend obsahuje operace pro změnu stavu a odstranění požadavku, ale tato stránka
-              nemá k dispozici úplný administrátorský seznam, ze kterého by je bylo možné bezpečně
-              ovládat. Veřejné požadavky jsou dostupné v sekci Dostupné opravy.
-            </p>
-            <Link className="button button-secondary" to="/requests">
-              Zobrazit dostupné opravy
-            </Link>
+            <h2>Správa požadavků</h2>
+            <p>Backend aktuálně neposkytuje endpoint pro načtení všech požadavků administrátorem. Existující endpointy vracejí pouze vlastní, veřejné nebo přiřazené požadavky.</p>
           </div>
         </section>
       </section>

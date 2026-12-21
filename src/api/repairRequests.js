@@ -1,4 +1,4 @@
-const API_URL = (import.meta.env?.VITE_API_URL || 'http://localhost:5000').replace(/\/$/, '');
+export const API_URL = (import.meta.env?.VITE_API_URL || 'http://localhost:5001').replace(/\/$/, '');
 
 /** Resolves backend-relative upload paths against the API host, not the Vite frontend host. */
 export function resolveRepairRequestPictureUrl(picture) {
@@ -14,6 +14,7 @@ export function resolveRepairRequestPictureUrl(picture) {
 const EMPTY_MESSAGES = new Set([
   'You have no repair requests',
   'You have no assigned repair requests',
+  'No repair requests available.',
 ]);
 
 /**
@@ -21,7 +22,14 @@ const EMPTY_MESSAGES = new Set([
  * The BE returns either an array of rows or a message object when there are no rows.
  */
 export function normalizeRepairRequestsResponse(data) {
-  if (Array.isArray(data)) return data;
+  // Backend v některých verzích vrací primární klíč jako `idRequest`,
+  // zatímco komponenty používají jednotné `id` pro odkazy a akce.
+  if (Array.isArray(data)) {
+    return data.map((request) => ({
+      ...request,
+      id: request.id ?? request.idRequest,
+    }));
+  }
   if (data && typeof data === 'object' && EMPTY_MESSAGES.has(data.message)) return [];
   return null;
 }
@@ -29,7 +37,7 @@ export function normalizeRepairRequestsResponse(data) {
 /** Fetches the authenticated user's repair requests using the existing BE contract. */
 export async function fetchRepairRequests({ token, typeOfRequests, signal }) {
   if (!token) throw new Error('Pro načtení požadavků je nutné přihlášení.');
-  if (!['myRequests', 'assignedToMe'].includes(typeOfRequests)) {
+  if (!['myRequests', 'assignedToMe', 'public'].includes(typeOfRequests)) {
     throw new Error('Neplatný typ požadavků.');
   }
 
@@ -46,7 +54,7 @@ export async function fetchRepairRequests({ token, typeOfRequests, signal }) {
     });
   } catch (error) {
     if (error?.name === 'AbortError') throw error;
-    throw new Error('Nepodařilo se spojit se serverem. Zkontrolujte připojení a dostupnost backendu.');
+    throw new Error('Nepodařilo se spojit se serverem. Zkontrolujte připojení k internetu a zkuste to znovu.');
   }
 
   const data = await response.json().catch(() => null);
@@ -83,7 +91,7 @@ export async function createRepairRequest({ token, request }) {
       body: JSON.stringify(request),
     });
   } catch {
-    throw new Error('Nepodařilo se spojit se serverem. Zkontrolujte připojení a dostupnost backendu.');
+    throw new Error('Nepodařilo se spojit se serverem. Zkontrolujte připojení k internetu a zkuste to znovu.');
   }
 
   const data = await response.json().catch(() => null);
@@ -111,7 +119,7 @@ export async function uploadRepairRequestPicture({ token, file }) {
       body: formData,
     });
   } catch {
-    throw new Error('Fotografii se nepodařilo nahrát. Zkontrolujte připojení a dostupnost backendu.');
+    throw new Error('Fotografii se nepodařilo nahrát. Zkontrolujte připojení k internetu a zkuste to znovu.');
   }
 
   const data = await response.json().catch(() => null);
@@ -151,7 +159,7 @@ async function postAuthenticated(path, token, body, signal) {
     });
   } catch (error) {
     if (error?.name === 'AbortError') throw error;
-    throw new Error('Nepodařilo se spojit se serverem. Zkontrolujte připojení a dostupnost backendu.');
+    throw new Error('Nepodařilo se spojit se serverem. Zkontrolujte připojení k internetu a zkuste to znovu.');
   }
   const data = await response.json().catch(() => null);
   if (response.status === 401) throw new Error('Přihlášení vypršelo. Přihlaste se prosím znovu.');
@@ -187,3 +195,47 @@ export async function fetchVolunteerProfiles({ token, signal }) {
 export async function decideVolunteerProfile({ token, idUser, decision }) {
   return postAuthenticated('/volunteerProfiles/confirmProfile', token, { idUser: String(idUser), decision });
 }
+/** Loads one request from the existing list endpoints. The current backend has no getRequestById route. */
+export async function fetchRepairRequestById({ token, idRequest, role, signal }) {
+  const types = ['public', 'myRequests'];
+  if (['volunteer', 'admin'].includes(String(role || '').toLowerCase())) types.push('assignedToMe');
+  const results = await Promise.allSettled(types.map((typeOfRequests) =>
+    fetchRepairRequests({ token, typeOfRequests, signal }),
+  ));
+  if (results.every((result) => result.status === 'rejected')) {
+    const firstError = results.find((result) => result.status === 'rejected')?.reason;
+    throw firstError || new Error('Detail požadavku se nepodařilo načíst.');
+  }
+  const requests = results.flatMap((result) => result.status === 'fulfilled' ? result.value : []);
+  const request = requests.find((item) => String(item.id ?? item.idRequest) === String(idRequest));
+  if (!request) throw new Error('Požadavek nebyl nalezen nebo k němu nemáte přístup.');
+  return request;
+}
+
+/** Reads the current volunteer's calendar through the existing backend route. */
+export async function fetchCalendarData({ token, signal }) {
+  const data = await postAuthenticated('/calendar/getCalendarData', token, {}, signal);
+  if (!Array.isArray(data)) throw new Error('Server vrátil neočekávaný formát kalendáře.');
+  return data;
+}
+
+export async function planCalendarEvent({ token, idRequest, startDate, finishDate }) {
+  return postAuthenticated('/calendar/planCalendar', token, {
+    idRequest: String(idRequest), startDate, finishDate,
+  });
+}
+
+export async function removeCalendarEvent({ token, idRequest }) {
+  return postAuthenticated('/calendar/removeFromCalendar', token, { idRequest: String(idRequest) });
+}
+
+export async function fetchUsers({ token, signal }) {
+  const data = await postAuthenticated('/userSettings/getUsers', token, {}, signal);
+  if (!Array.isArray(data)) throw new Error('Server vrátil neočekávaný formát uživatelů.');
+  return data;
+}
+
+export async function updateUserRole({ token, userId, role }) {
+  return postAuthenticated('/userSettings/updateRole', token, { userId: String(userId), role });
+}
+

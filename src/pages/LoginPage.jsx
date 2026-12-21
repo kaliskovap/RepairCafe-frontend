@@ -4,8 +4,7 @@ import { GoogleLogin } from '@react-oauth/google';
 import { ArrowLeft, ShieldCheck } from 'lucide-react';
 import logo from '../assets/repair-cafe-logo.png';
 import { useAuth } from '../auth/AuthContext.jsx';
-
-const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/$/, '');
+import { API_URL } from '../api/repairRequests.js';
 
 async function postAuth(path, payload) {
   const response = await fetch(`${API_URL}/auth/${path}`, {

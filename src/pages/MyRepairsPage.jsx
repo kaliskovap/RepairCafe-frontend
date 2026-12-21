@@ -11,7 +11,6 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../auth/AuthContext.jsx';
 import { fetchRepairRequests, updateRepairRequest } from '../api/repairRequests.js';
-import VolunteerSidebar from '../components/VolunteerSidebar.jsx';
 import { REQUEST_STATUS, normalizeRequestStatus, getRequestStatusInfo } from '../utils/requestStatus.js';
 
 function formatDate(value) {
@@ -93,8 +92,6 @@ export default function MyRepairsPage() {
   return (
     <main className="page-area my-repairs-page">
       <div className="my-repairs-layout">
-        <VolunteerSidebar activeFilter={filter} activePage="repairs" />
-
         <section className="my-repairs-main">
           <div className="my-repairs-heading">
             <div>
@@ -103,6 +100,11 @@ export default function MyRepairsPage() {
             </div>
           </div>
 
+          <nav className="my-repairs-filter-nav" aria-label="Filtrovat opravy">
+            <Link className={filter === 'all' ? 'active' : ''} to="/my-repairs">Všechny opravy</Link>
+            <Link className={filter === 'planned' ? 'active' : ''} to="/my-repairs?filter=planned">Naplánované</Link>
+            <Link className={filter === 'completed' ? 'active' : ''} to="/my-repairs?filter=completed">Dokončené</Link>
+          </nav>
           {actionError && <div className="my-repairs-state my-repairs-error" role="alert">{actionError}</div>}
           {loading ? (
             <div className="my-repairs-state" role="status">Načítám vaše opravy…</div>
@@ -126,9 +128,9 @@ export default function MyRepairsPage() {
             <div className="my-repairs-empty">
               <CalendarDays size={34} />
               <h2>{repairs.length === 0 ? 'Zatím nemáte žádné opravy' : 'V této kategorii nemáte žádné opravy'}</h2>
-              <p>{repairs.length === 0
-                ? 'Projděte dostupné požadavky a nabídněte pomoc.'
-                : 'Zkuste zobrazit jinou skupinu oprav.'}</p>
+              {repairs.length === 0 && (
+                <p>Projděte dostupné požadavky a nabídněte pomoc.</p>
+              )}
               {repairs.length === 0 && (
                 <Link className="button button-primary" to="/requests">Prohlédnout dostupné opravy</Link>
               )}
@@ -145,7 +147,7 @@ export default function MyRepairsPage() {
                         : <Wrench size={24} aria-hidden="true" />}
                     </div>
                     <div className="my-repair-main">
-                      <h2>{item.name || 'Požadavek na opravu'}</h2>
+                      <h2><Link to={`/requests/${item.id}`} state={{ from: '/my-repairs', fromLabel: 'Moje opravy' }}>{item.name || 'Požadavek na opravu'}</Link></h2>
                       <div className="my-repair-meta">
                         <span><CalendarDays size={14} /> {item.category || 'Ostatní'} · Vytvořeno {formatDate(item.creationDate)}</span>
                         <span><UserRound size={14} /> {requesterName(item)}</span>

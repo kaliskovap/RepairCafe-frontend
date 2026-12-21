@@ -308,3 +308,8 @@ button,input,select,textarea { font: inherit; }
   .available-grid { grid-template-columns: 1fr; }
   .available-card-photo { height: 155px; }
 }
+
+/* Na desktopu ponechat podnadpis Dostupných oprav na jednom řádku. */
+@media (min-width: 701px) {
+  .available-results-head p { white-space: nowrap; }
+}
