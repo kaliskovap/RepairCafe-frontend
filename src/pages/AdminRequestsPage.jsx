@@ -27,15 +27,15 @@ export default function AdminRequestsPage() {
           <div>
             <h2>Seznam všech požadavků zatím není dostupný</h2>
             <p>
-              Backend nyní umí načíst pouze požadavky přihlášeného zákazníka
-              (<code>myRequests</code>) nebo opravy přiřazené přihlášenému dobrovolníkovi
-              (<code>assignedToMe</code>). Administrátorský přehled všech požadavků zatím
-              neposkytuje.
+              Backend umí načíst požadavky přihlášeného zákazníka (<code>myRequests</code>),
+              opravy přiřazené přihlášenému dobrovolníkovi (<code>assignedToMe</code>) a veřejné
+              požadavky (<code>public</code>). Samostatný endpoint pro administrátorský přehled
+              všech požadavků zatím neposkytuje.
             </p>
             <p>
-              Operace pro úpravu a odstranění požadavku jsou v aktuálním backendu pouze
-              založené, jejich implementace chybí. Proto zde nejsou zobrazeny falešné
-              záznamy ani nefunkční akce.
+              Backend obsahuje operace pro změnu stavu a odstranění požadavku, ale tato stránka
+              nemá k dispozici úplný administrátorský seznam, ze kterého by je bylo možné bezpečně
+              ovládat. Veřejné požadavky jsou dostupné v sekci Dostupné opravy.
             </p>
             <Link className="button button-secondary" to="/requests">
               Zobrazit dostupné opravy

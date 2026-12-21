@@ -1,0 +1,100 @@
+/*
+ * Centralizované styly formulářových prvků.
+ * Tento soubor se načítá jako poslední, aby sjednotil základní chování
+ * input / select / textarea napříč zákaznickou, dobrovolnickou a admin částí.
+ * Specifické komponenty si ponechávají vlastní rozměry a rozložení.
+ */
+
+.app-frame input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.app-frame select,
+.app-frame textarea {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  color: #29352e;
+  font: inherit;
+}
+
+/* Standardní formulářová pole. */
+.app-frame .field input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.app-frame .field select,
+.app-frame .field textarea,
+.app-frame .create-form-panel .field input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.app-frame .create-form-panel .field select,
+.app-frame .create-form-panel .field textarea {
+  width: 100%;
+  min-height: 43px;
+  padding: 11px 13px;
+  border: 1px solid #ded8cd;
+  border-radius: 8px;
+  background: #fffdfa;
+  color: #29352e;
+  outline: none;
+  font-size: 13px;
+  font-weight: 400;
+  box-shadow: none;
+}
+
+.app-frame .field textarea,
+.app-frame .create-form-panel .field textarea {
+  min-height: 100px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+/* Sdílené chování při zaměření pole. */
+.app-frame .field input:focus,
+.app-frame .field select:focus,
+.app-frame .field textarea:focus,
+.app-frame .create-form-panel .field input:focus,
+.app-frame .create-form-panel .field select:focus,
+.app-frame .create-form-panel .field textarea:focus {
+  border-color: #789777;
+  box-shadow: 0 0 0 3px #dce8d277;
+  outline: none;
+}
+
+/* Vyhledávání: rámeček patří obalu, nikoli samotnému inputu. */
+.app-frame .customer-requests-search input,
+.app-frame .admin-users-search input,
+.app-frame .browse-search input,
+.app-frame .search-field input,
+.app-frame .searchbox input,
+.app-frame .available-search input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+  color: inherit;
+}
+
+/* Vyhledávání s pevnou výškou v seznamu požadavků. */
+.app-frame .customer-requests-search input {
+  height: 39px;
+}
+
+/* Nativní ovládací prvky si zachovají vlastní vzhled a rozměry. */
+.app-frame input[type="checkbox"],
+.app-frame input[type="radio"],
+.app-frame input[type="file"] {
+  width: auto;
+  min-height: 0;
+  max-width: 100%;
+  padding: 0;
+  box-shadow: none;
+}
+
+/* Viditelný focus i pro klávesnicové ovládání. */
+.app-frame input:focus-visible,
+.app-frame select:focus-visible,
+.app-frame textarea:focus-visible {
+  outline: 2px solid #789777;
+  outline-offset: 2px;
+}

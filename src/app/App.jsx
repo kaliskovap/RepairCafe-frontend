@@ -12,6 +12,7 @@ import AdminUsersPage from '../pages/AdminUsersPage.jsx';
 import AdminOverviewPage from '../pages/AdminOverviewPage.jsx';
 import AdminRequestsPage from '../pages/AdminRequestsPage.jsx';
 import AdminCategoriesPage from '../pages/AdminCategoriesPage.jsx';
+import AdminVolunteerProfilesPage from '../pages/AdminVolunteerProfilesPage.jsx';
 import VolunteerInfoPage from '../pages/VolunteerInfoPage.jsx';
 import AppHeader from './AppHeader.jsx';
 
@@ -33,6 +34,7 @@ export default function App() {
       <Route path="/admin/users" element={<AdminUsersPage />} />
       <Route path="/admin/requests" element={<AdminRequestsPage />} />
       <Route path="/admin/categories" element={<AdminCategoriesPage />} />
+      <Route path="/admin/volunteers" element={<AdminVolunteerProfilesPage />} />
     </Route>
     <Route path="*" element={<Navigate to="/" replace />} />
   </Routes>;

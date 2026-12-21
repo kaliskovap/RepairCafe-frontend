@@ -10,7 +10,7 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { useAuth } from '../auth/AuthContext.jsx';
-import { fetchRepairRequests } from '../api/repairRequests.js';
+import { fetchRepairRequests, updateRepairRequest } from '../api/repairRequests.js';
 import VolunteerSidebar from '../components/VolunteerSidebar.jsx';
 import { REQUEST_STATUS, normalizeRequestStatus, getRequestStatusInfo } from '../utils/requestStatus.js';
 
@@ -41,6 +41,8 @@ export default function MyRepairsPage() {
   const [repairs, setRepairs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [actionError, setActionError] = useState('');
+  const [busyId, setBusyId] = useState(null);
 
   async function loadRepairs(signal) {
     if (!session?.token) {
@@ -74,6 +76,15 @@ export default function MyRepairsPage() {
     return () => controller.abort();
   }, [session?.token]);
 
+  async function changeStatus(item, requestStatus) {
+    setBusyId(item.id); setActionError('');
+    try {
+      await updateRepairRequest({ token: session.token, idRequest: item.id, requestStatus, repairStatusDescription: '-' });
+      await loadRepairs();
+    } catch (e) { setActionError(e.message || 'Stav opravy se nepodařilo změnit.'); }
+    finally { setBusyId(null); }
+  }
+
   const visibleRepairs = useMemo(() => {
     if (filter === 'all') return repairs;
     return repairs.filter((item) => normalizeRequestStatus(item.requestStatus) === (filter === 'completed' ? REQUEST_STATUS.CLOSED : filter));
@@ -92,6 +103,7 @@ export default function MyRepairsPage() {
             </div>
           </div>
 
+          {actionError && <div className="my-repairs-state my-repairs-error" role="alert">{actionError}</div>}
           {loading ? (
             <div className="my-repairs-state" role="status">Načítám vaše opravy…</div>
           ) : error ? (
@@ -144,7 +156,8 @@ export default function MyRepairsPage() {
                       {normalizeRequestStatus(item.requestStatus) === REQUEST_STATUS.CLOSED && item.closeDate
                         ? <small><CheckCircle2 size={13} /> Dokončeno {formatDate(item.closeDate)}</small>
                         : null}
-                      <button className="button button-secondary my-repair-detail-disabled" type="button" disabled title="Backend zatím neposkytuje detail přiřazené opravy.">Zobrazit detail</button>
+                      {normalizeRequestStatus(item.requestStatus) === REQUEST_STATUS.PLANNED && <button className="button button-secondary" type="button" disabled={busyId === item.id} onClick={() => changeStatus(item, 'closed')}>{busyId === item.id ? 'Ukládám…' : 'Uzavřít opravu'}</button>}
+                      {normalizeRequestStatus(item.requestStatus) === REQUEST_STATUS.PLANNED && <button className="button button-secondary" type="button" disabled={busyId === item.id} onClick={() => changeStatus(item, 'public')}>Uvolnit požadavek</button>}
                     </div>
                   </article>
                 );

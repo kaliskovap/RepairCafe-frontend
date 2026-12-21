@@ -122,3 +122,68 @@ export async function uploadRepairRequestPicture({ token, file }) {
   }
   return resolveRepairRequestPictureUrl(data.url);
 }
+
+
+/** Loads public repair requests (authenticated endpoint, typeOfRequests=public). */
+export async function fetchPublicRepairRequests({ token, signal }) {
+  if (!token) throw new Error('Pro zobrazení dostupných oprav se musíte přihlásit.');
+  const data = await postAuthenticated('/repairRequests/getRequests', token, { typeOfRequests: 'public' }, signal);
+  if (Array.isArray(data)) return data;
+  if (data?.message === 'No repair requests available.') return [];
+  throw new Error('Server vrátil neočekávaný formát dostupných oprav.');
+}
+
+/** Updates a request using the backend's public/planned/closed status contract. */
+export async function updateRepairRequest({ token, idRequest, requestStatus, repairStatusDescription = '-' }) {
+  return postAuthenticated('/repairRequests/updateRequest', token, {
+    idRequest: String(idRequest), requestStatus, repairStatusDescription,
+  });
+}
+
+async function postAuthenticated(path, token, body, signal) {
+  let response;
+  try {
+    response = await fetch(`${API_URL}${path}`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+      signal,
+    });
+  } catch (error) {
+    if (error?.name === 'AbortError') throw error;
+    throw new Error('Nepodařilo se spojit se serverem. Zkontrolujte připojení a dostupnost backendu.');
+  }
+  const data = await response.json().catch(() => null);
+  if (response.status === 401) throw new Error('Přihlášení vypršelo. Přihlaste se prosím znovu.');
+  if (!response.ok) throw new Error(data?.message || data?.error || `Server vrátil chybu (${response.status}).`);
+  return data;
+}
+
+export async function fetchCategories({ token, signal }) {
+  const data = await postAuthenticated('/category/getCategories', token, {}, signal);
+  if (!Array.isArray(data)) throw new Error('Server vrátil neočekávaný formát kategorií.');
+  return data;
+}
+
+export async function createCategory({ token, category, description }) {
+  return postAuthenticated('/category/createCategory', token, { category, description });
+}
+
+export async function deleteCategory({ token, idCategory }) {
+  return postAuthenticated('/category/deleteCategory', token, { idCategory: String(idCategory) });
+}
+
+export async function createVolunteerProfile({ token, category, description }) {
+  return postAuthenticated('/volunteerProfiles/createProfile', token, { category, description });
+}
+
+
+export async function fetchVolunteerProfiles({ token, signal }) {
+  const data = await postAuthenticated('/volunteerProfiles/getProfiles', token, {}, signal);
+  if (!Array.isArray(data)) throw new Error('Server vrátil neočekávaný formát žádostí dobrovolníků.');
+  return data;
+}
+
+export async function decideVolunteerProfile({ token, idUser, decision }) {
+  return postAuthenticated('/volunteerProfiles/confirmProfile', token, { idUser: String(idUser), decision });
+}

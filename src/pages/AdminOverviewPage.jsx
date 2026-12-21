@@ -1,5 +1,5 @@
 import { Link, Navigate } from 'react-router-dom';
-import { ArrowRight, CalendarDays, ShieldCheck, Users, Wrench, ListChecks, Tag } from 'lucide-react';
+import { ArrowRight, CalendarDays, ShieldCheck, Users, Wrench, ListChecks, Tag, HandHeart } from 'lucide-react';
 import { useAuth } from '../auth/AuthContext.jsx';
 import AdminSidebar from '../components/AdminSidebar.jsx';
 
@@ -41,9 +41,10 @@ export default function AdminOverviewPage() {
         </div>
 
         <div className="admin-overview-shortcuts">
-          <Shortcut to="/admin/requests" icon={ListChecks} title="Správa požadavků" description="Administrátorský seznam bude dostupný po doplnění API endpointu." action="Zobrazit stav" />
+          <Shortcut to="/admin/requests" icon={ListChecks} title="Správa požadavků" description="Veřejné požadavky jsou dostupné v sekci Dostupné opravy; kompletní seznam všech požadavků backend neposkytuje." action="Zobrazit stav" />
+          <Shortcut to="/admin/volunteers" icon={HandHeart} title="Žádosti dobrovolníků" description="Schvalovat nebo zamítat žádosti o dobrovolnický profil." action="Otevřít žádosti" />
           <Shortcut to="/admin/users" icon={Users} title="Uživatelé a role" description="Zobrazit registrované uživatele a spravovat jejich role." action="Otevřít správu" />
-          <Shortcut to="/admin/categories" icon={Tag} title="Správa kategorií" description="Přehled současných kategorií a stav napojení na backend." action="Zobrazit stav" />
+          <Shortcut to="/admin/categories" icon={Tag} title="Správa kategorií" description="Načítat, přidávat a odstraňovat kategorie uložené v databázi." action="Zobrazit stav" />
           <Shortcut to="/requests" icon={Wrench} title="Dostupné opravy" description="Prohlédnout požadavky dostupné k opravě." action="Zobrazit požadavky" />
           <Shortcut to="/my-repairs/calendar" icon={CalendarDays} title="Kalendář oprav" description="Otevřít kalendář; termíny zatím nejsou dostupné z backendu." action="Otevřít kalendář" />
         </div>
@@ -53,7 +54,7 @@ export default function AdminOverviewPage() {
           <ul>
             <li>Souhrnné počty všech požadavků – backend neposkytuje administrátorský seznam všech požadavků.</li>
             <li>Plánování termínů – aktuální datový model neobsahuje datum ani čas domluvené opravy.</li>
-            <li>Správa kategorií – v dostupném backendu není potvrzené API pro jejich načítání a úpravy.</li>
+            <li>Správa kategorií je dostupná; backend zatím neposkytuje samostatnou úpravu názvu či popisu kategorie.</li>
           </ul>
           <p>Proto zde nejsou zobrazena žádná odhadovaná čísla ani nefunkční ovládací prvky.</p>
         </section>

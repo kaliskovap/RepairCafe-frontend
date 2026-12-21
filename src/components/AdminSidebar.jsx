@@ -1,11 +1,12 @@
 import { NavLink } from 'react-router-dom';
-import { CalendarDays, ClipboardList, LayoutDashboard, Tag, Users } from 'lucide-react';
+import { CalendarDays, ClipboardList, LayoutDashboard, Tag, Users, HandHeart } from 'lucide-react';
 
 const ITEMS = [
   { to: '/admin', label: 'Přehled', Icon: LayoutDashboard, end: true },
   { to: '/admin/requests', label: 'Správa požadavků', Icon: ClipboardList },
   { to: '/my-repairs/calendar', label: 'Kalendář oprav', Icon: CalendarDays },
   { to: '/admin/users', label: 'Uživatelé a role', Icon: Users },
+  { to: '/admin/volunteers', label: 'Žádosti dobrovolníků', Icon: HandHeart },
   { to: '/admin/categories', label: 'Správa kategorií', Icon: Tag },
 ];
 

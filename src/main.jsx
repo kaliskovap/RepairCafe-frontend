@@ -22,3 +22,4 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     </GoogleOAuthProvider>
   </React.StrictMode>,
 );
+import './forms.css';

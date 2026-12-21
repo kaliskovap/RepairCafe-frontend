@@ -85,7 +85,7 @@ export default function AdminUsersPage() {
       const response = await fetch(`${API_URL}/userSettings/updateRole`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${session.token}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ userId: Number(user.id), role }),
+        body: JSON.stringify({ userId: String(user.id), role }),
       });
       const result = await readResponse(response);
       setUsers((current) => current.map((item) => String(item.id) === String(user.id) ? { ...item, role } : item));

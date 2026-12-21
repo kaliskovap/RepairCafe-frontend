@@ -13,15 +13,16 @@ import {
   X,
 } from 'lucide-react';
 import { useAuth } from '../auth/AuthContext.jsx';
-import { createRepairRequest, uploadRepairRequestPicture } from '../api/repairRequests.js';
+import { createRepairRequest, uploadRepairRequestPicture, fetchCategories } from '../api/repairRequests.js';
 
-const CATEGORIES = ['Elektronika', 'Jízdní kola', 'Nábytek', 'Ostatní'];
 const MAX_PHOTO_SIZE = 10 * 1024 * 1024;
 
 export default function CreateRequestPage() {
   const { session } = useAuth();
   const navigate = useNavigate();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [categories, setCategories] = useState([]);
+  const [categoriesError, setCategoriesError] = useState('');
   const [form, setForm] = useState({
     name: '',
     category: 'Elektronika',
@@ -34,6 +35,17 @@ export default function CreateRequestPage() {
   const [photoError, setPhotoError] = useState('');
   const [submitMessage, setSubmitMessage] = useState('');
   const fileInputRef = useRef(null);
+
+  useEffect(() => {
+    if (!session?.token) return;
+    const controller = new AbortController();
+    fetchCategories({ token: session.token, signal: controller.signal }).then((items) => {
+      setCategories(items);
+      setForm((current) => ({ ...current, category: items.some((item) => item.category === current.category) ? current.category : (items[0]?.category || '') }));
+      setCategoriesError('');
+    }).catch((error) => { if (error.name !== 'AbortError') setCategoriesError(error.message || 'Kategorie se nepodařilo načíst.'); });
+    return () => controller.abort();
+  }, [session?.token]);
 
   useEffect(() => {
     if (!photo) {
@@ -63,7 +75,7 @@ export default function CreateRequestPage() {
       return;
     }
     if (file.size > MAX_PHOTO_SIZE) {
-      setPhotoError('Fotografie může mít maximálně 5 MB.');
+      setPhotoError('Fotografie může mít maximálně 10 MB.');
       event.target.value = '';
       return;
     }
@@ -174,11 +186,11 @@ export default function CreateRequestPage() {
 
         <label className="field">
           Kategorie opravy <em>*</em>
-          <select name="category" value={form.category} onChange={updateField} required>
-            {CATEGORIES.map((category) => (
-              <option key={category} value={category}>{category}</option>
-            ))}
+          <select name="category" value={form.category} onChange={updateField} required disabled={categories.length === 0}>
+            {categories.map((item) => <option key={item.id} value={item.category}>{item.category}</option>)}
           </select>
+          {categoriesError && <small className="create-form-error">{categoriesError}</small>}
+          {!categoriesError && categories.length === 0 && <small>Načítám kategorie…</small>}
         </label>
 
         <label className="field">
@@ -241,7 +253,7 @@ export default function CreateRequestPage() {
           <span className="create-required-note"><em>*</em> Povinné údaje</span>
           <div>
             <Link className="button button-secondary" to="/my-requests">Zrušit</Link>
-            <button className="button button-primary" type="submit" disabled={isSubmitting}>
+            <button className="button button-primary" type="submit" disabled={isSubmitting || categories.length === 0}>
               <Plus size={17} /> {isSubmitting ? 'Ukládám…' : 'Vytvořit požadavek'}
             </button>
           </div>

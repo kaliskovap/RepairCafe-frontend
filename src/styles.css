@@ -2371,6 +2371,20 @@ select {
   background: transparent;
   color: #20372b;
 }
+
+/* Search field inside the app shell: prevent the global input skin from adding a second frame. */
+.app-frame .admin-users-search input {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  background: transparent;
+  box-shadow: none;
+}
 .admin-users-table-wrap {
   overflow: hidden;
   border: 1px solid #e4e8df;
@@ -2619,6 +2633,20 @@ select {
   color: #293d30;
   font: inherit;
   font-size: 13px;
+}
+
+/* Search field inside the app shell: override the generic .app-frame input style. */
+.app-frame .customer-requests-search input {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: 39px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  background: transparent;
+  box-shadow: none;
 }
 .customer-requests-list {
   display: flex;

@@ -712,3 +712,16 @@ img:not(.landing-hero-photo) {
   .landing-logout { gap: 4px; padding: 6px; font-size: 9px; }
   .landing-logout svg { width: 13px; height: 13px; }
 }
+
+/* Backend-connected category and volunteer administration controls */
+.admin-category-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) auto; align-items: end; gap: 12px; margin-top: 14px; }
+.admin-category-form .field { margin: 0; }
+.admin-category-list-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.admin-category-list-head h2 { margin: 0; }
+.admin-categories-chips span button { display: inline-flex; align-items: center; justify-content: center; border: 0; background: transparent; color: #795b2b; cursor: pointer; }
+.admin-volunteer-list { display: grid; gap: 12px; }
+.admin-volunteer-item { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; padding: 15px; border: 1px solid #e8e0d5; border-radius: 10px; background: #fffdfa; }
+.admin-volunteer-item p { margin: 5px 0 0; color: #68736b; font-size: 12px; line-height: 1.5; }
+.admin-volunteer-actions { display: flex; flex-wrap: wrap; gap: 8px; flex: 0 0 auto; }
+.admin-category-form .button { min-height: 40px; }
+@media(max-width:700px) { .admin-category-form { grid-template-columns: 1fr; } .admin-volunteer-item { flex-direction: column; } }
