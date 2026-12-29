@@ -1,17 +1,6 @@
-import { resolveRepairRequestPictureUrl } from '../api/repairRequests.js';
-import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
-import {
-  AlertCircle,
-  CalendarDays,
-  ClipboardList,
-  Plus,
-  RefreshCw,
-  Search,
-  Wrench,
-} from 'lucide-react';
+import { AlertCircle, CalendarDays, ClipboardList, Plus, RefreshCw, Search, Wrench, Trash2 } from 'lucide-react';
 import { useAuth } from '../auth/AuthContext.jsx';
-import { fetchRepairRequests } from '../api/repairRequests.js';
+import { fetchRepairRequests, deleteRepairRequest } from '../api/repairRequests.js';
 import { REQUEST_STATUS, normalizeRequestStatus, getRequestStatusInfo } from '../utils/requestStatus.js';
 
 const TABS = [
@@ -52,6 +41,8 @@ export default function MyRequestsPage() {
   const [query, setQuery] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [actionError, setActionError] = useState('');
+  const [deletingId, setDeletingId] = useState(null);
 
   async function loadRequests(signal) {
     if (!session?.token) {
@@ -84,6 +75,24 @@ export default function MyRequestsPage() {
     loadRequests(controller.signal);
     return () => controller.abort();
   }, [session?.token]);
+
+  async function cancelRequest(request) {
+    const requestId = request.id ?? request.idRequest;
+    if (!requestId || deletingId !== null) return;
+    const confirmed = window.confirm(`Opravdu chcete zrušit požadavek „${request.name || 'Požadavek na opravu'}“? Tato akce je nevratná.`);
+    if (!confirmed) return;
+
+    setDeletingId(String(requestId));
+    setActionError('');
+    try {
+      await deleteRepairRequest({ token: session.token, idRequest: requestId });
+      setRequests((current) => current.filter((item) => String(item.id ?? item.idRequest) !== String(requestId)));
+    } catch (err) {
+      setActionError(err.message || 'Požadavek se nepodařilo zrušit.');
+    } finally {
+      setDeletingId(null);
+    }
+  }
 
   const visibleRequests = useMemo(() => {
     const normalizedQuery = query.trim().toLocaleLowerCase('cs');
@@ -132,6 +141,8 @@ export default function MyRequestsPage() {
           />
         </label>
       </div>
+
+      {actionError && <div className="customer-requests-state customer-requests-error" role="alert">{actionError}</div>}
 
       {loading ? (
         <div className="customer-requests-state" role="status">Načítám vaše požadavky…</div>
@@ -185,6 +196,17 @@ export default function MyRequestsPage() {
                   )}
                 </div>
                 <span className={`customer-request-status ${status.className}`}>{status.label}</span>
+                {normalizeRequestStatus(request.requestStatus) === REQUEST_STATUS.PUBLIC && (
+                  <button
+                    className="button button-secondary customer-request-cancel"
+                    type="button"
+                    disabled={deletingId === String(request.id ?? request.idRequest)}
+                    onClick={() => cancelRequest(request)}
+                    aria-label={`Zrušit požadavek ${request.name || ''}`}
+                  >
+                    <Trash2 size={16} /> {deletingId === String(request.id ?? request.idRequest) ? 'Ruším…' : 'Zrušit požadavek'}
+                  </button>
+                )}
               </article>
             );
           })}

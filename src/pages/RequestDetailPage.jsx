@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Link, useLocation, useParams } from 'react-router-dom';
-import { ArrowLeft, AlertCircle, CalendarDays, Mail, Phone, Tag, UserRound, Wrench, RefreshCw } from 'lucide-react';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
+import {ArrowLeft, AlertCircle, CalendarDays, Mail, Phone, Tag, UserRound, Wrench, RefreshCw, Trash2} from 'lucide-react';
 import { useAuth } from '../auth/AuthContext.jsx';
-import { fetchRepairRequestById, resolveRepairRequestPictureUrl, updateRepairRequest } from '../api/repairRequests.js';
+import {fetchRepairRequestById, resolveRepairRequestPictureUrl, updateRepairRequest, deleteRepairRequest} from '../api/repairRequests.js';
 import { getRequestStatusInfo, normalizeRequestStatus, REQUEST_STATUS } from '../utils/requestStatus.js';
 
 function formatDate(value) {
@@ -14,6 +14,7 @@ function formatDate(value) {
 export default function RequestDetailPage() {
   const { id } = useParams();
   const location = useLocation();
+  const navigate = useNavigate();
   const { session } = useAuth();
   const returnTo = location.state?.from || '/requests';
   const returnLabel = location.state?.fromLabel || 'Dostupné opravy';
@@ -39,6 +40,25 @@ export default function RequestDetailPage() {
   const isAssigned = String(request?.idVolunteer) === String(session?.user?.id);
   const canSeeContact = isOwner || isAssigned;
   const canClaim = session?.user?.role === 'volunteer' && normalizeRequestStatus(request?.requestStatus) === REQUEST_STATUS.PUBLIC;
+  const canDelete = session?.user?.role === 'admin'
+    || (isOwner && normalizeRequestStatus(request?.requestStatus) === REQUEST_STATUS.PUBLIC);
+  async function removeRequest() {
+    if (!request || busy) return;
+    const confirmed = window.confirm(`Opravdu chcete smazat požadavek „${request.name || 'Požadavek na opravu'}“? Tato akce je nevratná.`);
+    if (!confirmed) return;
+
+    setBusy(true);
+    setActionError('');
+    try {
+      await deleteRepairRequest({ token: session.token, idRequest: request.id ?? request.idRequest ?? id });
+      navigate(returnTo, { replace: true });
+    } catch (e) {
+      setActionError(e.message || 'Požadavek se nepodařilo smazat.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function claim() {
     setBusy(true); setActionError('');
     try {
@@ -60,6 +80,7 @@ export default function RequestDetailPage() {
         <p><UserRound size={15}/> {request.userName || 'Zadavatel'}</p>
         {canSeeContact && <section className="request-detail-contact"><h2>Kontaktní údaje</h2>{request.email && <p><Mail size={15}/> <a href={`mailto:${request.email}`}>{request.email}</a></p>}{request.phone && <p><Phone size={15}/> <a href={`tel:${request.phone}`}>{request.phone}</a></p>}</section>}
         {actionError && <p className="create-form-error" role="alert">{actionError}</p>}
+        {canDelete && <button className="button button-secondary" disabled={busy} onClick={removeRequest}><Trash2 size={16}/> {busy ? 'Mažu…' : 'Zrušit požadavek'}</button>}
         {canClaim && <button className="button button-primary" disabled={busy} onClick={claim}>{busy ? 'Přebírám…' : 'Převzít opravu'}</button>}
       </div>
     </section>}

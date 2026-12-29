@@ -13,7 +13,9 @@ import AdminOverviewPage from '../pages/AdminOverviewPage.jsx';
 import AdminRequestsPage from '../pages/AdminRequestsPage.jsx';
 import AdminCategoriesPage from '../pages/AdminCategoriesPage.jsx';
 import AdminVolunteerProfilesPage from '../pages/AdminVolunteerProfilesPage.jsx';
+import AdminAuditLogPage from '../pages/AdminAuditLogPage.jsx';
 import VolunteerInfoPage from '../pages/VolunteerInfoPage.jsx';
+import UserSettingsPage from '../pages/UserSettingsPage.jsx';
 import AppHeader from './AppHeader.jsx';
 import AppSidebar from './AppSidebar.jsx';
 
@@ -27,6 +29,7 @@ export default function App() {
     <Route path="/login" element={<LoginPage />} />
     <Route path="/volunteer" element={<VolunteerInfoPage />} />
     <Route element={<AppLayout/>}>
+      <Route path="/settings" element={<UserSettingsPage />} />
       <Route path="/requests/new" element={<CreateRequestPage />} />
       <Route path="/requests" element={<RequestsPage />} />
       <Route path="/requests/:id" element={<RequestDetailPage />} />
@@ -39,6 +42,7 @@ export default function App() {
       <Route path="/admin/requests" element={<AdminRequestsPage />} />
       <Route path="/admin/categories" element={<AdminCategoriesPage />} />
       <Route path="/admin/volunteers" element={<AdminVolunteerProfilesPage />} />
+      <Route path="/admin/audit-log" element={<AdminAuditLogPage />} />
     </Route>
     <Route path="*" element={<Navigate to="/" replace />} />
   </Routes>;

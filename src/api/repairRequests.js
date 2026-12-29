@@ -141,6 +141,15 @@ export async function fetchPublicRepairRequests({ token, signal }) {
   throw new Error('Server vrátil neočekávaný formát dostupných oprav.');
 }
 
+
+/** Deletes a repair request owned by the current user, or any request for an admin. */
+export async function deleteRepairRequest({ token, idRequest }) {
+  if (!idRequest) throw new Error('Chybí identifikátor požadavku.');
+  return postAuthenticated('/repairRequests/deleteRequest', token, {
+    idRequest: String(idRequest),
+  });
+}
+
 /** Updates a request using the backend's public/planned/closed status contract. */
 export async function updateRepairRequest({ token, idRequest, requestStatus, repairStatusDescription = '-' }) {
   return postAuthenticated('/repairRequests/updateRequest', token, {
@@ -239,3 +248,86 @@ export async function updateUserRole({ token, userId, role }) {
   return postAuthenticated('/userSettings/updateRole', token, { userId: String(userId), role });
 }
 
+
+
+/** Updates the current user's display name. The backend returns a refreshed session. */
+export async function updateUserName({ token, newName }) {
+  return postAuthenticated('/userSettings/updateName', token, { newName: newName.trim() });
+}
+
+/** Updates the current user's password. */
+export async function updateUserPassword({ token, newPassword, newPasswordRetype }) {
+  return postAuthenticated('/userSettings/updatePassword', token, { newPassword, newPasswordRetype });
+}
+
+/** Uploads the current user's profile picture. */
+export async function updateUserPicture({ token, file }) {
+  if (!token) throw new Error('Pro změnu profilové fotografie se musíte přihlásit.');
+  if (!file) throw new Error('Vyberte fotografii.');
+  const formData = new FormData();
+  formData.append('profilePicture', file);
+  let response;
+  try {
+    response = await fetch(`${API_URL}/userSettings/updatePicture`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}` },
+      body: formData,
+    });
+  } catch {
+    throw new Error('Nepodařilo se spojit se serverem.');
+  }
+  const data = await response.json().catch(() => null);
+  if (response.status === 401) throw new Error('Přihlášení vypršelo. Přihlaste se prosím znovu.');
+  if (!response.ok) throw new Error(data?.message || data?.error || `Fotografii se nepodařilo uložit (${response.status}).`);
+  return data;
+}
+
+/** Deletes the current user's account. */
+export async function deleteUserAccount({ token }) {
+  return postAuthenticated('/userSettings/deleteAccount', token, {});
+}
+
+/** Updates the current volunteer's own profile. */
+export async function updateVolunteerProfile({ token, category, description }) {
+  return postAuthenticated('/volunteerProfiles/updateProfile', token, { category, description });
+}
+
+/** Deletes the current volunteer's own profile. */
+export async function deleteVolunteerProfile({ token }) {
+  return postAuthenticated('/volunteerProfiles/deleteProfile', token, {});
+}
+
+
+/** Loads the current user's basic profile to validate the stored JWT session. */
+export async function fetchCurrentProfile({ token, signal }) {
+  if (!token) throw new Error('Pro ověření přihlášení chybí token.');
+  let response;
+  try {
+    response = await fetch(`${API_URL}/profile`, {
+      method: 'GET',
+      headers: { Authorization: `Bearer ${token}` },
+      signal,
+    });
+  } catch (error) {
+    if (error?.name === 'AbortError') throw error;
+    throw new Error('Nepodařilo se ověřit přihlášení.');
+  }
+  const data = await response.json().catch(() => null);
+  if (response.status === 401) throw new Error('Přihlášení vypršelo.');
+  if (!response.ok) throw new Error(data?.message || `Ověření přihlášení selhalo (${response.status}).`);
+  const profile = Array.isArray(data?.testData2) ? data.testData2[0] : null;
+  if (!profile?.id) throw new Error('Backend vrátil neočekávaný formát profilu.');
+  return profile;
+}
+
+/** Loads audit records for the selected inclusive date/time range. */
+export async function fetchAuditLog({ token, startDate, endDate, signal }) {
+  const data = await postAuthenticated('/log/getLog', token, { startDate, endDate }, signal);
+  if (!Array.isArray(data)) throw new Error('Server vrátil neočekávaný formát auditního logu.');
+  return data;
+}
+
+/** Deletes audit records in the selected date/time range (admin only on the backend). */
+export async function deleteAuditLog({ token, startDate, endDate }) {
+  return postAuthenticated('/log/deleteLog', token, { startDate, endDate });
+}

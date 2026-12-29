@@ -1,5 +1,5 @@
 import { Link, Navigate } from 'react-router-dom';
-import { ArrowRight, CalendarDays, ShieldCheck, Users, Wrench, ListChecks, Tag, HandHeart } from 'lucide-react';
+import { ArrowRight, CalendarDays, ShieldCheck, Users, Wrench, ListChecks, Tag, HandHeart, ScrollText } from 'lucide-react';
 import { useAuth } from '../auth/AuthContext.jsx';
 
 
@@ -46,6 +46,7 @@ export default function AdminOverviewPage() {
           <Shortcut to="/admin/categories" icon={Tag} title="Správa kategorií" description="Načítat, přidávat a odstraňovat kategorie uložené v databázi." action="Zobrazit stav" />
           <Shortcut to="/requests" icon={Wrench} title="Dostupné opravy" description="Prohlédnout požadavky dostupné k opravě." action="Zobrazit požadavky" />
           <Shortcut to="/my-repairs/calendar" icon={CalendarDays} title="Kalendář oprav" description="Přehled naplánovaných oprav." action="Otevřít kalendář" />
+          <Shortcut to="/admin/audit-log" icon={ScrollText} title="Auditní log" description="Zobrazit a spravovat systémové záznamy." action="Otevřít log" />
         </div>
 
 
