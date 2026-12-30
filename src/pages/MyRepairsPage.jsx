@@ -10,7 +10,7 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { useAuth } from '../auth/AuthContext.jsx';
-import { fetchRepairRequests, updateRepairRequest } from '../api/repairRequests.js';
+import { fetchRepairRequests, updateRepairRequest, fetchCalendarData, planCalendarEvent, removeCalendarEvent } from '../api/repairRequests.js';
 import { REQUEST_STATUS, normalizeRequestStatus, getRequestStatusInfo } from '../utils/requestStatus.js';
 
 function formatDate(value) {
@@ -42,6 +42,8 @@ export default function MyRepairsPage() {
   const [error, setError] = useState('');
   const [actionError, setActionError] = useState('');
   const [busyId, setBusyId] = useState(null);
+  const [calendarEvents, setCalendarEvents] = useState([]);
+  const [scheduleValues, setScheduleValues] = useState({});
 
   async function loadRepairs(signal) {
     if (!session?.token) {
@@ -69,9 +71,20 @@ export default function MyRepairsPage() {
     }
   }
 
+  async function loadCalendar(signal) {
+    if (!session?.token) return;
+    try {
+      const data = await fetchCalendarData({ token: session.token, signal });
+      setCalendarEvents(data);
+    } catch (err) {
+      if (err.name !== 'AbortError') setActionError(err.message || 'Kalendář oprav se nepodařilo načíst.');
+    }
+  }
+
   useEffect(() => {
     const controller = new AbortController();
     loadRepairs(controller.signal);
+    loadCalendar(controller.signal);
     return () => controller.abort();
   }, [session?.token]);
 
@@ -81,6 +94,38 @@ export default function MyRepairsPage() {
       await updateRepairRequest({ token: session.token, idRequest: item.id, requestStatus, repairStatusDescription: '-' });
       await loadRepairs();
     } catch (e) { setActionError(e.message || 'Stav opravy se nepodařilo změnit.'); }
+    finally { setBusyId(null); }
+  }
+
+  function getScheduleValue(item, field) {
+    const id = String(item.id ?? item.idRequest);
+    if (scheduleValues[id]?.[field]) return scheduleValues[id][field];
+    const start = new Date();
+    start.setMinutes(start.getMinutes() - start.getTimezoneOffset());
+    const finish = new Date(start.getTime() + 60 * 60 * 1000);
+    return (field === 'startDate' ? start : finish).toISOString().slice(0, 16);
+  }
+
+  async function scheduleRepair(item) {
+    const id = String(item.id ?? item.idRequest);
+    const values = scheduleValues[id] || {};
+    const startDate = values.startDate || getScheduleValue(item, 'startDate');
+    const finishDate = values.finishDate || getScheduleValue(item, 'finishDate');
+    setBusyId(id); setActionError('');
+    try {
+      await planCalendarEvent({ token: session.token, idRequest: id, startDate: new Date(startDate).toISOString(), finishDate: new Date(finishDate).toISOString() });
+      await loadCalendar();
+    } catch (e) { setActionError(e.message || 'Opravu se nepodařilo naplánovat.'); }
+    finally { setBusyId(null); }
+  }
+
+  async function unscheduleRepair(item) {
+    const id = String(item.id ?? item.idRequest);
+    setBusyId(id); setActionError('');
+    try {
+      await removeCalendarEvent({ token: session.token, idRequest: id });
+      await loadCalendar();
+    } catch (e) { setActionError(e.message || 'Opravu se nepodařilo odebrat z kalendáře.'); }
     finally { setBusyId(null); }
   }
 
@@ -160,6 +205,22 @@ export default function MyRepairsPage() {
                         : null}
                       {normalizeRequestStatus(item.requestStatus) === REQUEST_STATUS.PLANNED && <button className="button button-secondary" type="button" disabled={busyId === item.id} onClick={() => changeStatus(item, 'closed')}>{busyId === item.id ? 'Ukládám…' : 'Uzavřít opravu'}</button>}
                       {normalizeRequestStatus(item.requestStatus) === REQUEST_STATUS.PLANNED && <button className="button button-secondary" type="button" disabled={busyId === item.id} onClick={() => changeStatus(item, 'public')}>Uvolnit požadavek</button>}
+                      {normalizeRequestStatus(item.requestStatus) === REQUEST_STATUS.PLANNED && (() => {
+                        const requestId = String(item.id ?? item.idRequest);
+                        const scheduled = calendarEvents.find((event) => String(event.idRequest) === requestId);
+                        return scheduled ? (
+                          <div className="my-repair-schedule">
+                            <small><CalendarDays size={13} /> V kalendáři: {formatDate(scheduled.startDate)} – {formatDate(scheduled.finishDate)}</small>
+                            <button className="button button-secondary" type="button" disabled={busyId === requestId} onClick={() => unscheduleRepair(item)}>Odebrat z kalendáře</button>
+                          </div>
+                        ) : (
+                          <div className="my-repair-schedule">
+                            <label>Začátek <input type="datetime-local" value={getScheduleValue(item, 'startDate')} onChange={(event) => setScheduleValues((current) => ({ ...current, [requestId]: { ...current[requestId], startDate: event.target.value } }))} /></label>
+                            <label>Konec <input type="datetime-local" value={getScheduleValue(item, 'finishDate')} onChange={(event) => setScheduleValues((current) => ({ ...current, [requestId]: { ...current[requestId], finishDate: event.target.value } }))} /></label>
+                            <button className="button button-primary" type="button" disabled={busyId === requestId} onClick={() => scheduleRepair(item)}>{busyId === requestId ? 'Ukládám…' : 'Přidat do kalendáře'}</button>
+                          </div>
+                        );
+                      })()}
                     </div>
                   </article>
                 );

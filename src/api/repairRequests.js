@@ -65,12 +65,12 @@ export async function fetchRepairRequests({ token, typeOfRequests, signal }) {
       : 'Přehled požadavků není pro tento účet dostupný.');
   }
   if (!response.ok) {
-    throw new Error(data?.message || data?.error || `Server vrátil chybu (${response.status}).`);
+    throw new Error(data?.message || data?.error || 'Operaci se nepodařilo dokončit. Zkuste to prosím znovu.');
   }
 
   const requests = normalizeRepairRequestsResponse(data);
   if (requests === null) {
-    throw new Error('Server vrátil neočekávaný formát přehledu požadavků.');
+    throw new Error('Přehled požadavků se nepodařilo načíst. Zkuste to prosím znovu.');
   }
   return requests;
 }
@@ -138,7 +138,7 @@ export async function fetchPublicRepairRequests({ token, signal }) {
   const data = await postAuthenticated('/repairRequests/getRequests', token, { typeOfRequests: 'public' }, signal);
   if (Array.isArray(data)) return data;
   if (data?.message === 'No repair requests available.') return [];
-  throw new Error('Server vrátil neočekávaný formát dostupných oprav.');
+  throw new Error('Dostupné opravy se nepodařilo načíst. Zkuste to prosím znovu.');
 }
 
 
@@ -172,13 +172,13 @@ async function postAuthenticated(path, token, body, signal) {
   }
   const data = await response.json().catch(() => null);
   if (response.status === 401) throw new Error('Přihlášení vypršelo. Přihlaste se prosím znovu.');
-  if (!response.ok) throw new Error(data?.message || data?.error || `Server vrátil chybu (${response.status}).`);
+  if (!response.ok) throw new Error(data?.message || data?.error || 'Operaci se nepodařilo dokončit. Zkuste to prosím znovu.');
   return data;
 }
 
 export async function fetchCategories({ token, signal }) {
   const data = await postAuthenticated('/category/getCategories', token, {}, signal);
-  if (!Array.isArray(data)) throw new Error('Server vrátil neočekávaný formát kategorií.');
+  if (!Array.isArray(data)) throw new Error('Kategorie se nepodařilo načíst. Zkuste to prosím znovu.');
   return data;
 }
 
@@ -197,7 +197,7 @@ export async function createVolunteerProfile({ token, category, description }) {
 
 export async function fetchVolunteerProfiles({ token, signal }) {
   const data = await postAuthenticated('/volunteerProfiles/getProfiles', token, {}, signal);
-  if (!Array.isArray(data)) throw new Error('Server vrátil neočekávaný formát žádostí dobrovolníků.');
+  if (!Array.isArray(data)) throw new Error('Žádosti dobrovolníků se nepodařilo načíst. Zkuste to prosím znovu.');
   return data;
 }
 
@@ -224,7 +224,7 @@ export async function fetchRepairRequestById({ token, idRequest, role, signal })
 /** Reads the current volunteer's calendar through the existing backend route. */
 export async function fetchCalendarData({ token, signal }) {
   const data = await postAuthenticated('/calendar/getCalendarData', token, {}, signal);
-  if (!Array.isArray(data)) throw new Error('Server vrátil neočekávaný formát kalendáře.');
+  if (!Array.isArray(data)) throw new Error('Kalendář se nepodařilo načíst. Zkuste to prosím znovu.');
   return data;
 }
 
@@ -240,7 +240,7 @@ export async function removeCalendarEvent({ token, idRequest }) {
 
 export async function fetchUsers({ token, signal }) {
   const data = await postAuthenticated('/userSettings/getUsers', token, {}, signal);
-  if (!Array.isArray(data)) throw new Error('Server vrátil neočekávaný formát uživatelů.');
+  if (!Array.isArray(data)) throw new Error('Seznam uživatelů se nepodařilo načíst. Zkuste to prosím znovu.');
   return data;
 }
 
@@ -316,14 +316,14 @@ export async function fetchCurrentProfile({ token, signal }) {
   if (response.status === 401) throw new Error('Přihlášení vypršelo.');
   if (!response.ok) throw new Error(data?.message || `Ověření přihlášení selhalo (${response.status}).`);
   const profile = Array.isArray(data?.testData2) ? data.testData2[0] : null;
-  if (!profile?.id) throw new Error('Backend vrátil neočekávaný formát profilu.');
+  if (!profile?.id) throw new Error('Údaje o účtu se nepodařilo načíst. Zkuste to prosím znovu.');
   return profile;
 }
 
 /** Loads audit records for the selected inclusive date/time range. */
 export async function fetchAuditLog({ token, startDate, endDate, signal }) {
   const data = await postAuthenticated('/log/getLog', token, { startDate, endDate }, signal);
-  if (!Array.isArray(data)) throw new Error('Server vrátil neočekávaný formát auditního logu.');
+  if (!Array.isArray(data)) throw new Error('Auditní záznamy se nepodařilo načíst. Zkuste to prosím znovu.');
   return data;
 }
 

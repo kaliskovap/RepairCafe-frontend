@@ -148,7 +148,7 @@ export default function UserSettingsPage() {
         {session.user?.role === 'volunteer' && (
           <section className="admin-categories-current">
             <h2>Dobrovolnický profil</h2>
-            <p>Zadejte požadovanou oblast a popis svých zkušeností. Backend zatím neposkytuje endpoint pro načtení aktuálních hodnot profilu.</p>
+            <p>Upravte oblast, ve které můžete pomáhat, a doplňte své zkušenosti a dovednosti.</p>
             <form className="admin-category-form" onSubmit={saveVolunteerProfile}>
               <label className="field">Oblast<select value={volunteerCategory} onChange={(e) => setVolunteerCategory(e.target.value)} required>{categories.map((item) => <option key={item.id} value={item.category}>{item.category}</option>)}</select></label>
               <label className="field">Zkušenosti a dovednosti<textarea rows={4} value={volunteerDescription} onChange={(e) => setVolunteerDescription(e.target.value)} required maxLength={1500} /></label>

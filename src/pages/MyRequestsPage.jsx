@@ -1,3 +1,6 @@
+import { useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { resolveRepairRequestPictureUrl } from '../api/repairRequests.js';
 import { AlertCircle, CalendarDays, ClipboardList, Plus, RefreshCw, Search, Wrench, Trash2 } from 'lucide-react';
 import { useAuth } from '../auth/AuthContext.jsx';
 import { fetchRepairRequests, deleteRepairRequest } from '../api/repairRequests.js';

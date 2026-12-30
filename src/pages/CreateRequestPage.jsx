@@ -9,7 +9,6 @@ import {
   Mail,
   Phone,
   Plus,
-  Wrench,
   X,
 } from 'lucide-react';
 import { useAuth } from '../auth/AuthContext.jsx';
@@ -209,7 +208,7 @@ export default function CreateRequestPage() {
 
         <div className="form-separator" />
         <h2>Kontaktní údaje</h2>
-        <p className="muted">Backend aktuálně vyžaduje e-mail i telefon. Kontaktní údaje slouží k domluvě opravy.</p>
+        <p className="muted">Vyplňte e-mail a telefon, abychom vás mohli kontaktovat ohledně opravy.</p>
         <div className="two-col">
           <label className="field">
             <span><Mail size={15} /> E-mail <em>*</em></span>
@@ -237,10 +236,6 @@ export default function CreateRequestPage() {
           </label>
         </div>
 
-        <div className="form-privacy">
-          <Wrench size={18} />
-          <p>Kontaktní údaje zadáváte pro následnou domluvu s dobrovolníkem. Aktuální backend je ale vrací i v datech veřejného seznamu; jejich skrytí je nutné doplnit na backendu.</p>
-        </div>
 
         {submitMessage && (
           <div className="create-submit-notice" role="alert" aria-live="polite">

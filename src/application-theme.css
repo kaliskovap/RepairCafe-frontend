@@ -737,3 +737,10 @@ img:not(.landing-hero-photo) {
 .request-detail-contact h2{font-size:15px;margin:0 0 10px;color:#174632}
 .request-detail-contact p{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:13px}
 @media(max-width:720px){.request-detail-card{grid-template-columns:1fr;padding:16px;gap:16px}.request-detail-media{min-height:180px}.request-detail-media img{max-height:280px}}
+
+/* Calendar scheduling controls on a volunteer's repair cards. */
+.my-repair-schedule{display:flex;flex-direction:column;gap:8px;margin-top:10px;padding:10px;border:1px solid #e6e0d5;border-radius:10px;background:#faf8f3;min-width:190px}
+.my-repair-schedule label{display:flex;flex-direction:column;gap:4px;color:#536057;font-size:11px;font-weight:600}
+.my-repair-schedule input{width:100%;min-width:0;border:1px solid #d8d2c7;border-radius:7px;padding:7px 8px;background:#fff;color:#26352b;font:inherit}
+.my-repair-schedule small{display:flex;align-items:center;gap:5px;color:#31563d;font-size:11px}
+@media(max-width:620px){.my-repair-schedule{width:100%;min-width:0}.my-repair-status-column{width:100%}}

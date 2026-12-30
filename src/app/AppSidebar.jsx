@@ -1,11 +1,10 @@
 import { NavLink, Link } from 'react-router-dom';
-import { CalendarDays, ClipboardList, HandHeart, Info, LayoutDashboard, ListChecks, Tag, Users, Wrench, Settings, ScrollText } from 'lucide-react';
+import { CalendarDays, ClipboardList, HandHeart, Info, LayoutDashboard, Tag, Users, Wrench, Settings, ScrollText } from 'lucide-react';
 import { useAuth } from '../auth/AuthContext.jsx';
 
 const MENUS = {
   admin: [
     { to: '/admin', label: 'Přehled', Icon: LayoutDashboard, end: true },
-    { to: '/admin/requests', label: 'Správa požadavků', Icon: ListChecks },
     { to: '/requests', label: 'Dostupné opravy', Icon: Wrench },
     { to: '/my-repairs/calendar', label: 'Kalendář oprav', Icon: CalendarDays },
     { to: '/admin/users', label: 'Uživatelé a role', Icon: Users },
